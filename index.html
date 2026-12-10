@@ -1452,6 +1452,9 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   let sessionTimeoutId = null; // Tracks the auto-logout timer
   const SESSION_LENGTH_MS = 60 * 60 * 1000; // 1 hour, matches backend session length
   let otpStep = 'email';
+  let otpSending = false;
+  let otpResendTimer = null;
+  let otpResendLeft = 0;
 
   function setLoginMsg_(text, ok) {
     var el = document.getElementById('login-error');
@@ -1460,23 +1463,59 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     el.style.color = ok ? '#ffffff' : '#ffd9c4';
   }
 
+  function startOtpResendCooldown_() {
+    if (otpResendTimer) clearInterval(otpResendTimer);
+    otpResendLeft = 60;
+    var el = document.getElementById('otp-resend');
+    if (!el) return;
+    var update = function() {
+      if (otpResendLeft > 0) {
+        el.innerText = 'Resend code (' + otpResendLeft + 's)';
+        el.style.pointerEvents = 'none';
+        el.style.opacity = '0.6';
+      } else {
+        clearInterval(otpResendTimer);
+        otpResendTimer = null;
+        el.innerText = 'Resend code';
+        el.style.pointerEvents = '';
+        el.style.opacity = '';
+      }
+    };
+    update();
+    otpResendTimer = setInterval(function() {
+      otpResendLeft--;
+      update();
+    }, 1000);
+  }
+
   function handleLoginSubmit() {
     if (otpStep === 'email') sendOtp(); else verifyOtp();
   }
 
   function sendOtp() {
+    if (otpSending || (otpStep === 'code' && otpResendLeft > 0)) return;
     var emailEl = document.getElementById('username');
     var email = emailEl.value.trim().toLowerCase();
     var btn = document.getElementById('login-btn');
+    var resendEl = document.getElementById('otp-resend');
     if (!email) { setLoginMsg_('Please enter your school email.', false); return; }
 
+    otpSending = true;
     btn.disabled = true;
-    setLoginMsg_('Sending code...', true);
+    btn.innerText = 'Sending code...';
+    if (resendEl) { resendEl.style.pointerEvents = 'none'; resendEl.style.opacity = '0.6'; }
+    setLoginMsg_('Sending verification code...', true);
 
     google.script.run
       .withSuccessHandler(function(res) {
+        otpSending = false;
         btn.disabled = false;
-        if (!res.success) { setLoginMsg_(res.message, false); return; }
+        if (!res.success) {
+          btn.innerText = otpStep === 'code' ? 'Verify & Sign In' : 'Send Verification Code';
+          if (resendEl && otpResendLeft <= 0) { resendEl.style.pointerEvents = ''; resendEl.style.opacity = ''; }
+          setLoginMsg_(res.message, false);
+          return;
+        }
 
         // Remember email (optional)
         try {
@@ -1493,10 +1532,14 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
         document.getElementById('otp-back').style.display = 'inline';
         document.getElementById('otp-resend').style.display = 'inline';
         btn.innerText = 'Verify & Sign In';
+        startOtpResendCooldown_();
         setLoginMsg_(res.message, true);
       })
       .withFailureHandler(function(err) {
+        otpSending = false;
         btn.disabled = false;
+        btn.innerText = otpStep === 'code' ? 'Verify & Sign In' : 'Send Verification Code';
+        if (resendEl && otpResendLeft <= 0) { resendEl.style.pointerEvents = ''; resendEl.style.opacity = ''; }
         setLoginMsg_('Network/System Error: ' + err.message, false);
       })
       .requestLoginOtp(email);
@@ -1530,6 +1573,15 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
 
   function resetOtpStep() {
     otpStep = 'email';
+    otpSending = false;
+    if (otpResendTimer) { clearInterval(otpResendTimer); otpResendTimer = null; }
+    otpResendLeft = 0;
+    var resendEl = document.getElementById('otp-resend');
+    if (resendEl) {
+      resendEl.innerText = 'Resend code';
+      resendEl.style.pointerEvents = '';
+      resendEl.style.opacity = '';
+    }
     var emailEl = document.getElementById('username');
     if (emailEl) emailEl.readOnly = false;
     var ids = { 'otp-code': 'none', 'otp-hint': 'none', 'otp-back': 'none', 'otp-resend': 'none' };

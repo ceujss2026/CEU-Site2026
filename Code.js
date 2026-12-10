@@ -43,6 +43,12 @@ const DASHBOARD_ROLES_ = ['officer', 'admin'];
 const USER_MANAGER_ROLES_ = ['officer', 'admin'];
 const STATS_CACHE_KEY_ = 'dash_stats_v2';
 const STATS_CACHE_SECONDS_ = 120;
+const USERS_CACHE_PREFIX_ = 'users_map_v1_';
+const USERS_CACHE_TTL_ = 600;        // 10 minutes
+const USERS_MISS_THROTTLE_KEY_ = 'users_miss_ts_v1';
+const OTP_LOGO_CACHE_PREFIX_ = 'otp_logo_v1_';
+const OTP_LOGO_CACHE_TTL_ = 21600;   // 6 hours (Apps Script CacheService max)
+const CACHE_CHUNK_SIZE_ = 80000;     // Safe margin under 100 KB per CacheService entry
 
 /**
  * 1. SITE PAGE LOADER
@@ -128,23 +134,114 @@ function requireSession_(token) {
   return JSON.parse(raw); // { username, role, school }
 }
 
+/** ---------- CHUNKED CACHE HELPERS ---------- */
+
+function putChunkedCache_(prefix, valueStr, ttlSeconds) {
+  try {
+    var cache = CacheService.getScriptCache();
+    var count = Math.ceil(valueStr.length / CACHE_CHUNK_SIZE_) || 1;
+    if (count > 12) return false; // Skip caching abnormally huge payloads (> ~960 KB)
+    var batch = {};
+    batch[prefix + 'meta'] = String(count);
+    for (var i = 0; i < count; i++) {
+      batch[prefix + i] = valueStr.slice(i * CACHE_CHUNK_SIZE_, (i + 1) * CACHE_CHUNK_SIZE_);
+    }
+    cache.putAll(batch, ttlSeconds);
+    return true;
+  } catch (e) {
+    Logger.log('Chunked cache put failed for ' + prefix + ': ' + e);
+    return false;
+  }
+}
+
+function getChunkedCache_(prefix) {
+  try {
+    var cache = CacheService.getScriptCache();
+    var countStr = cache.get(prefix + 'meta');
+    if (!countStr) return null;
+    var count = Number(countStr);
+    if (!(count >= 1 && count <= 12)) return null;
+    var keys = [];
+    for (var i = 0; i < count; i++) keys.push(prefix + i);
+    var res = cache.getAll(keys);
+    var out = '';
+    for (var j = 0; j < count; j++) {
+      if (typeof res[keys[j]] !== 'string') return null;
+      out += res[keys[j]];
+    }
+    return out;
+  } catch (e) {
+    return null;
+  }
+}
+
+function removeChunkedCache_(prefix) {
+  try {
+    var cache = CacheService.getScriptCache();
+    var keys = [prefix + 'meta'];
+    for (var i = 0; i < 12; i++) keys.push(prefix + i);
+    cache.removeAll(keys);
+  } catch (e) {}
+}
+
 /** ---------- OTP LOGIN ---------- */
 
-function findUserByEmail_(email) {
+function getUsersLookupMap_(forceRefresh) {
+  if (!forceRefresh) {
+    var cached = getChunkedCache_(USERS_CACHE_PREFIX_);
+    if (cached) {
+      try { return JSON.parse(cached); } catch (e) {}
+    }
+  }
+
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Users");
   if (!sheet) throw new Error("'Users' sheet not found.");
-  var data = sheet.getDataRange().getValues();
-  for (var i = 1; i < data.length; i++) {
-    if (data[i][0] && data[i][0].toString().trim().toLowerCase() === email) {
-      return {
-        username: data[i][0].toString().trim(),
-        name: data[i][1] ? data[i][1].toString().trim() : "",
-        role: data[i][2] ? data[i][2].toString().trim() : "User",
-        school: data[i][5] ? data[i][5].toString().trim() : ""
+  var lastRow = sheet.getLastRow();
+  var map = {};
+  if (lastRow >= 2) {
+    var numCols = Math.min(6, Math.max(1, sheet.getLastColumn()));
+    var data = sheet.getRange(2, 1, lastRow - 1, numCols).getValues();
+    for (var i = 0; i < data.length; i++) {
+      var rawEmail = data[i][0];
+      if (!rawEmail) continue;
+      var username = rawEmail.toString().trim();
+      if (!username) continue;
+      map[username.toLowerCase()] = {
+        u: username,
+        n: data[i][1] ? data[i][1].toString().trim() : "",
+        r: data[i][2] ? data[i][2].toString().trim() : "User",
+        s: (numCols >= 6 && data[i][5]) ? data[i][5].toString().trim() : ""
       };
     }
   }
-  return null;
+  putChunkedCache_(USERS_CACHE_PREFIX_, JSON.stringify(map), USERS_CACHE_TTL_);
+  return map;
+}
+
+function clearUsersCache_() {
+  removeChunkedCache_(USERS_CACHE_PREFIX_);
+  try { CacheService.getScriptCache().remove(USERS_MISS_THROTTLE_KEY_); } catch (e) {}
+}
+
+function findUserByEmail_(email) {
+  var key = String(email || "").trim().toLowerCase();
+  if (!key) return null;
+
+  var map = getUsersLookupMap_(false);
+  var rec = map[key];
+
+  // If cache existed and missed, allow at most one Sheet refresh per 30s in case a user was added directly in Sheets
+  if (!rec) {
+    var cache = CacheService.getScriptCache();
+    if (!cache.get(USERS_MISS_THROTTLE_KEY_)) {
+      cache.put(USERS_MISS_THROTTLE_KEY_, "1", 30);
+      map = getUsersLookupMap_(true);
+      rec = map[key];
+    }
+  }
+
+  if (!rec) return null;
+  return { username: rec.u, name: rec.n, role: rec.r, school: rec.s };
 }
 
 function generateOtp_() {
@@ -157,6 +254,34 @@ function generateOtp_() {
   return code;
 }
 
+/** Fetches and caches the OTP email logo blob so DriveApp isn't called on every login. */
+function getOtpLogoBlob_() {
+  if (!EMAIL_LOGO_FILE_ID) return null;
+  var cached = getChunkedCache_(OTP_LOGO_CACHE_PREFIX_);
+  if (cached === 'NONE') return null;
+  if (cached) {
+    try {
+      var parsed = JSON.parse(cached);
+      return Utilities.newBlob(Utilities.base64Decode(parsed.b64), parsed.type, parsed.name);
+    } catch (e) { /* fall through to Drive fetch */ }
+  }
+
+  try {
+    var blob = DriveApp.getFileById(EMAIL_LOGO_FILE_ID).getBlob().setName('ceu-logo.png');
+    var payload = JSON.stringify({
+      name: 'ceu-logo.png',
+      type: blob.getContentType() || 'image/png',
+      b64: Utilities.base64Encode(blob.getBytes())
+    });
+    putChunkedCache_(OTP_LOGO_CACHE_PREFIX_, payload, OTP_LOGO_CACHE_TTL_);
+    return blob;
+  } catch (e) {
+    Logger.log('OTP email logo not attached: ' + e);
+    putChunkedCache_(OTP_LOGO_CACHE_PREFIX_, 'NONE', 120);
+    return null;
+  }
+}
+
 /**
  * Sends the styled OTP email (template: OtpEmail.html).
  */
@@ -164,17 +289,11 @@ function sendOtpEmail_(to, name, code) {
   var expiry = new Date(Date.now() + OTP_TTL_SECONDS * 1000);
   var expiryText = Utilities.formatDate(expiry, 'Asia/Brunei', 'dd/MM/yyyy HH:mm:ss');
 
-  // Logo is optional: if it can't be read, the email is sent without it.
+  // Logo is optional and cached in ScriptCache to avoid slow DriveApp fetches per OTP.
   var inlineImages = {};
-  var hasLogo = false;
-  try {
-    if (EMAIL_LOGO_FILE_ID) {
-      inlineImages.ceulogo = DriveApp.getFileById(EMAIL_LOGO_FILE_ID).getBlob().setName('ceu-logo.png');
-      hasLogo = true;
-    }
-  } catch (e) {
-    Logger.log('OTP email logo not attached: ' + e);
-  }
+  var logoBlob = getOtpLogoBlob_();
+  var hasLogo = !!logoBlob;
+  if (logoBlob) inlineImages.ceulogo = logoBlob;
 
   var tpl = HtmlService.createTemplateFromFile('OtpEmail');
   tpl.hasLogo = hasLogo;
@@ -204,15 +323,19 @@ function requestLoginOtp(email) {
   if (!EMAIL_DOMAIN_REGEX.test(input)) {
     return { success: false, message: "Please use your official email (name@school.edu.moe.bn)" };
   }
-  if (isLockedOut_(input)) {
-    return { success: false, message: "Too many failed attempts. Try again in 15 minutes." };
-  }
 
   var cache = CacheService.getScriptCache();
-  if (cache.get("otpcool_" + input)) {
+  var lockKey = "lock_" + input;
+  var coolKey = "otpcool_" + input;
+  var flags = cache.getAll([lockKey, coolKey]);
+
+  if (flags[lockKey] !== undefined) {
+    return { success: false, message: "Too many failed attempts. Try again in 15 minutes." };
+  }
+  if (flags[coolKey] !== undefined) {
     return { success: false, message: "Please wait a minute before requesting another code." };
   }
-  cache.put("otpcool_" + input, "1", OTP_RESEND_COOLDOWN);
+  cache.put(coolKey, "1", OTP_RESEND_COOLDOWN);
 
   try {
     var user = findUserByEmail_(input);
@@ -226,6 +349,8 @@ function requestLoginOtp(email) {
     sendOtpEmail_(input, user.name, code);
     return generic;
   } catch (e) {
+    // Allow immediate retry if sending failed transiently
+    try { cache.remove(coolKey); } catch (ignore) {}
     Logger.log("OTP send error: " + e);
     return { success: false, message: "Could not send the code. Please try again." };
   }
@@ -237,16 +362,21 @@ function verifyLoginOtp(email, code) {
   var entered = String(code || "").replace(/\D/g, "");
   var cache = CacheService.getScriptCache();
 
-  if (isLockedOut_(input)) {
+  var lockKey = "lock_" + input;
+  var otpKey = "otp_" + input;
+  var triesKey = "otptries_" + input;
+  var cached = cache.getAll([lockKey, otpKey, triesKey]);
+
+  if (cached[lockKey] !== undefined) {
     return { success: false, message: "Too many failed attempts. Try again in 15 minutes." };
   }
-  var raw = cache.get("otp_" + input);
+  var raw = cached[otpKey];
   if (!raw) return { success: false, message: "Code expired or invalid. Please request a new one." };
 
-  var tries = Number(cache.get("otptries_" + input) || 0) + 1;
-  cache.put("otptries_" + input, String(tries), OTP_TTL_SECONDS);
+  var tries = Number(cached[triesKey] || 0) + 1;
+  cache.put(triesKey, String(tries), OTP_TTL_SECONDS);
   if (tries > OTP_MAX_ATTEMPTS) {
-    cache.remove("otp_" + input);
+    cache.remove(otpKey);
     recordFailedAttempt_(input);
     return { success: false, message: "Too many incorrect codes. Please request a new one." };
   }
@@ -257,9 +387,7 @@ function verifyLoginOtp(email, code) {
     return { success: false, message: "Incorrect code. Please try again." };
   }
 
-  cache.remove("otp_" + input);        // single use
-  cache.remove("otptries_" + input);
-  clearFailedAttempts_(input);
+  cache.removeAll([otpKey, triesKey, "attempts_" + input, lockKey]);
 
   var user = findUserByEmail_(input);
   if (!user) return { success: false, message: "Account not found." };
@@ -314,8 +442,19 @@ function logFailedLogin_(username) {
  */
 const SYSTEM_BUILD_VERSION_FALLBACK = "16-07-2026 09:11 AM";
 
+/** Pre-warms Users lookup and OTP logo caches in the background while login page loads. */
+function warmOtpCaches_() {
+  try {
+    var cache = CacheService.getScriptCache();
+    var meta = cache.getAll([USERS_CACHE_PREFIX_ + 'meta', OTP_LOGO_CACHE_PREFIX_ + 'meta']);
+    if (meta[USERS_CACHE_PREFIX_ + 'meta'] === undefined) getUsersLookupMap_(true);
+    if (meta[OTP_LOGO_CACHE_PREFIX_ + 'meta'] === undefined) getOtpLogoBlob_();
+  } catch (e) { /* pre-warm is best-effort */ }
+}
+
 function getScriptEditTime() {
   var stamp = PropertiesService.getScriptProperties().getProperty("SITE_LAST_UPDATED");
+  warmOtpCaches_();
   return stamp || SYSTEM_BUILD_VERSION_FALLBACK;
 }
 
@@ -684,7 +823,7 @@ function addUserRow_(email, name, role, school) {
   var cleanRole = String(role || '').trim();
   if (!EMAIL_DOMAIN_REGEX.test(clean)) throw new Error('A valid school email (name@school.edu.moe.bn) is required.');
   if (ADMIN_VALID_ROLES_.indexOf(cleanRole) === -1) throw new Error('Please select a valid role.');
-  if (findUserByEmail_(clean)) throw new Error('That email already exists.');
+  if (getUsersLookupMap_(true)[clean]) throw new Error('That email already exists.');
   getUsersSheet_().appendRow([
     clean,
     name ? String(name).trim().slice(0, 120) : '',
@@ -692,6 +831,7 @@ function addUserRow_(email, name, role, school) {
     '', '',
     school ? String(school).trim().slice(0, 120) : ''
   ]);
+  clearUsersCache_();
   return clean;
 }
 
@@ -728,6 +868,7 @@ function adminUpdateUser(token, username, name, role, school) {
       sheet.getRange(i + 1, 2).setValue(name ? String(name).trim().slice(0, 120) : '');
       sheet.getRange(i + 1, 3).setValue(cleanRole);
       sheet.getRange(i + 1, 6).setValue(school ? String(school).trim().slice(0, 120) : '');
+      clearUsersCache_();
       clearStatsCache_();
       return { success: true, message: data[i][0] + ' updated.' };
     }
@@ -750,6 +891,7 @@ function adminDeleteUser(token, username) {
       assertAdminRoleRule_(session, '', String(data[i][2] || '').trim());
       var removed = data[i][0];
       sheet.deleteRow(i + 1);
+      clearUsersCache_();
       clearStatsCache_();
       return { success: true, message: removed + ' was deleted.' };
     }
