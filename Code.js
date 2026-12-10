@@ -54,7 +54,13 @@ const CACHE_CHUNK_SIZE_ = 80000;     // Safe margin under 100 KB per CacheServic
  * 1. SITE PAGE LOADER
  */
 function doGet() {
-  return HtmlService.createTemplateFromFile('Index')
+  var tpl;
+  try {
+    tpl = HtmlService.createTemplateFromFile('Index');
+  } catch (e) {
+    tpl = HtmlService.createTemplateFromFile('index');
+  }
+  return tpl
       .evaluate()
       .setTitle('Career Education Unit Site')
       .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
