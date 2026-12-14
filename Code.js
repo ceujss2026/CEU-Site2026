@@ -260,49 +260,19 @@ function generateOtp_() {
   return code;
 }
 
-/** Fetches and caches the OTP email logo blob so DriveApp isn't called on every login. */
-function getOtpLogoBlob_() {
-  if (!EMAIL_LOGO_FILE_ID) return null;
-  var cached = getChunkedCache_(OTP_LOGO_CACHE_PREFIX_);
-  if (cached === 'NONE') return null;
-  if (cached) {
-    try {
-      var parsed = JSON.parse(cached);
-      return Utilities.newBlob(Utilities.base64Decode(parsed.b64), parsed.type, parsed.name);
-    } catch (e) { /* fall through to Drive fetch */ }
-  }
-
-  try {
-    var blob = DriveApp.getFileById(EMAIL_LOGO_FILE_ID).getBlob().setName('ceu-logo.png');
-    var payload = JSON.stringify({
-      name: 'ceu-logo.png',
-      type: blob.getContentType() || 'image/png',
-      b64: Utilities.base64Encode(blob.getBytes())
-    });
-    putChunkedCache_(OTP_LOGO_CACHE_PREFIX_, payload, OTP_LOGO_CACHE_TTL_);
-    return blob;
-  } catch (e) {
-    Logger.log('OTP email logo not attached: ' + e);
-    putChunkedCache_(OTP_LOGO_CACHE_PREFIX_, 'NONE', 120);
-    return null;
-  }
-}
-
 /**
  * Sends the styled OTP email (template: OtpEmail.html).
+ * Uses a resized Drive CDN URL for the logo instead of downloading and attaching
+ * the 4+ MB original file via DriveApp on every OTP request.
  */
 function sendOtpEmail_(to, name, code) {
   var expiry = new Date(Date.now() + OTP_TTL_SECONDS * 1000);
   var expiryText = Utilities.formatDate(expiry, 'Asia/Brunei', 'dd/MM/yyyy HH:mm:ss');
 
-  // Logo is optional and cached in ScriptCache to avoid slow DriveApp fetches per OTP.
-  var inlineImages = {};
-  var logoBlob = getOtpLogoBlob_();
-  var hasLogo = !!logoBlob;
-  if (logoBlob) inlineImages.ceulogo = logoBlob;
-
   var tpl = HtmlService.createTemplateFromFile('OtpEmail');
-  tpl.hasLogo = hasLogo;
+  tpl.logoUrl = EMAIL_LOGO_FILE_ID
+    ? 'https://lh3.googleusercontent.com/d/' + EMAIL_LOGO_FILE_ID + '=w840'
+    : '';
   tpl.greeting = name ? 'Hello ' + name : 'Hello,';
   tpl.code = code.split('').join(' ');   // "6 5 2 5 2 1" style spacing
   tpl.expiryText = expiryText;
@@ -316,7 +286,6 @@ function sendOtpEmail_(to, name, code) {
           '\nIf you did not request this, ignore this email.' +
           '\n\nCareer Education Unit · Department of Schools',
     htmlBody: htmlBody,
-    inlineImages: inlineImages,
     name: 'Career Education Unit Site'
   });
 }
@@ -335,10 +304,10 @@ function requestLoginOtp(email) {
   var coolKey = "otpcool_" + input;
   var flags = cache.getAll([lockKey, coolKey]);
 
-  if (flags[lockKey] !== undefined) {
+  if (flags[lockKey]) {
     return { success: false, message: "Too many failed attempts. Try again in 15 minutes." };
   }
-  if (flags[coolKey] !== undefined) {
+  if (flags[coolKey]) {
     return { success: false, message: "Please wait a minute before requesting another code." };
   }
   cache.put(coolKey, "1", OTP_RESEND_COOLDOWN);
@@ -373,7 +342,7 @@ function verifyLoginOtp(email, code) {
   var triesKey = "otptries_" + input;
   var cached = cache.getAll([lockKey, otpKey, triesKey]);
 
-  if (cached[lockKey] !== undefined) {
+  if (cached[lockKey]) {
     return { success: false, message: "Too many failed attempts. Try again in 15 minutes." };
   }
   var raw = cached[otpKey];
@@ -448,13 +417,11 @@ function logFailedLogin_(username) {
  */
 const SYSTEM_BUILD_VERSION_FALLBACK = "16-07-2026 09:11 AM";
 
-/** Pre-warms Users lookup and OTP logo caches in the background while login page loads. */
+/** Pre-warms Users lookup cache in the background while login page loads. */
 function warmOtpCaches_() {
   try {
     var cache = CacheService.getScriptCache();
-    var meta = cache.getAll([USERS_CACHE_PREFIX_ + 'meta', OTP_LOGO_CACHE_PREFIX_ + 'meta']);
-    if (meta[USERS_CACHE_PREFIX_ + 'meta'] === undefined) getUsersLookupMap_(true);
-    if (meta[OTP_LOGO_CACHE_PREFIX_ + 'meta'] === undefined) getOtpLogoBlob_();
+    if (!cache.get(USERS_CACHE_PREFIX_ + 'meta')) getUsersLookupMap_(true);
   } catch (e) { /* pre-warm is best-effort */ }
 }
 
