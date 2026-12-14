@@ -57,20 +57,38 @@
     var resendEl = document.getElementById('otp-resend');
     if (!email) { setLoginMsg_('Please enter your school email.', false); return; }
 
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      setLoginMsg_('Login requires the Google Apps Script web app URL.', false);
+      return;
+    }
+
     otpSending = true;
     btn.disabled = true;
     btn.innerText = 'Sending code...';
     if (resendEl) { resendEl.style.pointerEvents = 'none'; resendEl.style.opacity = '0.6'; }
     setLoginMsg_('Sending verification code...', true);
 
+    var otpTimedOut = false;
+    var otpWatchdog = setTimeout(function() {
+      if (!otpSending) return;
+      otpTimedOut = true;
+      otpSending = false;
+      btn.disabled = false;
+      btn.innerText = otpStep === 'code' ? 'Verify & Sign In' : 'Send Verification Code';
+      if (resendEl && otpResendLeft <= 0) { resendEl.style.pointerEvents = ''; resendEl.style.opacity = ''; }
+      setLoginMsg_('Request timed out. Please try again.', false);
+    }, 25000);
+
     google.script.run
       .withSuccessHandler(function(res) {
+        clearTimeout(otpWatchdog);
+        if (otpTimedOut) return;
         otpSending = false;
         btn.disabled = false;
-        if (!res.success) {
+        if (!res || !res.success) {
           btn.innerText = otpStep === 'code' ? 'Verify & Sign In' : 'Send Verification Code';
           if (resendEl && otpResendLeft <= 0) { resendEl.style.pointerEvents = ''; resendEl.style.opacity = ''; }
-          setLoginMsg_(res.message, false);
+          setLoginMsg_((res && res.message) || 'Could not send the code. Please try again.', false);
           return;
         }
 
@@ -93,11 +111,13 @@
         setLoginMsg_(res.message, true);
       })
       .withFailureHandler(function(err) {
+        clearTimeout(otpWatchdog);
+        if (otpTimedOut) return;
         otpSending = false;
         btn.disabled = false;
         btn.innerText = otpStep === 'code' ? 'Verify & Sign In' : 'Send Verification Code';
         if (resendEl && otpResendLeft <= 0) { resendEl.style.pointerEvents = ''; resendEl.style.opacity = ''; }
-        setLoginMsg_('Network/System Error: ' + err.message, false);
+        setLoginMsg_('Network/System Error: ' + (err && err.message ? err.message : err), false);
       })
       .requestLoginOtp(email);
   }
