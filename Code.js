@@ -66,6 +66,35 @@ function doGet() {
       .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
+/**
+ * Fallback JSON endpoint for environments where google.script.run is unavailable.
+ */
+function doPost(e) {
+  var out;
+  try {
+    var body = (e && e.postData && e.postData.contents) ? JSON.parse(e.postData.contents) : {};
+    var action = String(body.action || '');
+    var args = Array.isArray(body.args) ? body.args : [];
+    var handlers = {
+      requestLoginOtp: function() { return requestLoginOtp(args[0]); },
+      verifyLoginOtp: function() { return verifyLoginOtp(args[0], args[1]); },
+      getScriptEditTime: function() { return getScriptEditTime(); },
+      incrementSiteVisitCount: function() { return incrementSiteVisitCount(); },
+      logPageView: function() { return logPageView(args[0], args[1]); }
+    };
+    if (!handlers[action]) {
+      out = { success: false, message: 'Unsupported action: ' + action };
+    } else {
+      out = handlers[action]();
+    }
+  } catch (err) {
+    out = { success: false, message: err && err.message ? err.message : String(err) };
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify(out))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
 /** Lets Index.html pull in split-out files: <?!= include('Styles'); ?> */
 function include(filename) {
   return HtmlService.createHtmlOutputFromFile(filename).getContent();

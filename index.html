@@ -1492,6 +1492,29 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     if (otpStep === 'email') sendOtp(); else verifyOtp();
   }
 
+  const GAS_EXEC_URL_ = 'https://script.google.com/macros/s/AKfycbyLXbR2k6iCZzgqmMZZTwbShBL3CVJEGPZteNpk_6B_-K5knpfKtI5D43PR9BqQfc1VlA/exec';
+
+  function callBackend_(fnName, args, onSuccess, onFailure) {
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      var runner = google.script.run
+        .withSuccessHandler(onSuccess)
+        .withFailureHandler(onFailure);
+      runner[fnName].apply(runner, args || []);
+      return;
+    }
+    fetch(GAS_EXEC_URL_, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: fnName, args: args || [] })
+    })
+      .then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(onSuccess)
+      .catch(onFailure);
+  }
+
   function sendOtp() {
     if (otpSending || (otpStep === 'code' && otpResendLeft > 0)) return;
     var emailEl = document.getElementById('username');
@@ -1499,11 +1522,6 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     var btn = document.getElementById('login-btn');
     var resendEl = document.getElementById('otp-resend');
     if (!email) { setLoginMsg_('Please enter your school email.', false); return; }
-
-    if (typeof google === 'undefined' || !google.script || !google.script.run) {
-      setLoginMsg_('Login requires the Google Apps Script web app URL.', false);
-      return;
-    }
 
     otpSending = true;
     btn.disabled = true;
@@ -1522,8 +1540,10 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
       setLoginMsg_('Request timed out. Please try again.', false);
     }, 25000);
 
-    google.script.run
-      .withSuccessHandler(function(res) {
+    callBackend_(
+      'requestLoginOtp',
+      [email],
+      function(res) {
         clearTimeout(otpWatchdog);
         if (otpTimedOut) return;
         otpSending = false;
@@ -1552,8 +1572,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
         btn.innerText = 'Verify & Sign In';
         startOtpResendCooldown_();
         setLoginMsg_(res.message, true);
-      })
-      .withFailureHandler(function(err) {
+      },
+      function(err) {
         clearTimeout(otpWatchdog);
         if (otpTimedOut) return;
         otpSending = false;
@@ -1561,8 +1581,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
         btn.innerText = otpStep === 'code' ? 'Verify & Sign In' : 'Send Verification Code';
         if (resendEl && otpResendLeft <= 0) { resendEl.style.pointerEvents = ''; resendEl.style.opacity = ''; }
         setLoginMsg_('Network/System Error: ' + (err && err.message ? err.message : err), false);
-      })
-      .requestLoginOtp(email);
+      }
+    );
   }
 
   function verifyOtp() {
@@ -1574,21 +1594,23 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     btn.disabled = true;
     setLoginMsg_('Verifying...', true);
 
-    google.script.run
-      .withSuccessHandler(function(res) {
+    callBackend_(
+      'verifyLoginOtp',
+      [email, code],
+      function(res) {
         btn.disabled = false;
-        if (!res.success) { setLoginMsg_(res.message, false); return; }
+        if (!res || !res.success) { setLoginMsg_((res && res.message) || 'Verification failed.', false); return; }
         setLoginMsg_('', true);
         sessionToken = res.token;
         currentUserRole = res.role;
         resetOtpStep();
         startPortalAuth();
-      })
-      .withFailureHandler(function(err) {
+      },
+      function(err) {
         btn.disabled = false;
-        setLoginMsg_('Network/System Error: ' + err.message, false);
-      })
-      .verifyLoginOtp(email, code);
+        setLoginMsg_('Network/System Error: ' + (err && err.message ? err.message : err), false);
+      }
+    );
   }
 
   function resetOtpStep() {
