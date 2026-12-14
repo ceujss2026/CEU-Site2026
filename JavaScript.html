@@ -68,8 +68,13 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       })
-      .then(onSuccess)
-      .catch(onFailure);
+      .then(function(data) {
+        if (data && data.__rpcError) throw new Error(data.__rpcError);
+        if (onSuccess) onSuccess(data);
+      })
+      .catch(function(err) {
+        if (onFailure) onFailure(err);
+      });
   }
 
   function sendOtp() {

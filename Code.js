@@ -80,15 +80,25 @@ function doPost(e) {
       verifyLoginOtp: function() { return verifyLoginOtp(args[0], args[1]); },
       getScriptEditTime: function() { return getScriptEditTime(); },
       incrementSiteVisitCount: function() { return incrementSiteVisitCount(); },
-      logPageView: function() { return logPageView(args[0], args[1]); }
+      logPageView: function() { return logPageView(args[0], args[1]); },
+      getDashboardStats: function() { return getDashboardStats(args[0], args[1]); },
+      getPageViewStats: function() { return getPageViewStats(args[0]); },
+      getUserManagementData: function() { return getUserManagementData(args[0]); },
+      adminAddUser: function() { return adminAddUser(args[0], args[1], args[2], args[3], args[4]); },
+      adminUpdateUser: function() { return adminUpdateUser(args[0], args[1], args[2], args[3], args[4]); },
+      adminDeleteUser: function() { return adminDeleteUser(args[0], args[1]); },
+      getAccessRequests: function() { return getAccessRequests(args[0]); },
+      adminReviewRequest: function() { return adminReviewRequest(args[0], args[1], args[2]); },
+      resetVisitCounter: function() { return resetVisitCounter(args[0]); },
+      submitAccessRequest: function() { return submitAccessRequest(args[0]); }
     };
     if (!handlers[action]) {
-      out = { success: false, message: 'Unsupported action: ' + action };
+      out = { __rpcError: 'Unsupported action: ' + action };
     } else {
       out = handlers[action]();
     }
   } catch (err) {
-    out = { success: false, message: err && err.message ? err.message : String(err) };
+    out = { __rpcError: err && err.message ? err.message : String(err) };
   }
   return ContentService
     .createTextOutput(JSON.stringify(out))
