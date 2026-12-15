@@ -1079,17 +1079,14 @@ main.home-tight ~ .site-footer { margin-top: 0 !important; }
 .brand-text span { font-size: 11.5px; color: #4C6B85; font-weight: 500; }
 
 .main-nav {
-  display: flex; gap: 1px; flex: 1; min-width: 0;
-  justify-content: flex-start;
-  overflow-x: auto; scrollbar-width: none;
+  display: flex; flex-wrap: wrap; gap: 1px; flex: 1; min-width: 0;
+  justify-content: center; align-items: center;
+  overflow: visible;
 }
-.main-nav::-webkit-scrollbar { display: none; }
-.main-nav > a:first-child { margin-left: auto; }
-.main-nav > a:last-child  { margin-right: auto; }
 
 .site-header .main-nav a.nav-link {
   display: block; padding: 8px 11px; font-size: 13px; font-weight: 600; color: #0d3a58;
-  text-decoration: none; border: none; border-radius: 8px; white-space: nowrap;
+  text-decoration: none; border: none; border-radius: 8px; white-space: normal; text-align: center;
   text-transform: none; letter-spacing: 0; background: transparent; cursor: pointer; transition: background .15s;
 }
 .site-header .main-nav a.nav-link:hover { background: rgba(61,168,194,.12); color: #0d3a58; }
@@ -1102,8 +1099,7 @@ main.home-tight ~ .site-footer { margin-top: 0 !important; }
 
 @media (max-width: 960px) {
   .header-main .header-inner { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 10px; }
-  .main-nav { order: 3; flex-basis: 100%; justify-content: flex-start; } /* keep the menu on mobile instead of hiding it */
-  .main-nav > a:first-child, .main-nav > a:last-child { margin: 0; }
+  .main-nav { order: 3; flex-basis: 100%; justify-content: center; } /* wrap menu items instead of scrolling sideways */
   .header-search input { width: 150px; }
   .header-utility .header-inner { padding: 0 16px; }
 }
