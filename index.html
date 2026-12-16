@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
 
   <style>
     /* ---- CEU Portal design tokens — editorial refresh, inspired by bzi.ch ---- */
@@ -1289,6 +1290,67 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   .matrix-item-logo, .profile-hero-logo, .profile-mini-logo { transition: none; }
 }
 
+/* Private institutions editorial directory */
+#page-inst-private {
+  background: #FAF9FE;
+  color: #1A1B1F;
+  padding: clamp(18px, 3vw, 40px);
+  font-family: 'Instrument Sans', sans-serif;
+}
+.private-dir-wrap { width: min(100%, 1280px); margin: 0 auto; }
+.private-dir-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 360px); align-items: end; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid #D9DCE6; margin-bottom: 28px; }
+.private-dir-header-main { min-width: 0; }
+.private-dir-back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 9px 16px; border: 1px solid #D9DCE6; border-radius: 999px; background: #fff; color: #19364E; font: 600 13px 'Instrument Sans',sans-serif; cursor: pointer; transition: background .16s ease,transform .16s ease; }
+.private-dir-back:hover { background: #F0F5F8; transform: translateY(-1px); }
+.private-dir-title { margin: 0 0 8px; color: #163A70; font: 700 clamp(28px,3.3vw,42px)/1.12 'Sora',sans-serif; letter-spacing: -.8px; }
+.private-dir-description { max-width: 700px; margin: 0; color: #656A75; font: 400 15px/1.55 'Instrument Sans',sans-serif; }
+.private-dir-search { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 16px; border: 1px solid #D5D9E3; border-radius: 999px; background: #fff; color: #536175; box-shadow: 0 5px 18px rgba(24,50,74,.05); }
+.private-dir-search:focus-within { border-color: #0D9488; box-shadow: 0 0 0 3px rgba(13,148,136,.13); }
+.private-dir-search svg { width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+.private-dir-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: #1A1B1F; font: 400 14px 'Instrument Sans',sans-serif; }
+.private-dir-search input::placeholder { color: #777C87; }
+.private-dir-count { display: block; margin: -12px 0 16px; color: #6F7783; font: 500 12px 'Instrument Sans',sans-serif; text-align: right; }
+.private-dir-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; }
+.private-dir-card { --card-shadow: rgba(12,43,78,.22); position: relative; isolation: isolate; display: flex; min-width: 0; min-height: 490px; flex-direction: column; justify-content: flex-end; overflow: hidden; border: 1px solid rgba(255,255,255,.35); border-radius: 24px; color: #fff; background: #0B1F3B; box-shadow: 0 19px 38px -12px var(--card-shadow),0 6px 14px -7px rgba(9,24,42,.18); transition: transform .2s cubic-bezier(.2,0,0,1),box-shadow .2s ease; }
+.private-dir-card--navy { --card-shadow: rgba(18,49,94,.28); background: radial-gradient(ellipse at 50% 31%,#1D4568 0%,#142C4B 40%,#0B1930 78%); }
+.private-dir-card--teal { --card-shadow: rgba(6,72,67,.28); background: radial-gradient(ellipse at 50% 31%,#1A554F 0%,#103C3A 42%,#082624 80%); }
+.private-dir-card:hover { transform: translateY(-2px); box-shadow: 0 24px 44px -12px var(--card-shadow),0 8px 18px -8px rgba(9,24,42,.2); }
+.private-dir-card[hidden] { display: none !important; }
+.private-dir-card::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg,rgba(3,12,27,.04) 0%,rgba(4,15,31,.06) 34%,rgba(5,16,32,.68) 58%,rgba(4,13,27,.97) 100%); }
+.private-dir-card::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: .48; background: linear-gradient(145deg,transparent 0 25%,rgba(166,219,235,.18) 25.2%,transparent 25.7% 51%,rgba(255,255,255,.10) 51.2%,transparent 51.7%),repeating-linear-gradient(118deg,transparent 0 34px,rgba(255,255,255,.025) 35px,transparent 37px); }
+.private-dir-card-logo { position: absolute; top: 32px; left: 50%; width: min(68%,230px); height: 190px; transform: translateX(-50%); object-fit: contain; object-position: center; border: 0; padding: 0; background: transparent; filter: drop-shadow(0 13px 22px rgba(0,0,0,.38)); }
+.private-dir-card-content { display: flex; flex-direction: column; gap: 13px; padding: 22px; }
+.private-dir-card h2 { margin: 0; color: #fff; font: 700 17px/1.25 'Sora',sans-serif; letter-spacing: -.2px; }
+.private-dir-card-address { margin: 5px 0 0; color: rgba(255,255,255,.76); font: 400 12.5px/1.45 'Instrument Sans',sans-serif; }
+.private-dir-contact-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.private-dir-copy { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; padding: 6px 9px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; color: #fff; background: rgba(255,255,255,.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: pointer; transition: background .15s ease,transform .15s ease; }
+.private-dir-copy:hover { background: rgba(255,255,255,.24); transform: translateY(-1px); }
+.private-dir-copy svg { width: 12px; height: 12px; flex-shrink: 0; fill: currentColor; }
+.private-dir-copy span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 10px/1.2 'Source Code Pro',monospace; font-variant-numeric: tabular-nums; }
+.private-dir-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding-top: 2px; }
+.private-dir-website,.private-dir-view { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 10px 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; text-decoration: none; font: 600 12px 'Instrument Sans',sans-serif; transition: background .15s ease,transform .15s ease; }
+.private-dir-website { color: #fff; background: rgba(255,255,255,.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.private-dir-website:hover { background: rgba(255,255,255,.24); }
+.private-dir-view { border-color: #fff; color: #163A70; background: #fff; }
+.private-dir-view:hover { background: #E9F4F7; transform: translateY(-1px); }
+.private-dir-website svg,.private-dir-view svg { width: 14px; height: 14px; fill: currentColor; }
+.private-dir-empty { padding: 38px 20px; border: 1px solid #E1E3E9; border-radius: 20px; background: #fff; color: #626976; text-align: center; }
+.private-dir-empty strong { display: block; margin-bottom: 6px; color: #163A70; font: 600 18px 'Sora',sans-serif; }
+.private-dir-toast { position: fixed; z-index: 10020; right: 24px; bottom: 24px; max-width: min(90vw,420px); padding: 13px 18px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: #252A34; color: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.22); font: 600 13px 'Instrument Sans',sans-serif; }
+.private-dir-toast[hidden] { display: none !important; }
+@media (min-width: 700px) { .private-dir-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (min-width: 1100px) { .private-dir-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 760px) {
+  #page-inst-private { padding: 18px 14px 32px; }
+  .private-dir-header { grid-template-columns: 1fr; align-items: stretch; gap: 18px; margin-bottom: 22px; }
+  .private-dir-back { margin-bottom: 15px; }
+  .private-dir-count { text-align: left; margin-top: -6px; }
+  .private-dir-card { min-height: 450px; }
+  .private-dir-card-logo { width: min(64%,215px); height: 172px; }
+  .private-dir-card-content { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .private-dir-card,.private-dir-copy,.private-dir-view,.private-dir-back { transition: none; } }
+
 </style>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
@@ -1893,193 +1955,167 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
 </div>
 
 <div id="page-inst-private" class="page-content">
-  <button class="portal-back-btn" onclick="showPage('hub-institutions')">← Back to Institutions</button>
-  <div class="view-container-title">Private Institutions</div>
-  <p style="color: #5f6368; margin-bottom: 25px;">Explore structural profiles and pathways inside private higher education organizations:</p>
-
-  <div class="institution-card-matrix">
-
-  <!-- LAKSAMANA COLLEGE OF BUSINESS -->
-  <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('lcb-detail')">
-    <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="assets/logos/logo-2f87ea070364e9.png"
-         onerror="this.src='assets/logos/logo-85a93175cc2969.png';" alt="LCB Logo">
-    <div class="matrix-item-bold-title">Laksamana College of Business</div>
-    <div class="matrix-item-meta-text" style="margin-bottom:16px;">
-      Roof Top, Plaza Abdul Razak,<br>Jalan Kebangsaan, BSB,<br>BA1712, Brunei Darussalam<br><br>
-      <strong>Tel:</strong> +673 2238816 / +673 2238818
-    </div>
-    <div class="contact-pill-row">
-      <a onclick="event.stopPropagation()" href="mailto:enquiries@laksamanacollege.edu.bn" class="contact-pill pill-email">
-        <span class="contact-pill-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-        enquiries@laksamanacollege.edu.bn
-      </a>
-    </div>
-    <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('lcb-detail')">View</button>
+  <main class="private-dir-wrap">
+    <header class="private-dir-header">
+      <div class="private-dir-header-main">
+        <button type="button" class="private-dir-back" onclick="showPage('hub-institutions')"><span aria-hidden="true">←</span> Back to Institutions</button>
+        <h1 class="private-dir-title">Private Institutions</h1>
+        <p class="private-dir-description">Explore private higher education providers in Brunei Darussalam and open their profiles for programme details.</p>
+      </div>
+      <label class="private-dir-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.32l5.39 5.39 1.41-1.41-5.39-5.39A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+        <input id="private-institution-search" type="search" placeholder="Search by name, area, or handle…" autocomplete="off" oninput="filterPrivateInstitutions(this.value)" aria-label="Search private institutions">
+      </label>
+    </header>
+    <div id="private-institution-count" class="private-dir-count" aria-live="polite">9 institutions</div>
+    <section class="private-dir-grid" id="private-institution-grid" aria-label="Private institutions directory">
+      <article class="private-dir-card private-dir-card--navy" data-search="laksamana college of business roof top, plaza abdul razak, jalan kebangsaan, bsb, ba1712 +673 2238816 / 2238818 enquiries@laksamanacollege.edu.bn @lcb_brunei plaza abdul razak jalan kebangsaan bandar seri begawan bsb lcb">
+  <img class="private-dir-card-logo" src="assets/logos/logo-2f87ea070364e9.png" alt="Laksamana College of Business logo" loading="lazy">
+  <div class="private-dir-card-content">
+    <div><h2>Laksamana College of Business</h2><p class="private-dir-card-address">Roof Top, Plaza Abdul Razak, Jalan Kebangsaan, BSB, BA1712</p></div>
+    <div class="private-dir-contact-row"><button type="button" class="private-dir-copy" data-copy="+673 2238816 / 2238818" aria-label="Copy phone number for Laksamana College of Business" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2z"/></svg><span>+673 2238816 / 2238818</span></button><button type="button" class="private-dir-copy" data-copy="enquiries@laksamanacollege.edu.bn" aria-label="Copy email address for Laksamana College of Business" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg><span>enquiries@laksamanacollege.edu.bn</span></button><button type="button" class="private-dir-copy" data-copy="@lcb_brunei" aria-label="Copy social handle for Laksamana College of Business" onclick="copyPrivateDirectoryValue(this)"><span class="private-dir-at" aria-hidden="true">@</span><span>@lcb_brunei</span></button></div>
+    <footer class="private-dir-actions">
+      <a class="private-dir-website" href="https://www.laksamanacollege.edu.bn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>Website</span></a>
+      <a class="private-dir-view" href="#" onclick="showPage('lcb-detail'); return false;" aria-label="View Laksamana College of Business profile"><span>View</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 10.6 5.4l5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8-8-8z"/></svg></a>
+    </footer>
   </div>
-
-  <!-- KOLEJ INTERNATIONAL GRADUATE STUDIES -->
-  <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('kigs-detail')">
-    <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="assets/logos/logo-fbc51678b840a3.png"
-         onerror="this.src='assets/logos/logo-587d27f5c39c3a.png';" alt="KIGS Logo">
-    <div class="matrix-item-bold-title">Kolej International Graduate Studies</div>
-    <div class="matrix-item-meta-text" style="margin-bottom:16px;">
-      Blok Tengah Kompleks Setia Kenangan, Lot 22083<br>Kiulap, Mukim Gadong<br>BE1518, Brunei Darussalam<br><br>
-      <strong>Tel:</strong> +673 2238701
-    </div>
-    <div class="contact-pill-row">
-      <a onclick="event.stopPropagation()" href="mailto:enquiries@igsbrunei.edu.bn" class="contact-pill pill-email">
-        <span class="contact-pill-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-        enquiries@igsbrunei.edu.bn
-      </a>
-    </div>
-    <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('kigs-detail')">View</button>
+</article>
+      <article class="private-dir-card private-dir-card--teal" data-search="kolej international graduate studies blok tengah kompleks setia kenangan, kiulap, be1518 +673 2238701 enquiries@igsbrunei.edu.bn @kigsbrunei kiulap gadong igs kigs">
+  <img class="private-dir-card-logo" src="assets/logos/logo-fbc51678b840a3.png" alt="Kolej International Graduate Studies logo" loading="lazy">
+  <div class="private-dir-card-content">
+    <div><h2>Kolej International Graduate Studies</h2><p class="private-dir-card-address">Blok Tengah Kompleks Setia Kenangan, Kiulap, BE1518</p></div>
+    <div class="private-dir-contact-row"><button type="button" class="private-dir-copy" data-copy="+673 2238701" aria-label="Copy phone number for Kolej International Graduate Studies" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2z"/></svg><span>+673 2238701</span></button><button type="button" class="private-dir-copy" data-copy="enquiries@igsbrunei.edu.bn" aria-label="Copy email address for Kolej International Graduate Studies" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg><span>enquiries@igsbrunei.edu.bn</span></button><button type="button" class="private-dir-copy" data-copy="@kigsbrunei" aria-label="Copy social handle for Kolej International Graduate Studies" onclick="copyPrivateDirectoryValue(this)"><span class="private-dir-at" aria-hidden="true">@</span><span>@kigsbrunei</span></button></div>
+    <footer class="private-dir-actions">
+      <a class="private-dir-website" href="https://www.igsbrunei.edu.bn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>Website</span></a>
+      <a class="private-dir-view" href="#" onclick="showPage('kigs-detail'); return false;" aria-label="View Kolej International Graduate Studies profile"><span>View</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 10.6 5.4l5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8-8-8z"/></svg></a>
+    </footer>
   </div>
-
-  <!-- COSMOPOLITAN COLLEGE OF COMMERCE AND TECHNOLOGY -->
-  <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('ccct-detail')">
-    <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="assets/logos/logo-826404b5f5fb9c.png"
-         onerror="this.src='assets/logos/logo-9607e75eba07e4.png';" alt="CCCT Logo">
-    <div class="matrix-item-bold-title">Cosmopolitan College of Commerce and Technology</div>
-    <div class="matrix-item-meta-text" style="margin-bottom:16px;">
-      Jaya Setia Square, Simpang 13,<br>Kampong Jaya Setia, Jalan Berakas,<br>BB2713, Brunei Darussalam<br><br>
-      <strong>Tel:</strong> +673 2651244 / WA: +673 8721244
-    </div>
-    <div class="contact-pill-row">
-      <a onclick="event.stopPropagation()" href="mailto:info@cosmopolitan.edu.bn" class="contact-pill pill-email">
-        <span class="contact-pill-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-        info@cosmopolitan.edu.bn
-      </a>
-    </div>
-    <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('ccct-detail')">View</button>
+</article>
+      <article class="private-dir-card private-dir-card--navy" data-search="cosmopolitan college of commerce and technology jaya setia square, jalan berakas, bb2713 +673 2651244 / wa: +673 8721244 info@cosmopolitan.edu.bn @cosmopolitancollegebn jaya setia berakas cosmo cosmopolitan college ccct">
+  <img class="private-dir-card-logo" src="assets/logos/logo-826404b5f5fb9c.png" alt="Cosmopolitan College of Commerce and Technology logo" loading="lazy">
+  <div class="private-dir-card-content">
+    <div><h2>Cosmopolitan College of Commerce and Technology</h2><p class="private-dir-card-address">Jaya Setia Square, Jalan Berakas, BB2713</p></div>
+    <div class="private-dir-contact-row"><button type="button" class="private-dir-copy" data-copy="+673 2651244 / WA: +673 8721244" aria-label="Copy phone number for Cosmopolitan College of Commerce and Technology" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2z"/></svg><span>+673 2651244 / WA: +673 8721244</span></button><button type="button" class="private-dir-copy" data-copy="info@cosmopolitan.edu.bn" aria-label="Copy email address for Cosmopolitan College of Commerce and Technology" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg><span>info@cosmopolitan.edu.bn</span></button><button type="button" class="private-dir-copy" data-copy="@cosmopolitancollegebn" aria-label="Copy social handle for Cosmopolitan College of Commerce and Technology" onclick="copyPrivateDirectoryValue(this)"><span class="private-dir-at" aria-hidden="true">@</span><span>@cosmopolitancollegebn</span></button></div>
+    <footer class="private-dir-actions">
+      <a class="private-dir-website" href="https://www.cosmopolitan.edu.bn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>Website</span></a>
+      <a class="private-dir-view" href="#" onclick="showPage('ccct-detail'); return false;" aria-label="View Cosmopolitan College of Commerce and Technology profile"><span>View</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 10.6 5.4l5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8-8-8z"/></svg></a>
+    </footer>
   </div>
-
-  <!-- JPMC COLLEGE OF HEALTH SCIENCES -->
-  <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('jpmc-detail')">
-    <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="assets/logos/logo-be72512c2ae50c.png"
-         onerror="this.src='assets/logos/logo-85afe24f3b10a3.png';" alt="JPMC Logo">
-    <div class="matrix-item-bold-title">JPMC College of Health Sciences</div>
-    <div class="matrix-item-meta-text" style="margin-bottom:16px;">
-      Block 2C, East Wing,<br>Jalan Ong Sum Ping, BSB,<br>BA1311, Brunei Darussalam<br><br>
-      <strong>Tel:</strong> +673 2233700
-    </div>
-    <div class="contact-pill-row">
-      <a onclick="event.stopPropagation()" href="mailto:jchs@jchs.edu.bn" class="contact-pill pill-email">
-        <span class="contact-pill-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-        jchs@jchs.edu.bn
-      </a>
-    </div>
-    <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('jpmc-detail')">View</button>
+</article>
+      <article class="private-dir-card private-dir-card--teal" data-search="jpmc college of health sciences block 2c, east wing, jalan ong sum ping, bsb, ba1311 +673 2233700 jchs@jchs.edu.bn @jpmcbruneicollege ong sum ping bsb jchs jpmc">
+  <img class="private-dir-card-logo" src="assets/logos/logo-be72512c2ae50c.png" alt="JPMC College of Health Sciences logo" loading="lazy">
+  <div class="private-dir-card-content">
+    <div><h2>JPMC College of Health Sciences</h2><p class="private-dir-card-address">Block 2C, East Wing, Jalan Ong Sum Ping, BSB, BA1311</p></div>
+    <div class="private-dir-contact-row"><button type="button" class="private-dir-copy" data-copy="+673 2233700" aria-label="Copy phone number for JPMC College of Health Sciences" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2z"/></svg><span>+673 2233700</span></button><button type="button" class="private-dir-copy" data-copy="jchs@jchs.edu.bn" aria-label="Copy email address for JPMC College of Health Sciences" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg><span>jchs@jchs.edu.bn</span></button><button type="button" class="private-dir-copy" data-copy="@jpmcbruneicollege" aria-label="Copy social handle for JPMC College of Health Sciences" onclick="copyPrivateDirectoryValue(this)"><span class="private-dir-at" aria-hidden="true">@</span><span>@jpmcbruneicollege</span></button></div>
+    <footer class="private-dir-actions">
+      <a class="private-dir-website" href="https://www.jchs.edu.bn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>Website</span></a>
+      <a class="private-dir-view" href="#" onclick="showPage('jpmc-detail'); return false;" aria-label="View JPMC College of Health Sciences profile"><span>View</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 10.6 5.4l5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8-8-8z"/></svg></a>
+    </footer>
   </div>
-
-  <!-- MICRONET INTERNATIONAL COLLEGE -->
-  <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('micronet-detail')">
-    <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="assets/logos/logo-4d6f26e060fbea.png"
-         onerror="this.src='assets/logos/logo-957aa675b4ee17.png';" alt="Micronet Logo">
-    <div class="matrix-item-bold-title">Micronet International College</div>
-    <div class="matrix-item-meta-text" style="margin-bottom:16px;">
-      No.11 & 12, Kompleks Hj Tahir 2,<br>Sg. Gadong Menglait, BSB,<br>BE4119, Brunei Darussalam<br><br>
-      <strong>Tel:</strong> +673 2451133
-    </div>
-    <div class="contact-pill-row">
-      <a onclick="event.stopPropagation()" href="mailto:enquiry@micronet.com.bn" class="contact-pill pill-email">
-        <span class="contact-pill-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-        enquiry@micronet.com.bn
-      </a>
-    </div>
-    <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('micronet-detail')">View</button>
+</article>
+      <article class="private-dir-card private-dir-card--navy" data-search="micronet international college no. 11 &amp; 12, kompleks hj tahir 2, gadong menglait, be4119 +673 2451133 enquiry@micronet.com.bn @micronetbruneig gadong menglait bsb micronet">
+  <img class="private-dir-card-logo" src="assets/logos/logo-4d6f26e060fbea.png" alt="Micronet International College logo" loading="lazy">
+  <div class="private-dir-card-content">
+    <div><h2>Micronet International College</h2><p class="private-dir-card-address">No. 11 &amp; 12, Kompleks Hj Tahir 2, Gadong Menglait, BE4119</p></div>
+    <div class="private-dir-contact-row"><button type="button" class="private-dir-copy" data-copy="+673 2451133" aria-label="Copy phone number for Micronet International College" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2z"/></svg><span>+673 2451133</span></button><button type="button" class="private-dir-copy" data-copy="enquiry@micronet.com.bn" aria-label="Copy email address for Micronet International College" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg><span>enquiry@micronet.com.bn</span></button><button type="button" class="private-dir-copy" data-copy="@micronetbruneig" aria-label="Copy social handle for Micronet International College" onclick="copyPrivateDirectoryValue(this)"><span class="private-dir-at" aria-hidden="true">@</span><span>@micronetbruneig</span></button></div>
+    <footer class="private-dir-actions">
+      <a class="private-dir-website" href="https://www.micronet.com.bn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>Website</span></a>
+      <a class="private-dir-view" href="#" onclick="showPage('micronet-detail'); return false;" aria-label="View Micronet International College profile"><span>View</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 10.6 5.4l5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8-8-8z"/></svg></a>
+    </footer>
   </div>
-
-  <!-- KEMUDA INSTITUTE -->
-  <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('kemuda-detail')">
-    <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="assets/logos/logo-e1e5b17c4034a2.png"
-         onerror="this.src='assets/logos/logo-b59c02fa600bc0.png';" alt="Kemuda Logo">
-    <div class="matrix-item-bold-title">Kemuda Institute</div>
-    <div class="matrix-item-meta-text" style="margin-bottom:16px;">
-      Unit 25, Ground Floor, Spg 633,<br>Jln Beribi, Mukim Gadong,<br>BE1118, Brunei Darussalam<br><br>
-      <strong>Tel:</strong> +673 2448679
-    </div>
-    <div class="contact-pill-row">
-      <a onclick="event.stopPropagation()" href="mailto:enquiry@kemudainstitute.com" class="contact-pill pill-email">
-        <span class="contact-pill-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-        enquiry@kemudainstitute.com
-      </a>
-    </div>
-    <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('kemuda-detail')">View</button>
+</article>
+      <article class="private-dir-card private-dir-card--teal" data-search="kemuda institute unit 25, ground floor, spg 633, jln beribi, gadong, be1118 +673 2448679 enquiry@kemudainstitute.com @kemudainstitute beribi gadong kemuda institute">
+  <img class="private-dir-card-logo" src="assets/logos/logo-e1e5b17c4034a2.png" alt="Kemuda Institute logo" loading="lazy">
+  <div class="private-dir-card-content">
+    <div><h2>Kemuda Institute</h2><p class="private-dir-card-address">Unit 25, Ground Floor, Spg 633, Jln Beribi, Gadong, BE1118</p></div>
+    <div class="private-dir-contact-row"><button type="button" class="private-dir-copy" data-copy="+673 2448679" aria-label="Copy phone number for Kemuda Institute" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2z"/></svg><span>+673 2448679</span></button><button type="button" class="private-dir-copy" data-copy="enquiry@kemudainstitute.com" aria-label="Copy email address for Kemuda Institute" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg><span>enquiry@kemudainstitute.com</span></button><button type="button" class="private-dir-copy" data-copy="@kemudainstitute" aria-label="Copy social handle for Kemuda Institute" onclick="copyPrivateDirectoryValue(this)"><span class="private-dir-at" aria-hidden="true">@</span><span>@kemudainstitute</span></button></div>
+    <footer class="private-dir-actions">
+      <a class="private-dir-website" href="https://www.kemudainstitute.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>Website</span></a>
+      <a class="private-dir-view" href="#" onclick="showPage('kemuda-detail'); return false;" aria-label="View Kemuda Institute profile"><span>View</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 10.6 5.4l5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8-8-8z"/></svg></a>
+    </footer>
   </div>
-
-  <!-- HADTECH COLLEGE -->
-  <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('hadtech-detail')">
-    <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="assets/logos/logo-32f8569265e55c.png"
-         onerror="this.src='assets/logos/logo-1847b1b1f0787e.png';" alt="HADtech Logo">
-    <div class="matrix-item-bold-title">HADtech College</div>
-    <div class="matrix-item-meta-text" style="margin-bottom:16px;">
-      Simpang 175, Jalan Telanai,<br>Bandar Seri Begawan, BA2312,<br>Brunei Darussalam<br><br>
-      <strong>Tel:</strong> +673 2650566 / +673 7373900
-    </div>
-    <div class="contact-pill-row">
-      <a onclick="event.stopPropagation()" href="mailto:ask@hadtech.edu.bn" class="contact-pill pill-email">
-        <span class="contact-pill-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-        ask@hadtech.edu.bn
-      </a>
-    </div>
-    <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('hadtech-detail')">View</button>
+</article>
+      <article class="private-dir-card private-dir-card--navy" data-search="hadtech college simpang 175, jalan telanai, bandar seri begawan, ba2312 +673 2650566 / +673 7373900 ask@hadtech.edu.bn @hadtech.college telanai bandar seri begawan hadtech">
+  <img class="private-dir-card-logo" src="assets/logos/logo-32f8569265e55c.png" alt="HADtech College logo" loading="lazy">
+  <div class="private-dir-card-content">
+    <div><h2>HADtech College</h2><p class="private-dir-card-address">Simpang 175, Jalan Telanai, Bandar Seri Begawan, BA2312</p></div>
+    <div class="private-dir-contact-row"><button type="button" class="private-dir-copy" data-copy="+673 2650566 / +673 7373900" aria-label="Copy phone number for HADtech College" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2z"/></svg><span>+673 2650566 / +673 7373900</span></button><button type="button" class="private-dir-copy" data-copy="ask@hadtech.edu.bn" aria-label="Copy email address for HADtech College" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg><span>ask@hadtech.edu.bn</span></button><button type="button" class="private-dir-copy" data-copy="@hadtech.college" aria-label="Copy social handle for HADtech College" onclick="copyPrivateDirectoryValue(this)"><span class="private-dir-at" aria-hidden="true">@</span><span>@hadtech.college</span></button></div>
+    <footer class="private-dir-actions">
+      <a class="private-dir-website" href="https://www.hadtech.edu.bn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>Website</span></a>
+      <a class="private-dir-view" href="#" onclick="showPage('hadtech-detail'); return false;" aria-label="View HADtech College profile"><span>View</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 10.6 5.4l5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8-8-8z"/></svg></a>
+    </footer>
   </div>
-
-  <!-- BICPA ACADEMY -->
-  <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('bicpa-detail')">
-    <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="assets/logos/logo-5a3d8cfb5819bd.png"
-         onerror="this.src='assets/logos/logo-b8c6613601798d.png';" alt="BICPA Logo">
-    <div class="matrix-item-bold-title">BICPA Academy</div>
-    <div class="matrix-item-meta-text" style="margin-bottom:16px;">
-      Unit 1-3, 1st Floor, Block A,<br>Regent Square, Simpang 150,<br>Kiulap, BE1518, Brunei<br><br>
-      <strong>Tel:</strong> +673 2233945
-    </div>
-    <div class="contact-pill-row">
-      <a onclick="event.stopPropagation()" href="mailto:admin@bicpabrunei.com" class="contact-pill pill-email">
-        <span class="contact-pill-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-        admin@bicpabrunei.com
-      </a>
-      <a onclick="event.stopPropagation()" href="https://bicpabrunei.com" target="_blank" rel="noopener noreferrer" class="contact-pill pill-website">
-        <span class="contact-pill-icon"><svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></span>
-        Website
-      </a>
-    </div>
-    <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('bicpa-detail')">View</button>
+</article>
+      <article class="private-dir-card private-dir-card--teal" data-search="bicpa academy unit 1–3, block a, regent square, kiulap, be1518 +673 2233945 admin@bicpabrunei.com @bicpa regent square kiulap bicpa">
+  <img class="private-dir-card-logo" src="assets/logos/logo-5a3d8cfb5819bd.png" alt="BICPA Academy logo" loading="lazy">
+  <div class="private-dir-card-content">
+    <div><h2>BICPA Academy</h2><p class="private-dir-card-address">Unit 1–3, Block A, Regent Square, Kiulap, BE1518</p></div>
+    <div class="private-dir-contact-row"><button type="button" class="private-dir-copy" data-copy="+673 2233945" aria-label="Copy phone number for BICPA Academy" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2z"/></svg><span>+673 2233945</span></button><button type="button" class="private-dir-copy" data-copy="admin@bicpabrunei.com" aria-label="Copy email address for BICPA Academy" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg><span>admin@bicpabrunei.com</span></button><button type="button" class="private-dir-copy" data-copy="@bicpa" aria-label="Copy social handle for BICPA Academy" onclick="copyPrivateDirectoryValue(this)"><span class="private-dir-at" aria-hidden="true">@</span><span>@bicpa</span></button></div>
+    <footer class="private-dir-actions">
+      <a class="private-dir-website" href="https://www.bicpabrunei.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>Website</span></a>
+      <a class="private-dir-view" href="#" onclick="showPage('bicpa-detail'); return false;" aria-label="View BICPA Academy profile"><span>View</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 10.6 5.4l5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8-8-8z"/></svg></a>
+    </footer>
   </div>
-
-  <!-- UNIKLEARN (AN-NUR HARAPAN) -->
-  <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('uniklearn-detail')">
-    <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="assets/logos/logo-4f18d1fcbb0417.png"
-         onerror="this.src='assets/logos/logo-0c54faf5b4313a.png';" alt="Uniklearn Logo">
-    <div class="matrix-item-bold-title">Uniklearn (An-Nur Harapan)</div>
-    <div class="matrix-item-meta-text" style="margin-bottom:16px;">
-      B17, Simpang 336-52,<br>Jalan Kebangsaan, BA1210,<br>Brunei Darussalam<br><br>
-      <strong>Tel:</strong> +673 8123736
-    </div>
-    <div class="contact-pill-row">
-      <a onclick="event.stopPropagation()" href="mailto:info@annurharapan.com" class="contact-pill pill-email">
-        <span class="contact-pill-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-        info@annurharapan.com
-      </a>
-      <a onclick="event.stopPropagation()" href="https://www.annurharapan.com" target="_blank" rel="noopener noreferrer" class="contact-pill pill-website">
-        <span class="contact-pill-icon"><svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></span>
-        Website
-      </a>
-    </div>
-    <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('uniklearn-detail')">View</button>
+</article>
+      <article class="private-dir-card private-dir-card--navy" data-search="uniklearn (an-nur harapan) b17, simpang 336–52, jalan kebangsaan, ba1210 +673 8123736 info@annurharapan.com @uniklearn an-nur harapan jalan kebangsaan uniklearn">
+  <img class="private-dir-card-logo" src="assets/logos/logo-4f18d1fcbb0417.png" alt="Uniklearn (An-Nur Harapan) logo" loading="lazy">
+  <div class="private-dir-card-content">
+    <div><h2>Uniklearn (An-Nur Harapan)</h2><p class="private-dir-card-address">B17, Simpang 336–52, Jalan Kebangsaan, BA1210</p></div>
+    <div class="private-dir-contact-row"><button type="button" class="private-dir-copy" data-copy="+673 8123736" aria-label="Copy phone number for Uniklearn (An-Nur Harapan)" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2z"/></svg><span>+673 8123736</span></button><button type="button" class="private-dir-copy" data-copy="info@annurharapan.com" aria-label="Copy email address for Uniklearn (An-Nur Harapan)" onclick="copyPrivateDirectoryValue(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg><span>info@annurharapan.com</span></button><button type="button" class="private-dir-copy" data-copy="@uniklearn" aria-label="Copy social handle for Uniklearn (An-Nur Harapan)" onclick="copyPrivateDirectoryValue(this)"><span class="private-dir-at" aria-hidden="true">@</span><span>@uniklearn</span></button></div>
+    <footer class="private-dir-actions">
+      <a class="private-dir-website" href="https://www.annurharapan.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>Website</span></a>
+      <a class="private-dir-view" href="#" onclick="showPage('uniklearn-detail'); return false;" aria-label="View Uniklearn (An-Nur Harapan) profile"><span>View</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 10.6 5.4l5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8-8-8z"/></svg></a>
+    </footer>
   </div>
-
+</article>
+    </section>
+    <div class="private-dir-empty" id="private-institution-empty" hidden><strong>No matching institutions</strong>Try searching by college name, area, or social handle.</div>
+  </main>
+  <div class="private-dir-toast" id="private-institution-toast" role="status" aria-live="polite" hidden>Copied to clipboard</div>
 </div>
-</div>
+<script>
+  var privateDirectoryToastTimer = null;
+  function filterPrivateInstitutions(query) {
+    var normalized = String(query || '').trim().toLowerCase();
+    var cards = document.querySelectorAll('#private-institution-grid .private-dir-card');
+    var visible = 0;
+    cards.forEach(function(card) {
+      var haystack = (card.getAttribute('data-search') || '') + ' ' + card.textContent.toLowerCase();
+      var matches = !normalized || haystack.indexOf(normalized) !== -1;
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    });
+    var empty = document.getElementById('private-institution-empty');
+    var count = document.getElementById('private-institution-count');
+    if (empty) empty.hidden = visible > 0;
+    if (count) count.textContent = visible + (visible === 1 ? ' institution' : ' institutions');
+  }
+  function showPrivateDirectoryToast(message) {
+    var toast = document.getElementById('private-institution-toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    if (privateDirectoryToastTimer) clearTimeout(privateDirectoryToastTimer);
+    privateDirectoryToastTimer = setTimeout(function() { toast.hidden = true; }, 2200);
+  }
+  function copyPrivateDirectoryValue(button) {
+    var value = button && button.getAttribute('data-copy');
+    if (!value) return;
+    function copyFallback() {
+      var field = document.createElement('textarea');
+      field.value = value;
+      field.style.position = 'fixed'; field.style.opacity = '0';
+      document.body.appendChild(field); field.select();
+      var copied = false;
+      try { copied = document.execCommand('copy'); } catch (err) {}
+      field.remove();
+      showPrivateDirectoryToast(copied ? 'Copied: ' + value : 'Could not copy. Please select the text.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(function() { showPrivateDirectoryToast('Copied: ' + value); }).catch(copyFallback);
+    } else copyFallback();
+  }
+</script>
 
 <div id="page-inst-training" class="page-content">
   <button class="portal-back-btn" onclick="showPage('hub-institutions')">← Back to Institutions</button>
