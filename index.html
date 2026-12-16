@@ -1260,6 +1260,35 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   }
 }
 
+/* Clean, unboxed logo treatment across institutions and profiles. */
+.matrix-item-logo,
+.profile-hero-logo,
+.profile-mini-logo {
+  display: block;
+  object-fit: contain;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 5px 9px rgba(15, 49, 70, 0.18));
+  transition: transform .24s ease, filter .24s ease;
+}
+.matrix-item-logo { width: 96px; height: 96px; }
+.profile-hero-logo { width: 76px; height: 76px; }
+.profile-mini-logo { width: 56px; height: 56px; }
+.profile-matrix-item:hover .matrix-item-logo,
+.detail-layout-page .profile-hero-banner:hover .profile-hero-logo,
+.profile-mini-logo:hover {
+  transform: translateY(-3px) scale(1.045);
+  filter: drop-shadow(0 9px 14px rgba(0, 136, 153, 0.28));
+}
+.detail-layout-page .profile-hero-logo { background: transparent !important; border: 0 !important; padding: 0 !important; }
+.hub-card-logo { filter: drop-shadow(0 5px 10px rgba(255, 255, 255, 0.25)); }
+@media (prefers-reduced-motion: reduce) {
+  .matrix-item-logo, .profile-hero-logo, .profile-mini-logo { transition: none; }
+}
+
 </style>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
@@ -1386,7 +1415,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-qtm44j9dYkI-JI7xAfhfEXD9lr7wv0VQuw&s" onerror="this.src='https://via.placeholder.com/80?text=Pathway';" alt="Pathway Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-5140f1a9919295.png" onerror="this.src='assets/logos/logo-ddf26df6b08f86.png';" alt="Pathway Logo">
       <div class="profile-hero-title">Education & Career Pathways for BTEC</div>
     </div>
 
@@ -1475,8 +1504,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     <!-- Maktab Duli -->
     <div class="profile-matrix-item">
       <img class="matrix-item-logo" style="margin-bottom:12px;"
-           src="https://media.licdn.com/dms/image/v2/C4D0BAQHWnNKrOpfszw/company-logo_200_200/company-logo_200_200/0/1630574339668/maktabduli_logo?e=2147483647&v=beta&t=Etw021UN5BiYerrelcy54BkJYHA6gYe8GNvrvBQ0r_w"
-           onerror="this.src='https://via.placeholder.com/80?text=MD';"
+           src="assets/logos/logo-25610255b528de.png"
+           onerror="this.src='assets/logos/logo-5431b3b6279c36.png';"
            alt="Maktab Duli Logo">
       <div class="matrix-item-bold-title">Maktab Duli Pengiran Muda Al-Muhtadee Billah</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -1491,7 +1520,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     <!-- PTE Meragang -->
     <div class="profile-matrix-item">
       <img class="matrix-item-logo" style="margin-bottom:12px;"
-           src="https://upload.wikimedia.org/wikipedia/en/b/bd/Meragang_Sixth_Form_Centre_logo.png"
+           src="assets/logos/logo-ff5afbfc679f88.png"
            onerror="this.src='https://via.placeholder.com/80?text=PTEM';"
            alt="PTE Meragang Logo">
       <div class="matrix-item-bold-title">Pusat Tingkatan Enam Meragang</div>
@@ -1507,8 +1536,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     <!-- Maktab Sains -->
     <div class="profile-matrix-item">
       <img class="matrix-item-logo" style="margin-bottom:12px;"
-           src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRHCdAtH416lg_Q1fMsz5wctsdLb1jBWgxSQ&s"
-           onerror="this.src='https://via.placeholder.com/80?text=MSPSBS';"
+           src="assets/logos/logo-cb3896a1301f7d.png"
+           onerror="this.src='assets/logos/logo-ee78dc33c37314.png';"
            alt="Maktab Sains Logo">
       <div class="matrix-item-bold-title">Maktab Sains Paduka Seri Begawan Sultan</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -1523,8 +1552,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     <!-- PTE Sengkurong -->
     <div class="profile-matrix-item">
       <img class="matrix-item-logo" style="margin-bottom:12px;"
-           src="https://upload.wikimedia.org/wikipedia/en/7/73/Sengkurong_Sixth_Form_Centre.jpeg"
-           onerror="this.src='https://via.placeholder.com/80?text=PTES';"
+           src="assets/logos/logo-1a60dd06181f27.png"
+           onerror="this.src='assets/logos/logo-1fb794e637f3f0.png';"
            alt="PTE Sengkurong Logo">
       <div class="matrix-item-bold-title">Pusat Tingkatan Enam Sengkurong</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -1539,7 +1568,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     <!-- PTE Tutong -->
     <div class="profile-matrix-item">
       <img class="matrix-item-logo" style="margin-bottom:12px;"
-           src="https://upload.wikimedia.org/wikipedia/en/e/e6/Tutong_Sixth_Form_Centre_logo.png"
+           src="assets/logos/logo-4695afc94fb87c.png"
            onerror="this.src='https://via.placeholder.com/80?text=PTET';"
            alt="PTE Tutong Logo">
       <div class="matrix-item-bold-title">Pusat Tingkatan Enam Tutong</div>
@@ -1555,8 +1584,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     <!-- PTE Belait -->
     <div class="profile-matrix-item">
       <img class="matrix-item-logo" style="margin-bottom:12px;"
-           src="https://upload.wikimedia.org/wikipedia/en/2/2d/Pusat_Tingkatan_Enam_Belait.jpg"
-           onerror="this.src='https://via.placeholder.com/80?text=PTEB';"
+           src="assets/logos/logo-ae80612c6ece31.png"
+           onerror="this.src='assets/logos/logo-1d3dda12360569.png';"
            alt="PTE Belait Logo">
       <div class="matrix-item-bold-title">Pusat Tingkatan Enam Belait</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -1580,7 +1609,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- UNIVERSITI BRUNEI DARUSSALAM -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('ubd-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://upload.wikimedia.org/wikipedia/en/thumb/a/af/Universiti_Brunei_Darussalam_logo.svg/960px-Universiti_Brunei_Darussalam_logo.svg.png"
+         src="assets/logos/logo-f3f0501e293b00.png"
          onerror="this.src='https://via.placeholder.com/80?text=UBD';" alt="Universiti Brunei Darussalam Logo">
     <div class="matrix-item-bold-title">Universiti Brunei Darussalam</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -1603,8 +1632,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- UNIVERSITI TEKNOLOGI BRUNEI -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('utb-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKZYbr_BBpDHb__1jEdsXOWU65Jh8bysXZNQ&s"
-         onerror="this.src='https://via.placeholder.com/80?text=UTB';" alt="Universiti Teknologi Brunei Logo">
+         src="assets/logos/logo-c35d1745b71cdf.png"
+         onerror="this.src='assets/logos/logo-2a88e92042663f.png';" alt="Universiti Teknologi Brunei Logo">
     <div class="matrix-item-bold-title">Universiti Teknologi Brunei</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Jalan Tungku Link, Gadong,<br>BE1410 Brunei Darussalam<br><br>
@@ -1626,8 +1655,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- UNIVERSITI ISLAM SULTAN SHARIF ALI -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('unissa-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://upload.wikimedia.org/wikipedia/en/2/24/Crest_of_Sultan_Sharif_Ali_Islamic_University.png"
-         onerror="this.src='https://via.placeholder.com/80?text=UNISSA';" alt="Universiti Islam Sultan Sharif Ali Logo">
+         src="assets/logos/logo-4a1af59a181177.png"
+         onerror="this.src='assets/logos/logo-1147812097d8e8.png';" alt="Universiti Islam Sultan Sharif Ali Logo">
     <div class="matrix-item-bold-title">Universiti Islam Sultan Sharif Ali</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Simpang 347, Jalan Pasar Gadong,<br>Bandar Seri Begawan, BE1310<br><br>
@@ -1649,8 +1678,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- KOLEJ UNIVERSITI PERGURUAN UGAMA SERI BEGAWAN -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('kupusb-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://www.kupu-sb.edu.bn/wp-content/uploads/2025/08/kupusbLogo-scaled.png"
-         onerror="this.src='https://via.placeholder.com/80?text=KUPU+SB';" alt="Kolej Universiti Perguruan Ugama Seri Begawan Logo">
+         src="assets/logos/logo-adc151471f295a.png"
+         onerror="this.src='assets/logos/logo-80b24d13454718.png';" alt="Kolej Universiti Perguruan Ugama Seri Begawan Logo">
     <div class="matrix-item-bold-title">Kolej Universiti Perguruan Ugama Seri Begawan</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Jalan Raja Isteri P.A.S.,<br>Bandar Seri Begawan, BA2111<br><br>
@@ -1682,7 +1711,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- 1. IBTE -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('ibte-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://upload.wikimedia.org/wikipedia/en/c/c9/Institute_of_Brunei_Technical_Education_logo.png"
+         src="assets/logos/logo-ced066696a0e40.png"
          onerror="this.src='https://via.placeholder.com/80?text=IBTE';" alt="Institut Pendidikan Teknikal Brunei Logo">
     <div class="matrix-item-bold-title">Institut Pendidikan Teknikal Brunei (IBTE)</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -1705,8 +1734,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- 2. POLITEKNIK BRUNEI -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('pb-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://upload.wikimedia.org/wikipedia/en/9/9f/Brunei_Polytechnic.png"
-         onerror="this.src='https://via.placeholder.com/80?text=PB';" alt="Politeknik Brunei Logo">
+         src="assets/logos/logo-5516c8340dd793.png"
+         onerror="this.src='assets/logos/logo-5f067e3861dfff.png';" alt="Politeknik Brunei Logo">
     <div class="matrix-item-bold-title">Politeknik Brunei (PB)</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Block 2E Ong Sum Ping Condo,<br>Jalan Ong Sum Ping, BSB,<br>BA1311, Brunei Darussalam<br><br>
@@ -1728,8 +1757,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- 3. PUSAT PEMBANGUNAN BELIA (PPB) -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('ppb-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://static.wixstatic.com/media/179b4c_686061c512f944e38c1b93541f24a58b~mv2.png"
-         onerror="this.src='https://via.placeholder.com/80?text=PPB';" alt="Pusat Pembangunan Belia Logo">
+         src="assets/logos/logo-1dbcf88c6e3ed9.png"
+         onerror="this.src='assets/logos/logo-1424e8b77d775d.png';" alt="Pusat Pembangunan Belia Logo">
     <div class="matrix-item-bold-title">Pusat Pembangunan Belia (PPB)</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Lebuhraya Muara - Tutong,<br>Kg. Lambak Kanan, BC2515,<br>Brunei Darussalam<br><br>
@@ -1751,8 +1780,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- 4. PUSAT LATIHAN KESENIAN DAN PERTUKANGAN TANGAN BRUNEI -->
   <div class="profile-matrix-item">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOQEDgowpM8m455gR5JMrkLXXkxFfUMVFF-Q&s"
-         onerror="this.src='https://via.placeholder.com/80?text=PLKPTB';" alt="Pusat Latihan Kesenian Logo">
+         src="assets/logos/logo-ddedcd9296c33d.png"
+         onerror="this.src='assets/logos/logo-d026f68df31cbd.png';" alt="Pusat Latihan Kesenian Logo">
     <div class="matrix-item-bold-title">Pusat Latihan Kesenian & Pertukangan Tangan Brunei</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Jalan Resettlement,<br>Bandar Seri Begawan, BS8111,<br>Brunei Darussalam<br><br>
@@ -1773,7 +1802,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- 5. LIFELONG LEARNING CENTRE (L3C) -->
   <div class="profile-matrix-item">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://ihs.ubd.edu.bn/wp-content/uploads/2024/03/L3C-logo-colour-1024x231-1.png"
+         src="assets/logos/logo-61be5a1287e6cb.png"
          onerror="this.src='https://via.placeholder.com/80?text=L3C';" alt="L3C Logo">
     <div class="matrix-item-bold-title">Pusat Pembelajaran Sepanjang Hayat (L3C)</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -1873,8 +1902,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- LAKSAMANA COLLEGE OF BUSINESS -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('lcb-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLCFrfX2pR3C7ES4sFk-TaWveipsFZA8s2ooaolr5VePriwYTiCn3uZ6nN&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=LCB';" alt="LCB Logo">
+         src="assets/logos/logo-2f87ea070364e9.png"
+         onerror="this.src='assets/logos/logo-85a93175cc2969.png';" alt="LCB Logo">
     <div class="matrix-item-bold-title">Laksamana College of Business</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Roof Top, Plaza Abdul Razak,<br>Jalan Kebangsaan, BSB,<br>BA1712, Brunei Darussalam<br><br>
@@ -1892,8 +1921,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- KOLEJ INTERNATIONAL GRADUATE STUDIES -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('kigs-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1vw99-x9L4HU_RLOg49jCgVjHtxa4fD71IhCDcEdb526FSn6F2AbY12I&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=KIGS';" alt="KIGS Logo">
+         src="assets/logos/logo-fbc51678b840a3.png"
+         onerror="this.src='assets/logos/logo-587d27f5c39c3a.png';" alt="KIGS Logo">
     <div class="matrix-item-bold-title">Kolej International Graduate Studies</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Blok Tengah Kompleks Setia Kenangan, Lot 22083<br>Kiulap, Mukim Gadong<br>BE1518, Brunei Darussalam<br><br>
@@ -1911,8 +1940,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- COSMOPOLITAN COLLEGE OF COMMERCE AND TECHNOLOGY -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('ccct-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTB0e_qWyn9MttYOrZim6FXaLMHIoHgXs1YzGOTP5nxg&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=CCCT';" alt="CCCT Logo">
+         src="assets/logos/logo-826404b5f5fb9c.png"
+         onerror="this.src='assets/logos/logo-9607e75eba07e4.png';" alt="CCCT Logo">
     <div class="matrix-item-bold-title">Cosmopolitan College of Commerce and Technology</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Jaya Setia Square, Simpang 13,<br>Kampong Jaya Setia, Jalan Berakas,<br>BB2713, Brunei Darussalam<br><br>
@@ -1930,8 +1959,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- JPMC COLLEGE OF HEALTH SCIENCES -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('jpmc-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn6_bBSWenTQv46BU96tKIAYmdbSZChRK_EuGGYiBcSg&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=JPMC';" alt="JPMC Logo">
+         src="assets/logos/logo-be72512c2ae50c.png"
+         onerror="this.src='assets/logos/logo-85afe24f3b10a3.png';" alt="JPMC Logo">
     <div class="matrix-item-bold-title">JPMC College of Health Sciences</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Block 2C, East Wing,<br>Jalan Ong Sum Ping, BSB,<br>BA1311, Brunei Darussalam<br><br>
@@ -1949,8 +1978,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- MICRONET INTERNATIONAL COLLEGE -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('micronet-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKdzel0ucRCtfyNYZuuDpdDRh4uFDQded5GXAuYfhmgA&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=Micronet';" alt="Micronet Logo">
+         src="assets/logos/logo-4d6f26e060fbea.png"
+         onerror="this.src='assets/logos/logo-957aa675b4ee17.png';" alt="Micronet Logo">
     <div class="matrix-item-bold-title">Micronet International College</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       No.11 & 12, Kompleks Hj Tahir 2,<br>Sg. Gadong Menglait, BSB,<br>BE4119, Brunei Darussalam<br><br>
@@ -1968,8 +1997,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- KEMUDA INSTITUTE -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('kemuda-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://upload.wikimedia.org/wikipedia/en/b/ba/Kemuda-logo.gif"
-         onerror="this.src='https://via.placeholder.com/80?text=Kemuda';" alt="Kemuda Logo">
+         src="assets/logos/logo-e1e5b17c4034a2.png"
+         onerror="this.src='assets/logos/logo-b59c02fa600bc0.png';" alt="Kemuda Logo">
     <div class="matrix-item-bold-title">Kemuda Institute</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Unit 25, Ground Floor, Spg 633,<br>Jln Beribi, Mukim Gadong,<br>BE1118, Brunei Darussalam<br><br>
@@ -1987,8 +2016,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- HADTECH COLLEGE -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('hadtech-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://hadtech.edu.bn/wp-content/uploads/elementor/thumbs/Hadtech_College_Logo-1-3-r34m9d2ef2ah84xw0qegpiyv6jh9a2vrtbp55ayhjk.png"
-         onerror="this.src='https://via.placeholder.com/80?text=HADtech';" alt="HADtech Logo">
+         src="assets/logos/logo-32f8569265e55c.png"
+         onerror="this.src='assets/logos/logo-1847b1b1f0787e.png';" alt="HADtech Logo">
     <div class="matrix-item-bold-title">HADtech College</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Simpang 175, Jalan Telanai,<br>Bandar Seri Begawan, BA2312,<br>Brunei Darussalam<br><br>
@@ -2006,8 +2035,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- BICPA ACADEMY -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('bicpa-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://bicpabrunei.com/wp-content/uploads/2022/08/favico-300x300.png"
-         onerror="this.src='https://via.placeholder.com/80?text=BICPA';" alt="BICPA Logo">
+         src="assets/logos/logo-5a3d8cfb5819bd.png"
+         onerror="this.src='assets/logos/logo-b8c6613601798d.png';" alt="BICPA Logo">
     <div class="matrix-item-bold-title">BICPA Academy</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Unit 1-3, 1st Floor, Block A,<br>Regent Square, Simpang 150,<br>Kiulap, BE1518, Brunei<br><br>
@@ -2029,8 +2058,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- UNIKLEARN (AN-NUR HARAPAN) -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('uniklearn-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://www.annurharapan.com/assets/an-nur/img/logo/Vector-Smart-Object.png"
-         onerror="this.src='https://via.placeholder.com/80?text=Uniklearn';" alt="Uniklearn Logo">
+         src="assets/logos/logo-4f18d1fcbb0417.png"
+         onerror="this.src='assets/logos/logo-0c54faf5b4313a.png';" alt="Uniklearn Logo">
     <div class="matrix-item-bold-title">Uniklearn (An-Nur Harapan)</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       B17, Simpang 336-52,<br>Jalan Kebangsaan, BA1210,<br>Brunei Darussalam<br><br>
@@ -2062,8 +2091,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     <!-- FINDLAY EDUCATION SERVICES -->
     <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('findlay-detail')">
       <img class="matrix-item-logo" style="margin-bottom:12px;"
-           src="https://findlaybsb.com/wp-content/uploads/2022/05/New-Logo-1-267x300.png"
-           onerror="this.src='https://via.placeholder.com/80?text=Findlay';"
+           src="assets/logos/logo-c8bc3a96ffd7a2.png"
+           onerror="this.src='assets/logos/logo-f87db7eb8b9b88.png';"
            alt="Findlay Logo">
       <div class="matrix-item-bold-title">Findlay Education Services</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -2084,8 +2113,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
     <!-- HRD SERVICES (HRDS) -->
     <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('hrds-detail')">
       <img class="matrix-item-logo" style="margin-bottom:12px;"
-           src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCr5v8sHdnABUJtWhYTvUZ3FFhTe-hYP2A4JqrQ_35sPDdizhzD1bz50E&s=10"
-           onerror="this.src='https://via.placeholder.com/80?text=HRDS';"
+           src="assets/logos/logo-cb56db18e0259c.png"
+           onerror="this.src='assets/logos/logo-889bf79f9c1903.png';"
            alt="HRDS Logo">
       <div class="matrix-item-bold-title">HRD Services (HRDS)</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -2145,8 +2174,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- MINISTRY OF EDUCATION SCHOLARSHIP -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('moe-gov-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaPLu31gh2NfVv9Tz-0KHmCPxWJcZfTWpreCi7Lz0AIC78R1H_gnxDKVlL&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=MOE';" alt="MOE Logo">
+         src="assets/logos/logo-c936c663aed147.png"
+         onerror="this.src='assets/logos/logo-65be3b148882fd.png';" alt="MOE Logo">
     <div class="matrix-item-bold-title">Ministry of Education Scholarship</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       5th Floor, Dept. of Scholarship Management,<br>Block C, Lapangan Terbang Lama, Berakas,<br>BSB, BB3510, Brunei Darussalam<br><br>
@@ -2164,8 +2193,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- SULTAN'S SCHOLAR SCHEME -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('sultan-gov-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI9lepNidy6ojS40lrTzwWjxq9J1N5V4KHnmKhU4ayNASo6K8jfg9524s&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=Sultan%27s+Scholar';" alt="Sultan's Scholar Logo">
+         src="assets/logos/logo-772fc79aae72c8.png"
+         onerror="this.src='assets/logos/logo-5f9d636c9b2ae7.png';" alt="Sultan's Scholar Logo">
     <div class="matrix-item-bold-title">Sultan's Scholar Scheme</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Bahagian Biasiswa "Sultan's Scholar",<br>Ibu Pejabat YSHHB, Jln Perdana Menteri,<br>BSB, BA1511, Brunei Darussalam<br><br>
@@ -2183,8 +2212,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- SUPREME COMMANDER MINDEF SCHOLARSHIP -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('mindef-gov-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://www.mindef.gov.bn/wp-content/uploads/2025/08/Mindef-Logo-Edited-Edited.png"
-         onerror="this.src='https://via.placeholder.com/80?text=MINDEF';" alt="MINDEF Logo">
+         src="assets/logos/logo-ca9f4d43053e80.png"
+         onerror="this.src='assets/logos/logo-5ae63ee376ff9a.png';" alt="MINDEF Logo">
     <div class="matrix-item-bold-title">Supreme Commander MINDEF Scholarship</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Scholarship Section, Dir. of Admin & Manpower,<br>Bolkiah Garrison, BSB, BB3510,<br>Brunei Darussalam<br><br>
@@ -2202,7 +2231,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- BRUNEI DARUSSALAM GOVERNMENT SCHOLARSHIP (BDGS) -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('bdgs-gov-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Ministry_of_Foreign_Affairs_Brunei_logo.svg"
+         src="assets/logos/logo-baeb38e0dae370.png"
          onerror="this.src='https://via.placeholder.com/80?text=MFA';" alt="MFA Logo">
     <div class="matrix-item-bold-title">Brunei Darussalam Government Scholarship (BDGS)</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -2231,8 +2260,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- HIGH COMMISSION OF INDIA -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('india-foreign-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://www.hcindiabrunei.gov.in/images/ashok_chakra.png"
-         onerror="this.src='https://via.placeholder.com/80?text=India';" alt="India High Commission Logo">
+         src="assets/logos/logo-42835f6b666621.png"
+         onerror="this.src='assets/logos/logo-dfc343bef53c84.png';" alt="India High Commission Logo">
     <div class="matrix-item-bold-title">High Commission of India</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Lot No. 5375, Jalan Duta,<br>Kampong Anggerek Desa, BSB,<br>BB3713, Brunei Darussalam<br><br>
@@ -2250,8 +2279,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- EMBASSY OF JAPAN -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('japan-foreign-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf5-yIYwWFnzK4D5j2byniyWZdaYCiBtRaoKGIhU3ud5L1ROk0Rw0QSg0&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=Japan';" alt="Embassy of Japan Logo">
+         src="assets/logos/logo-9ce4417e37dfb6.png"
+         onerror="this.src='assets/logos/logo-1f120c234f71c1.png';" alt="Embassy of Japan Logo">
     <div class="matrix-item-bold-title">Embassy of Japan</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       House No. 33, Simpang 122,<br>Kampong Kiulap, BSB,<br>BE1518, Brunei Darussalam<br><br>
@@ -2269,8 +2298,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- EMBASSY OF THE REPUBLIC OF KOREA -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('korea-foreign-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://bruneimaps.com/wp-content/uploads/2024/05/Embassy-of-the-Republic-of-Korea-Logo.jpg"
-         onerror="this.src='https://via.placeholder.com/80?text=Korea';" alt="Embassy of Korea Logo">
+         src="assets/logos/logo-efd7dc8bf1e673.png"
+         onerror="this.src='assets/logos/logo-cfb17ba158cd0f.png';" alt="Embassy of Korea Logo">
     <div class="matrix-item-bold-title">Embassy of the Republic of Korea</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Lot No. 24160, Simpang 336-17,<br>Jalan Kebangsaan, Kampong Tilong,<br>BSB, BC3315, Brunei Darussalam<br><br>
@@ -2288,8 +2317,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- U.S. EMBASSY -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('usa-foreign-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgtZAHh0SUcfGW-JU9K0p3iirlO2acho8k6efDswuKQRwJSQAEKSiPKEQ&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=USA';" alt="Embassy of the USA Logo">
+         src="assets/logos/logo-3db6b9b964f45b.png"
+         onerror="this.src='assets/logos/logo-67f5ccd600c15f.png';" alt="Embassy of the USA Logo">
     <div class="matrix-item-bold-title">U.S. Embassy</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Simpang 336-52-16-9,<br>Jalan Kebangsaan, BSB,<br>BC4115, Brunei Darussalam<br><br>
@@ -2307,8 +2336,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
   <!-- EMBASSY OF THE REPUBLIC OF TÜRKIYE -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('turkiye-foreign-detail')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKMW1zErpYm0klfMIQgtw5GO4BsF3DwtZgOj4RJx-BC6tDfnC02zg-9Og&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=Turkiye';" alt="Embassy of Turkiye Logo">
+         src="assets/logos/logo-10956c023bd498.png"
+         onerror="this.src='assets/logos/logo-6646d5c05a9000.png';" alt="Embassy of Turkiye Logo">
     <div class="matrix-item-bold-title">Embassy of the Republic of Turkiye</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       No. 27, Simpang 52,<br>Kampong Manggis Satu, Jalan Muara,<br>BSB, BC3615, Brunei Darussalam<br><br>
@@ -2332,7 +2361,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://upload.wikimedia.org/wikipedia/en/thumb/a/af/Universiti_Brunei_Darussalam_logo.svg/960px-Universiti_Brunei_Darussalam_logo.svg.png" onerror="this.src='https://via.placeholder.com/80?text=UBD';" alt="UBD Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-f3f0501e293b00.png" onerror="this.src='https://via.placeholder.com/80?text=UBD';" alt="UBD Logo">
       <div class="profile-hero-title">Universiti Brunei Darussalam (UBD)</div>
           <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2368,7 +2397,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKZYbr_BBpDHb__1jEdsXOWU65Jh8bysXZNQ&s" onerror="this.src='https://via.placeholder.com/80?text=UTB';" alt="UTB Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-c35d1745b71cdf.png" onerror="this.src='assets/logos/logo-2a88e92042663f.png';" alt="UTB Logo">
       <div class="profile-hero-title">Universiti Teknologi Brunei (UTB)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2404,7 +2433,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://upload.wikimedia.org/wikipedia/en/2/24/Crest_of_Sultan_Sharif_Ali_Islamic_University.png" onerror="this.src='https://via.placeholder.com/80?text=UNISSA';" alt="UNISSA Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-4a1af59a181177.png" onerror="this.src='assets/logos/logo-1147812097d8e8.png';" alt="UNISSA Logo">
       <div class="profile-hero-title">Universiti Islam Sultan Sharif Ali (UNISSA)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2440,7 +2469,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://www.kupu-sb.edu.bn/wp-content/uploads/2025/08/kupusbLogo-scaled.png" onerror="this.src='https://via.placeholder.com/80?text=KUPU+SB';" alt="KUPU SB Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-adc151471f295a.png" onerror="this.src='assets/logos/logo-80b24d13454718.png';" alt="KUPU SB Logo">
       <div class="profile-hero-title">Kolej Universiti Perguruan Ugama Seri Begawan (KUPU SB)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2477,7 +2506,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://upload.wikimedia.org/wikipedia/en/c/c9/Institute_of_Brunei_Technical_Education_logo.png" onerror="this.src='https://via.placeholder.com/80?text=IBTE';" alt="IBTE Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-ced066696a0e40.png" onerror="this.src='https://via.placeholder.com/80?text=IBTE';" alt="IBTE Logo">
       <div class="profile-hero-title">Institute of Brunei Technical Education (IBTE)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2514,7 +2543,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://upload.wikimedia.org/wikipedia/en/9/9f/Brunei_Polytechnic.png" onerror="this.src='https://via.placeholder.com/80?text=PB';" alt="Politeknik Brunei Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-5516c8340dd793.png" onerror="this.src='assets/logos/logo-5f067e3861dfff.png';" alt="Politeknik Brunei Logo">
       <div class="profile-hero-title">Politeknik Brunei (PB)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2550,7 +2579,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://static.wixstatic.com/media/179b4c_686061c512f944e38c1b93541f24a58b~mv2.png" onerror="this.src='https://via.placeholder.com/80?text=PPB';" alt="PPB Emblem">
+      <img class="profile-hero-logo" src="assets/logos/logo-1dbcf88c6e3ed9.png" onerror="this.src='assets/logos/logo-1424e8b77d775d.png';" alt="PPB Emblem">
       <div class="profile-hero-title">Pusat Pembangunan Belia (PPB)</div>
       <a class="profile-hero-btn" href="https://www.instagram.com/pusat_pembangunan_belia/?hl=en" target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2593,7 +2622,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOQEDgowpM8m455gR5JMrkLXXkxFfUMVFF-Q&s" onerror="this.src='https://via.placeholder.com/80?text=Kesenian';" alt="Pusat Kesenian Emblem">
+      <img class="profile-hero-logo" src="assets/logos/logo-ddedcd9296c33d.png" onerror="this.src='assets/logos/logo-d0a881dcc5d84a.png';" alt="Pusat Kesenian Emblem">
       <div class="profile-hero-title">Pusat Latihan Kesenian dan Pertukangan Tangan Brunei</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2630,7 +2659,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://ihs.ubd.edu.bn/wp-content/uploads/2024/03/L3C-logo-colour-1024x231-1.png" onerror="this.src='https://via.placeholder.com/80?text=L3C';" alt="L3C Emblem">
+      <img class="profile-hero-logo" src="assets/logos/logo-61be5a1287e6cb.png" onerror="this.src='https://via.placeholder.com/80?text=L3C';" alt="L3C Emblem">
       <div class="profile-hero-title">Pusat Pembelajaran Sepanjang Hayat (L3C)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2667,7 +2696,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLCFrfX2pR3C7ES4sFk-TaWveipsFZA8s2ooaolr5VePriwYTiCn3uZ6nN&s=10" onerror="this.src='https://via.placeholder.com/80?text=LCB';" alt="LCB Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-2f87ea070364e9.png" onerror="this.src='assets/logos/logo-85a93175cc2969.png';" alt="LCB Logo">
       <div class="profile-hero-title">Laksamana College of Business (LCB)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2704,7 +2733,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1vw99-x9L4HU_RLOg49jCgVjHtxa4fD71IhCDcEdb526FSn6F2AbY12I&s=10" onerror="this.src='https://via.placeholder.com/80?text=KIGS';" alt="KIGS Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-fbc51678b840a3.png" onerror="this.src='assets/logos/logo-587d27f5c39c3a.png';" alt="KIGS Logo">
       <div class="profile-hero-title">Kolej International Graduate Studies (KIGS)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2742,7 +2771,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTB0e_qWyn9MttYOrZim6FXaLMHIoHgXs1YzGOTP5nxg&s=10" onerror="this.src='https://via.placeholder.com/80?text=CCCT';" alt="CCCT Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-826404b5f5fb9c.png" onerror="this.src='assets/logos/logo-9607e75eba07e4.png';" alt="CCCT Logo">
       <div class="profile-hero-title">Cosmopolitan College of Commerce & Technology (CCCT)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2779,7 +2808,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn6_bBSWenTQv46BU96tKIAYmdbSZChRK_EuGGYiBcSg&s=10" onerror="this.src='https://via.placeholder.com/80?text=JCHS';" alt="JCHS Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-be72512c2ae50c.png" onerror="this.src='assets/logos/logo-562e9af76a94e1.png';" alt="JCHS Logo">
       <div class="profile-hero-title">JPMC College of Health Sciences (JCHS)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2816,7 +2845,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKdzel0ucRCtfyNYZuuDpdDRh4uFDQded5GXAuYfhmgA&s=10" onerror="this.src='https://via.placeholder.com/80?text=Micronet';" alt="Micronet Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-4d6f26e060fbea.png" onerror="this.src='assets/logos/logo-957aa675b4ee17.png';" alt="Micronet Logo">
       <div class="profile-hero-title">Micronet International College</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2853,7 +2882,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://upload.wikimedia.org/wikipedia/en/b/ba/Kemuda-logo.gif" onerror="this.src='https://via.placeholder.com/80?text=Kemuda';" alt="Kemuda Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-e1e5b17c4034a2.png" onerror="this.src='assets/logos/logo-b59c02fa600bc0.png';" alt="Kemuda Logo">
       <div class="profile-hero-title">Kemuda Institute</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2890,7 +2919,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://hadtech.edu.bn/wp-content/uploads/elementor/thumbs/Hadtech_College_Logo-1-3-r34m9d2ef2ah84xw0qegpiyv6jh9a2vrtbp55ayhjk.png" onerror="this.src='https://via.placeholder.com/80?text=HADtech';" alt="HADtech Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-32f8569265e55c.png" onerror="this.src='assets/logos/logo-1847b1b1f0787e.png';" alt="HADtech Logo">
       <div class="profile-hero-title">HADtech College</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2927,7 +2956,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://bicpabrunei.com/wp-content/uploads/2022/08/favico-300x300.png" onerror="this.src='https://via.placeholder.com/80?text=BICPA';" alt="BICPA Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-5a3d8cfb5819bd.png" onerror="this.src='assets/logos/logo-b8c6613601798d.png';" alt="BICPA Logo">
       <div class="profile-hero-title">BICPA Academy</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -2964,7 +2993,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://www.annurharapan.com/assets/an-nur/img/logo/Vector-Smart-Object.png" onerror="this.src='https://via.placeholder.com/80?text=Uniklearn';" alt="Uniklearn Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-4f18d1fcbb0417.png" onerror="this.src='assets/logos/logo-0c54faf5b4313a.png';" alt="Uniklearn Logo">
       <div class="profile-hero-title">Uniklearn (An-Nur Harapan)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3001,7 +3030,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://findlaybsb.com/wp-content/uploads/2022/05/New-Logo-1-267x300.png" onerror="this.src='https://via.placeholder.com/80?text=Findlay';" alt="Findlay Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-c8bc3a96ffd7a2.png" onerror="this.src='assets/logos/logo-f87db7eb8b9b88.png';" alt="Findlay Logo">
       <div class="profile-hero-title">Findlay Education Services</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3038,7 +3067,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCr5v8sHdnABUJtWhYTvUZ3FFhTe-hYP2A4JqrQ_35sPDdizhzD1bz50E&s=10" onerror="this.src='https://via.placeholder.com/80?text=HRDS';" alt="HRDS Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-cb56db18e0259c.png" onerror="this.src='assets/logos/logo-889bf79f9c1903.png';" alt="HRDS Logo">
       <div class="profile-hero-title">HRD Services (HRDS)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3075,7 +3104,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaPLu31gh2NfVv9Tz-0KHmCPxWJcZfTWpreCi7Lz0AIC78R1H_gnxDKVlL&s=10" onerror="this.src='https://via.placeholder.com/80?text=MOE';" alt="MOE Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-c936c663aed147.png" onerror="this.src='assets/logos/logo-65be3b148882fd.png';" alt="MOE Logo">
       <div class="profile-hero-title">Ministry of Education (MOE) Local Scholarship</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3112,7 +3141,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI9lepNidy6ojS40lrTzwWjxq9J1N5V4KHnmKhU4ayNASo6K8jfg9524s&s=10" onerror="this.src='https://via.placeholder.com/80?text=Sultan%27s+Scholar';" alt="Sultan's Scholar Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-772fc79aae72c8.png" onerror="this.src='assets/logos/logo-5f9d636c9b2ae7.png';" alt="Sultan's Scholar Logo">
       <div class="profile-hero-title">Sultan's Scholar Scholarship Scheme</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3150,7 +3179,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://www.mindef.gov.bn/wp-content/uploads/2025/08/Mindef-Logo-Edited-Edited.png" onerror="this.src='https://via.placeholder.com/80?text=MINDEF';" alt="MINDEF Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-ca9f4d43053e80.png" onerror="this.src='assets/logos/logo-5ae63ee376ff9a.png';" alt="MINDEF Logo">
       <div class="profile-hero-title">Supreme Commander Royal Brunei Armed Forces Scholarship</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3187,7 +3216,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Ministry_of_Foreign_Affairs_Brunei_logo.svg" onerror="this.src='https://via.placeholder.com/80?text=BDGS';" alt="BDGS Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-baeb38e0dae370.png" onerror="this.src='https://via.placeholder.com/80?text=BDGS';" alt="BDGS Logo">
       <div class="profile-hero-title">Brunei Darussalam Government Scholarship (BDGS) For Foreign Students</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3225,7 +3254,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://www.hcindiabrunei.gov.in/images/ashok_chakra.png" onerror="this.src='https://via.placeholder.com/80?text=India';" alt="India High Commission Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-42835f6b666621.png" onerror="this.src='assets/logos/logo-dfc343bef53c84.png';" alt="India High Commission Logo">
       <div class="profile-hero-title">High Commission of India in Brunei Darussalam</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3261,7 +3290,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf5-yIYwWFnzK4D5j2byniyWZdaYCiBtRaoKGIhU3ud5L1ROk0Rw0QSg0&s=10" onerror="this.src='https://via.placeholder.com/80?text=Japan';" alt="Embassy of Japan Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-9ce4417e37dfb6.png" onerror="this.src='assets/logos/logo-1f120c234f71c1.png';" alt="Embassy of Japan Logo">
       <div class="profile-hero-title">Embassy of Japan in Brunei Darussalam</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3297,7 +3326,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://bruneimaps.com/wp-content/uploads/2024/05/Embassy-of-the-Republic-of-Korea-Logo.jpg" onerror="this.src='https://via.placeholder.com/80?text=Korea';" alt="Embassy of Korea Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-efd7dc8bf1e673.png" onerror="this.src='assets/logos/logo-cfb17ba158cd0f.png';" alt="Embassy of Korea Logo">
       <div class="profile-hero-title">Embassy of the Republic of Korea in Brunei Darussalam</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3333,7 +3362,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgtZAHh0SUcfGW-JU9K0p3iirlO2acho8k6efDswuKQRwJSQAEKSiPKEQ&s=10" onerror="this.src='https://via.placeholder.com/80?text=USA';" alt="U.S. Embassy Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-3db6b9b964f45b.png" onerror="this.src='assets/logos/logo-67f5ccd600c15f.png';" alt="U.S. Embassy Logo">
       <div class="profile-hero-title">U.S. Embassy</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3369,7 +3398,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKMW1zErpYm0klfMIQgtw5GO4BsF3DwtZgOj4RJx-BC6tDfnC02zg-9Og&s=10" onerror="this.src='https://via.placeholder.com/80?text=Turkiye';" alt="Embassy of Turkiye Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-10956c023bd498.png" onerror="this.src='assets/logos/logo-6646d5c05a9000.png';" alt="Embassy of Turkiye Logo">
       <div class="profile-hero-title">Embassy of the Republic of Turkiye in Brunei Darussalam</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3412,7 +3441,7 @@ allowfullscreen
   <!-- ROYAL BRUNEI ARMED FORCES -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-rbaf')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://upload.wikimedia.org/wikipedia/en/0/01/Ministry_of_Defence_%28Brunei%29.jpeg"
+         src="assets/logos/logo-16447e0dc0123a.png"
          onerror="this.src='https://via.placeholder.com/80?text=RBAF';" alt="Royal Brunei Armed Forces Logo">
     <div class="matrix-item-bold-title">Royal Brunei Armed Forces</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -3435,7 +3464,7 @@ allowfullscreen
   <!-- ROYAL BRUNEI POLICE FORCE -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-rbpf')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://upload.wikimedia.org/wikipedia/commons/0/03/Emblem_of_the_Royal_Brunei_Police_Force.svg"
+         src="assets/logos/logo-32f34ac164e24f.png"
          onerror="this.src='https://via.placeholder.com/80?text=RBPF';" alt="Royal Brunei Police Force Logo">
     <div class="matrix-item-bold-title">Royal Brunei Police Force</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -3458,8 +3487,8 @@ allowfullscreen
   <!-- FIRE AND RESCUE DEPARTMENT -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-bomba')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAarSnQbtt0HX0rWJDGkNUrUv0AKH49gpXbnlQUtxCAhwRnRSbS5Mv94E&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=Bomba';" alt="Fire and Rescue Department Logo">
+         src="assets/logos/logo-88cdcf2dc93b5b.png"
+         onerror="this.src='assets/logos/logo-76fa428e8ef71f.png';" alt="Fire and Rescue Department Logo">
     <div class="matrix-item-bold-title">Fire and Rescue Department</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Fire and Rescue Headquarters, Old Airport Road,<br>Berakas, BSB, BB3513, Brunei Darussalam<br><br>
@@ -3481,7 +3510,7 @@ allowfullscreen
   <!-- PRISONS DEPARTMENT -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-penjara')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://upload.wikimedia.org/wikipedia/en/4/4e/Brunei_Prison_Department.jpeg"
+         src="assets/logos/logo-8bbf2a587c8111.png"
          onerror="this.src='https://via.placeholder.com/80?text=Penjara';" alt="Prisons Department Logo">
     <div class="matrix-item-bold-title">Prisons Department</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
@@ -3509,7 +3538,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://upload.wikimedia.org/wikipedia/en/0/01/Ministry_of_Defence_%28Brunei%29.jpeg" onerror="this.src='https://via.placeholder.com/80?text=RBAF';" alt="RBAF Crest">
+      <img class="profile-hero-logo" src="assets/logos/logo-16447e0dc0123a.png" onerror="this.src='https://via.placeholder.com/80?text=RBAF';" alt="RBAF Crest">
       <div class="profile-hero-title">Royal Brunei Armed Forces (RBAF / ABDB)</div>
     </div>
 
@@ -3545,7 +3574,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://upload.wikimedia.org/wikipedia/commons/0/03/Emblem_of_the_Royal_Brunei_Police_Force.svg" onerror="this.src='https://via.placeholder.com/80?text=RBPF';" alt="RBPF Crest">
+      <img class="profile-hero-logo" src="assets/logos/logo-32f34ac164e24f.png" onerror="this.src='https://via.placeholder.com/80?text=RBPF';" alt="RBPF Crest">
       <div class="profile-hero-title">Royal Brunei Police Force (RBPF / PDB)</div>
       <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3582,7 +3611,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAarSnQbtt0HX0rWJDGkNUrUv0AKH49gpXbnlQUtxCAhwRnRSbS5Mv94E&s=10" onerror="this.src='https://via.placeholder.com/80?text=Bomba';" alt="Bomba Crest">
+      <img class="profile-hero-logo" src="assets/logos/logo-88cdcf2dc93b5b.png" onerror="this.src='assets/logos/logo-76fa428e8ef71f.png';" alt="Bomba Crest">
       <div class="profile-hero-title">Fire and Rescue Department (Jabatan Bomba dan Penyelamat)</div>
             <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3619,7 +3648,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://upload.wikimedia.org/wikipedia/en/4/4e/Brunei_Prison_Department.jpeg" onerror="this.src='https://via.placeholder.com/80?text=Penjara';" alt="Prisons Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-8bbf2a587c8111.png" onerror="this.src='https://via.placeholder.com/80?text=Penjara';" alt="Prisons Logo">
       <div class="profile-hero-title">Prisons Department (Jabatan Penjara)</div>
             <a class="profile-hero-btn" href="https://..." target="_blank" rel="noopener noreferrer">Visit Website</a>
   </div>
@@ -3663,7 +3692,7 @@ allowfullscreen
 
     <!-- MINISTRY OF HEALTH -->
     <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-moh')">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://moh.gov.bn/wp-content/uploads/2023/11/moh-logo-square.png" onerror="this.src='https://via.placeholder.com/80?text=MoH';" alt="Ministry of Health Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-3c4b3ba80b2954.png" onerror="this.src='assets/logos/logo-740a7a2fe0d5b4.png';" alt="Ministry of Health Logo">
       <div class="matrix-item-bold-title">Ministry of Health</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Jalan Commonwealth Drive,<br>BSB, BB3913, Brunei Darussalam<br><br>
@@ -3684,7 +3713,7 @@ allowfullscreen
 
     <!-- METEOROLOGICAL DEPARTMENT -->
     <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-met')">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZUpAs9YJgkhLG8FQzHmxNj2iZ1zJgjUnnLWZswQ40&s=10" onerror="this.src='https://via.placeholder.com/80?text=BDMD';" alt="Meteorological Department Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-a344c7e272898f.png" onerror="this.src='assets/logos/logo-3af476781383b5.png';" alt="Meteorological Department Logo">
       <div class="matrix-item-bold-title">Meteorological Department</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Anggerek Desa Flat, Simpang 32-37,<br>Bandar Seri Begawan, BB3713, Brunei Darussalam<br><br>
@@ -3705,7 +3734,7 @@ allowfullscreen
 
     <!-- RADIO TELEVISYEN BRUNEI -->
     <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-rtb')">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQnI413F5FN6oVRSow2z2vzVV4k9EURkf1qgRoEJTUQA&s=10" onerror="this.src='https://via.placeholder.com/80?text=RTB';" alt="Radio Televisyen Brunei Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-2034108712a035.png" onerror="this.src='assets/logos/logo-ec390bf467a484.png';" alt="Radio Televisyen Brunei Logo">
       <div class="matrix-item-bold-title">Radio Televisyen Brunei</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Secretariat Building, Jalan Elizabeth II,<br>BSB, BA8610, Brunei Darussalam<br><br>
@@ -3726,7 +3755,7 @@ allowfullscreen
 
     <!-- TOURISM DEVELOPMENT DEPARTMENT -->
     <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-tourism')">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJ0CCvL0ngHyLxv99A1ffynFqckGAxoOJoztc5RLVM75EMzcb1HpAoLHB3&s=10" onerror="this.src='https://via.placeholder.com/80?text=Tourism';" alt="Tourism Development Department Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-ffa939c2158bf8.png" onerror="this.src='assets/logos/logo-914f5e43c8f83c.png';" alt="Tourism Development Department Logo">
       <div class="matrix-item-bold-title">Tourism Development Department</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Ministry of Primary Resources and Tourism,<br>Jalan Menteri Besar, BSB, BB3913, Brunei Darussalam<br><br>
@@ -3747,7 +3776,7 @@ allowfullscreen
 
     <!-- ROYAL BRUNEI AIRLINES -->
     <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-rba')">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYVG21Q0lhpiQTa_jGVl64LMssQNXNKC8eGcozYQx7WZH2A9dTNSdWw8jR&s=10" onerror="this.src='https://via.placeholder.com/80?text=RB';" alt="Royal Brunei Airlines Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-f3d10fc90a7f0f.png" onerror="this.src='assets/logos/logo-e99914839b2124.png';" alt="Royal Brunei Airlines Logo">
       <div class="matrix-item-bold-title">Royal Brunei Airlines</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Jalan Kustin,<br>Berakas A, BSB, Brunei Darussalam<br><br>
@@ -3768,7 +3797,7 @@ allowfullscreen
 
     <!-- BRUNEI DARUSSALAM NATIONAL ACCREDITATION COUNCIL -->
     <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-bdnac')">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF9NHJCn7vMMz4rNQLjsQxbqajm3L1XFeD1xUH5m2DdFet8_cTldQsaDg&s=10" onerror="this.src='https://via.placeholder.com/80?text=BDNAC';" alt="Brunei Darussalam National Accreditation Council Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-7913ae10596ae1.png" onerror="this.src='assets/logos/logo-a46acae2813014.png';" alt="Brunei Darussalam National Accreditation Council Logo">
       <div class="matrix-item-bold-title">Brunei Darussalam National Accreditation Council, MOE</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Ministry of Education, 2nd Floor, Block B,<br>Jalan Lapangan Terbang Lama, Berakas, BB3510, Brunei Darussalam<br><br>
@@ -3789,7 +3818,7 @@ allowfullscreen
 
     <!-- DEPARTMENT OF HIGHER EDUCATION -->
     <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-hed')">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF9NHJCn7vMMz4rNQLjsQxbqajm3L1XFeD1xUH5m2DdFet8_cTldQsaDg&s=10" onerror="this.src='https://via.placeholder.com/80?text=HED';" alt="Department of Higher Education Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-7913ae10596ae1.png" onerror="this.src='assets/logos/logo-ec9ef5a68c8de8.png';" alt="Department of Higher Education Logo">
       <div class="matrix-item-bold-title">Department of Higher Education, MOE</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Ministry of Education, 5th Floor, Block B,<br>Jalan Lapangan Terbang Lama, Berakas, BB3510, Brunei Darussalam<br><br>
@@ -3810,7 +3839,7 @@ allowfullscreen
 
     <!-- DEPARTMENT OF EDUCATORS MANAGEMENT -->
     <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-jpp')">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF9NHJCn7vMMz4rNQLjsQxbqajm3L1XFeD1xUH5m2DdFet8_cTldQsaDg&s=10" onerror="this.src='https://via.placeholder.com/80?text=JPP';" alt="Department of Educators Management Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-7913ae10596ae1.png" onerror="this.src='assets/logos/logo-2c3d3d25094ea0.png';" alt="Department of Educators Management Logo">
       <div class="matrix-item-bold-title">Department of Educators Management, MOE</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Level 3, Block A, Ministry of Education,<br>Jalan Lapangan Terbang Lama, Berakas, BB3510, Brunei Darussalam<br><br>
@@ -3837,7 +3866,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://moh.gov.bn/wp-content/uploads/2023/11/moh-logo-square.png" onerror="this.src='https://via.placeholder.com/80?text=MOH';" alt="MoH Crest">
+      <img class="profile-hero-logo" src="assets/logos/logo-3c4b3ba80b2954.png" onerror="this.src='assets/logos/logo-8027aace90b1fc.png';" alt="MoH Crest">
       <div class="profile-hero-title">Ministry of Health (MoH)</div>
       <a class="profile-hero-btn" href="https://www.moh.gov.bn" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -3874,7 +3903,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZUpAs9YJgkhLG8FQzHmxNj2iZ1zJgjUnnLWZswQ40&s=10" onerror="this.src='https://via.placeholder.com/80?text=BDMD';" alt="BDMD Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-a344c7e272898f.png" onerror="this.src='assets/logos/logo-3af476781383b5.png';" alt="BDMD Logo">
       <div class="profile-hero-title">Brunei Darussalam Meteorological Department (BDMD)</div>
       <a class="profile-hero-btn" href="https://www.met.gov.bn" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -3911,7 +3940,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQnI413F5FN6oVRSow2z2vzVV4k9EURkf1qgRoEJTUQA&s=10" onerror="this.src='https://via.placeholder.com/80?text=RTB';" alt="RTB Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-2034108712a035.png" onerror="this.src='assets/logos/logo-ec390bf467a484.png';" alt="RTB Logo">
       <div class="profile-hero-title">Radio Televisyen Brunei (RTB)</div>
       <a class="profile-hero-btn" href="https://www.rtb.gov.bn" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -3948,7 +3977,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJ0CCvL0ngHyLxv99A1ffynFqckGAxoOJoztc5RLVM75EMzcb1HpAoLHB3&s=10" onerror="this.src='https://via.placeholder.com/80?text=Tourism';" alt="Tourism Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-ffa939c2158bf8.png" onerror="this.src='assets/logos/logo-914f5e43c8f83c.png';" alt="Tourism Logo">
       <div class="profile-hero-title">Tourism Development Department</div>
       <a class="profile-hero-btn" href="https://www.tourism.gov.bn" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -3985,7 +4014,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYVG21Q0lhpiQTa_jGVl64LMssQNXNKC8eGcozYQx7WZH2A9dTNSdWw8jR&s=10" onerror="this.src='https://via.placeholder.com/80?text=RBA';" alt="RBA Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-f3d10fc90a7f0f.png" onerror="this.src='https://via.placeholder.com/80?text=RBA';" alt="RBA Logo">
       <div class="profile-hero-title">Royal Brunei Airlines Campus</div>
       <a class="profile-hero-btn" href="https://www.flyroyalbrunei.com" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -4023,7 +4052,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://cdn.prod.website-files.com/622704ede42d49b0f4ff98c9/692399df0f617fe723e0e0e9_MOE%20Brunei.png" onerror="this.src='https://via.placeholder.com/80?text=BDNAC';" alt="BDNAC Crest">
+      <img class="profile-hero-logo" src="assets/logos/logo-8288f7e63cc2ce.png" onerror="this.src='assets/logos/logo-a46acae2813014.png';" alt="BDNAC Crest">
       <div class="profile-hero-title">Brunei Darussalam National Accreditation Council (BDNAC)</div>
       <a class="profile-hero-btn" href="https://www.moe.gov.bn" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -4060,7 +4089,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://cdn.prod.website-files.com/622704ede42d49b0f4ff98c9/692399df0f617fe723e0e0e9_MOE%20Brunei.png" onerror="this.src='https://via.placeholder.com/80?text=HED';" alt="MOE Crest">
+      <img class="profile-hero-logo" src="assets/logos/logo-8288f7e63cc2ce.png" onerror="this.src='assets/logos/logo-ec9ef5a68c8de8.png';" alt="MOE Crest">
       <div class="profile-hero-title">Department of Higher Education, Ministry of Education</div>
       <a class="profile-hero-btn" href="https://www.moe.gov.bn" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -4097,7 +4126,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://cdn.prod.website-files.com/622704ede42d49b0f4ff98c9/692399df0f617fe723e0e0e9_MOE%20Brunei.png" onerror="this.src='https://via.placeholder.com/80?text=JPP';" alt="MOE Crest">
+      <img class="profile-hero-logo" src="assets/logos/logo-8288f7e63cc2ce.png" onerror="this.src='assets/logos/logo-2c3d3d25094ea0.png';" alt="MOE Crest">
       <div class="profile-hero-title">Department of Educators Management, Ministry of Education</div>
       <a class="profile-hero-btn" href="https://www.moe.gov.bn" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -4141,8 +4170,8 @@ allowfullscreen
   <!-- DATASTREAM DIGITAL (DST) -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-dst')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://portal.powertec.com.au/sites/default/files/styles/scale_square/public/2023-11/DST-Communication-Brunei-Logo.png.webp?itok=la85BNYL"
-         onerror="this.src='https://via.placeholder.com/80?text=DST';" alt="Datastream Digital Logo">
+         src="assets/logos/logo-feeac38927704e.png"
+         onerror="this.src='assets/logos/logo-d272ee266b030c.png';" alt="Datastream Digital Logo">
     <div class="matrix-item-bold-title">Datastream Digital (DST)</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       DST Headquarters, Tungku Link Road,<br>BSB, BE3619, Brunei Darussalam<br><br>
@@ -4168,8 +4197,8 @@ allowfullscreen
   <!-- HIBISCUS EP (BRUNEI) B.V. -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-hibiscus')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4uJ3YH6laBLCB0fq1DSO3rPsny0yXuPYgBrebdtpsexgPG3OonaQxqeVo&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=Hibiscus';" alt="Hibiscus EP Logo">
+         src="assets/logos/logo-2f837a87f3d884.png"
+         onerror="this.src='assets/logos/logo-d5f0ad599480b3.png';" alt="Hibiscus EP Logo">
     <div class="matrix-item-bold-title">Hibiscus EP (Brunei) B.V.</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Level 6, Pavo Point, Simpang 37,<br>Jalan Kianggeh, BSB, BA1211, Brunei Darussalam<br><br>
@@ -4195,8 +4224,8 @@ allowfullscreen
   <!-- AEGIS SECURE SOLUTIONS -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-aegis')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV_RjIW4GJI8hAqZfjMshZ6CT1J0_25eSxCtgw3QTMOQ&s=10"
-         onerror="this.src='https://via.placeholder.com/80?text=AEGIS';" alt="AEGIS Secure Solutions Logo">
+         src="assets/logos/logo-0557837577ea4c.png"
+         onerror="this.src='assets/logos/logo-bbbfedbe04dc04.png';" alt="AEGIS Secure Solutions Logo">
     <div class="matrix-item-bold-title">AEGIS Secure Solutions</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       LB 127, Simpang 164,<br>Jalan Raja Isteri Pengiran Anak Saleha, BSB, BA2112, Brunei Darussalam<br><br>
@@ -4222,8 +4251,8 @@ allowfullscreen
   <!-- NOVO SDN BHD -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-novo')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="https://www.novocrew.co/wp-content/uploads/2021/07/Logo2-1.png"
-         onerror="this.src='https://via.placeholder.com/80?text=NOVO';" alt="Novo Sdn Bhd Logo">
+         src="assets/logos/logo-fd0bec4ce98c37.png"
+         onerror="this.src='assets/logos/logo-44167f3f60a358.png';" alt="Novo Sdn Bhd Logo">
     <div class="matrix-item-bold-title">Novo Sdn Bhd</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Unit 3 &amp; 4, 4th Floor, Lot No. 39 &amp; 40,<br>Pekan Seria, Kuala Belait KB1133, Brunei Darussalam<br><br>
@@ -4245,8 +4274,8 @@ allowfullscreen
   <!-- ATDC SDN BHD -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-atdc')">
     <img class="matrix-item-logo" style="margin-bottom:12px;"
-         src="http://adinin.com/images/atdc.gif"
-         onerror="this.src='https://via.placeholder.com/80?text=ATDC';" alt="ATDC Sdn Bhd Logo">
+         src="assets/logos/logo-5b4b18ee7a6c2e.png"
+         onerror="this.src='assets/logos/logo-6e65c496b3d420.png';" alt="ATDC Sdn Bhd Logo">
     <div class="matrix-item-bold-title">ATDC Sdn Bhd</div>
     <div class="matrix-item-meta-text" style="margin-bottom:16px;">
       Lot 86 &amp; 87, Tapak Perindustrian Sungai Bera,<br>Seria KB2133, Brunei Darussalam<br><br>
@@ -4273,7 +4302,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://portal.powertec.com.au/sites/default/files/styles/scale_square/public/2023-11/DST-Communication-Brunei-Logo.png.webp?itok=la85BNYL" onerror="this.src='https://via.placeholder.com/80?text=DST';" alt="DST Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-feeac38927704e.png" onerror="this.src='assets/logos/logo-d272ee266b030c.png';" alt="DST Logo">
       <div class="profile-hero-title">Datastream Digital Sdn Bhd (DST)</div>
       <a class="profile-hero-btn" href="https://www.dst.com.bn" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -4312,7 +4341,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4uJ3YH6laBLCB0fq1DSO3rPsny0yXuPYgBrebdtpsexgPG3OonaQxqeVo&s=10" onerror="this.src='https://via.placeholder.com/80?text=Hibiscus';" alt="Hibiscus Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-2f837a87f3d884.png" onerror="this.src='assets/logos/logo-d5f0ad599480b3.png';" alt="Hibiscus Logo">
       <div class="profile-hero-title">Hibiscus EP (Brunei) B.V.</div>
       <a class="profile-hero-btn" href="https://www.hibiscuspetroleum.com" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -4350,7 +4379,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV_RjIW4GJI8hAqZfjMshZ6CT1J0_25eSxCtgw3QTMOQ&s=10" onerror="this.src='https://via.placeholder.com/80?text=AEGIS';" alt="AEGIS Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-0557837577ea4c.png" onerror="this.src='assets/logos/logo-bbbfedbe04dc04.png';" alt="AEGIS Logo">
       <div class="profile-hero-title">AEGIS Secure Solutions</div>
       <a class="profile-hero-btn" href="https://www.aegis.com.bn" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -4388,7 +4417,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="https://www.novocrew.co/wp-content/uploads/2021/07/Logo2-1.png" onerror="this.src='https://via.placeholder.com/80?text=NOVO';" alt="Novo Sdn Bhd Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-fd0bec4ce98c37.png" onerror="this.src='assets/logos/logo-44167f3f60a358.png';" alt="Novo Sdn Bhd Logo">
       <div class="profile-hero-title">Novo Sdn Bhd</div>
       <a class="profile-hero-btn" href="https://www.novocrew.co" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -4426,7 +4455,7 @@ allowfullscreen
 
   <div class="portal-container">
     <div class="profile-hero-banner">
-      <img class="profile-hero-logo" src="http://adinin.com/images/atdc.gif" onerror="this.src='https://via.placeholder.com/80?text=ATDC';" alt="ATDC Sdn Bhd Logo">
+      <img class="profile-hero-logo" src="assets/logos/logo-5b4b18ee7a6c2e.png" onerror="this.src='assets/logos/logo-6e65c496b3d420.png';" alt="ATDC Sdn Bhd Logo">
       <div class="profile-hero-title">ATDC Sdn Bhd</div>
       <a class="profile-hero-btn" href="http://adinin.com/atdc.php" target="_blank" rel="noopener noreferrer">Visit Website</a>
     </div>
@@ -4467,7 +4496,7 @@ allowfullscreen
 
     <!-- HECAS -->
     <div class="profile-matrix-item">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://cdn.prod.website-files.com/622704ede42d49b0f4ff98c9/692399df0f617fe723e0e0e9_MOE%20Brunei.png" onerror="this.src='https://via.placeholder.com/80?text=HECAS';" alt="HECAS Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-8288f7e63cc2ce.png" onerror="this.src='assets/logos/logo-c314c8c79f8a41.png';" alt="HECAS Logo">
       <div class="matrix-item-bold-title">Higher Education Centralized Admission System (HECAS)</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Ministry of Education,<br>Brunei Darussalam<br><br>
@@ -4487,7 +4516,7 @@ allowfullscreen
 
     <!-- POLITEKNIK BRUNEI (PBAS) -->
     <div class="profile-matrix-item">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://pb.edu.bn/wp-content/uploads/2021/08/PB_Logo_Updated.png?x52940" onerror="this.src='https://via.placeholder.com/80?text=PBAS';" alt="Politeknik Brunei Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-5516c8340dd793.png" onerror="this.src='https://via.placeholder.com/80?text=PBAS';" alt="Politeknik Brunei Logo">
       <div class="matrix-item-bold-title">Politeknik Brunei Admission System (PBAS)</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Politeknik Brunei,<br>Brunei Darussalam<br><br>
@@ -4507,7 +4536,7 @@ allowfullscreen
 
     <!-- IBTE TVeCAS -->
     <div class="profile-matrix-item">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://upload.wikimedia.org/wikipedia/en/thumb/c/c9/Institute_of_Brunei_Technical_Education_logo.png/330px-Institute_of_Brunei_Technical_Education_logo.png" onerror="this.src='https://via.placeholder.com/80?text=IBTE';" alt="IBTE Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-5dd05572e21611.png" onerror="this.src='https://via.placeholder.com/80?text=IBTE';" alt="IBTE Logo">
       <div class="matrix-item-bold-title">IBTE TVeCAS</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Institut Pendidikan Teknikal Brunei,<br>Brunei Darussalam<br><br>
@@ -4523,7 +4552,7 @@ allowfullscreen
 
     <!-- UCAS -->
     <div class="profile-matrix-item">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://logowik.com/content/uploads/images/ucas3712.logowik.com.webp" onerror="this.src='https://via.placeholder.com/80?text=UCAS';" alt="UCAS Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-0ba505c559eb37.png" onerror="this.src='assets/logos/logo-f179e342840592.png';" alt="UCAS Logo">
       <div class="matrix-item-bold-title">UCAS</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         United Kingdom<br><br>
@@ -4544,7 +4573,7 @@ allowfullscreen
 
     <!-- PSC RECRUITMENT -->
     <div class="profile-matrix-item">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKqcl8QtRI4RlGXPb4uO3dgIY88ef5P79rjA&s" onerror="this.src='https://via.placeholder.com/80?text=PSC';" alt="PSC Recruitment Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-6edf848f44381f.png" onerror="this.src='assets/logos/logo-0f17acaa4c760c.png';" alt="PSC Recruitment Logo">
       <div class="matrix-item-bold-title">PSC Recruitment (SPA)</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         Public Service Commission,<br>Brunei Darussalam<br><br>
@@ -4564,7 +4593,7 @@ allowfullscreen
 
     <!-- PUSAT PEKERJAAN BRUNEI -->
     <div class="profile-matrix-item">
-      <img class="matrix-item-logo" style="margin-bottom:12px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrV29aZ61bFTs_IeQZpsDGWhpc9hXTttdgXA&s" onerror="this.src='https://via.placeholder.com/80?text=JobCentre';" alt="Pusat Pekerjaan Brunei Logo">
+      <img class="matrix-item-logo" style="margin-bottom:12px;" src="assets/logos/logo-93581a00942edf.png" onerror="this.src='assets/logos/logo-44a91782a100ca.png';" alt="Pusat Pekerjaan Brunei Logo">
       <div class="matrix-item-bold-title">Pusat Pekerjaan Brunei</div>
       <div class="matrix-item-meta-text" style="margin-bottom:16px;">
         JobCentre Brunei,<br>Brunei Darussalam<br><br>
