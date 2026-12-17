@@ -731,9 +731,9 @@ body {
   background: #000000;
 }
 
-    .eligibility-intro { color: var(--ceu-slate); margin: -8px 0 20px; line-height: 1.6; }
-    .eligibility-layout { display: grid; grid-template-columns: minmax(290px, 360px) minmax(0, 1fr); gap: 20px; align-items: start; }
-    .eligibility-panel, .eligibility-results-panel { background: var(--ceu-paper); border: 1px solid var(--ceu-mist); border-radius: var(--ceu-radius-md); padding: 22px; box-shadow: var(--ceu-shadow-sm); }
+    .eligibility-intro { color: var(--ceu-slate); margin: -8px 0 22px; line-height: 1.6; }
+    .eligibility-layout { display: grid; grid-template-columns: minmax(320px, 390px) minmax(0, 1fr); gap: 22px; align-items: start; }
+    .eligibility-panel, .eligibility-results-panel { min-width: 0; background: var(--ceu-paper); border: 1px solid var(--ceu-mist); border-radius: 18px; padding: 22px; box-shadow: 0 8px 26px rgba(13,58,55,.08); }
     .eligibility-panel h3, .eligibility-results-panel h3 { margin: 0 0 16px; color: var(--ceu-ink); font-size: 16px; }
     .eligibility-field { display: block; margin-bottom: 13px; color: var(--ceu-slate); font-size: 12px; font-weight: 700; }
     .eligibility-field input, .eligibility-field select, .eligibility-subject-row select, .eligibility-search, .eligibility-institution-filter {
@@ -744,14 +744,15 @@ body {
     .eligibility-subject-row select { margin: 0; padding: 9px 8px; }
     .eligibility-remove-row { width: 34px; height: 36px; border: 1px solid var(--ceu-mist); border-radius: 9px; background: #fff; color: var(--ceu-danger); cursor: pointer; font-size: 17px; }
     .eligibility-form-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
-    .eligibility-mode-switch { display: flex; gap: 8px; margin: 0 0 18px; border-bottom: 1px solid var(--ceu-mist); }
-    .eligibility-mode-btn { border: 0; border-bottom: 3px solid transparent; padding: 10px 12px; background: transparent; color: var(--ceu-slate); font: inherit; font-weight: 700; cursor: pointer; }
-    .eligibility-mode-btn.active { color: var(--ceu-accent-dark); border-bottom-color: var(--ceu-accent); }
+    .eligibility-mode-switch { display: flex; gap: 5px; margin: 0 0 20px; padding: 5px; border: 1px solid var(--ceu-mist); border-radius: 14px; background: #f4faf9; }
+    .eligibility-mode-btn { flex: 1 1 0; min-width: 0; border: 0; border-radius: 10px; padding: 10px 7px; background: transparent; color: var(--ceu-slate); font: inherit; font-size: 12px; font-weight: 700; line-height: 1.25; cursor: pointer; transition: background .18s ease, color .18s ease, box-shadow .18s ease; }
+    .eligibility-mode-btn.active { color: var(--ceu-accent-dark); background: #fff; box-shadow: 0 2px 8px rgba(13,58,55,.12); }
     .eligibility-btec-note { margin: 10px 0 0; color: var(--ceu-slate); font-size: 11.5px; line-height: 1.5; }
     .eligibility-alevel-option { display: flex; align-items: flex-start; gap: 9px; margin: 16px 0 4px; padding: 12px; border: 1px solid var(--ceu-mist); border-radius: 12px; color: var(--ceu-ink); font-size: 12px; line-height: 1.45; }
     .eligibility-alevel-option input { flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--ceu-accent); }
     .eligibility-alevel-option small { display: block; margin-top: 3px; color: var(--ceu-slate); font-size: 11px; }
-    .eligibility-btn { border: 0; border-radius: 999px; padding: 10px 16px; background: var(--ceu-accent); color: #fff; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .eligibility-btn { border: 0; border-radius: 999px; padding: 11px 17px; background: var(--ceu-accent); color: #fff; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(10,186,181,.18); transition: transform .18s ease, box-shadow .18s ease; }
+    .eligibility-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 7px 16px rgba(10,186,181,.22); }
     .eligibility-btn.secondary { background: var(--ceu-cream); color: var(--ceu-accent-dark); border: 1px solid var(--ceu-mist-strong); }
     .eligibility-btn:disabled { opacity: .6; cursor: wait; }
     .eligibility-note, .eligibility-status, .eligibility-error { margin: 12px 0 0; color: var(--ceu-slate); font-size: 11.5px; line-height: 1.5; }
@@ -773,6 +774,7 @@ body {
     .eligibility-course small { display: block; margin-top: 4px; color: var(--ceu-slate); font-size: 10.5px; }
     .eligibility-empty { grid-column: 1 / -1; padding: 26px 14px; border: 1px dashed var(--ceu-mist-strong); border-radius: 12px; color: var(--ceu-slate); text-align: center; font-size: 13px; }
     @media (max-width: 900px) { .eligibility-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .eligibility-panel, .eligibility-results-panel { padding: 16px; } .eligibility-mode-switch { gap: 3px; padding: 4px; } .eligibility-mode-btn { padding: 9px 4px; font-size: 11px; } .eligibility-result-filters { grid-template-columns: 1fr; } }
     @media (max-width: 560px) { .eligibility-panel, .eligibility-results-panel { padding: 16px; } .eligibility-result-filters { grid-template-columns: 1fr; } }
 
     .req-section-title {
@@ -1929,7 +1931,6 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
       <datalist id="eligibility-alevel-subject-options"></datalist>
       <div id="eligibility-status" class="eligibility-status">Loading course requirements…</div>
       <div id="eligibility-error" class="eligibility-error" role="alert"></div>
-      </div>
       <div id="eligibility-btec-panel" role="tabpanel" style="display:none;">
         <h3>BTEC qualification</h3>
         <label class="eligibility-field">Select your completed BTEC qualification
