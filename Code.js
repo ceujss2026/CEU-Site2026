@@ -24,6 +24,8 @@ const LOGIN_LOCKOUT_SECONDS = 15 * 60;    // 15 minutes
 const REQUESTS_SHEET_ID = '1CfP1HskKd4i08LJettrB-4Ev01Acj7ySL4_Dox6bXJc';
 const REQUESTS_TAB = 'Requests';
 const EMAIL_USAGE_TAB = 'Email Usage';
+const EMAIL_QUOTA_RESET_KEY_ = 'EMAIL_QUOTA_RESET_AT';
+const EMAIL_QUOTA_STATUS_CACHE_KEY_ = 'email_quota_status_v1';
 const REQUEST_INBOX = 'upk@ds.edu.moe.bn';
 
 // OTP settings
@@ -79,6 +81,7 @@ function doPost(e) {
     var handlers = {
       requestLoginOtp: function() { return requestLoginOtp(args[0]); },
       verifyLoginOtp: function() { return verifyLoginOtp(args[0], args[1]); },
+      getEmailQuotaStatus: function() { return getEmailQuotaStatus(); },
       getScriptEditTime: function() { return getScriptEditTime(); },
       incrementSiteVisitCount: function() { return incrementSiteVisitCount(); },
       logPageView: function() { return logPageView(args[0], args[1]); },
@@ -334,6 +337,8 @@ function sendOtpEmail_(to, name, code) {
 /** Log remaining daily email quota after a successful send; never block the email flow. */
 function logEmailQuotaUsage_(emailType) {
   try {
+    CacheService.getScriptCache().remove(EMAIL_QUOTA_STATUS_CACHE_KEY_);
+    var resetAt = trackEmailQuotaReset_();
     var remaining = MailApp.getRemainingDailyQuota();
     var ss = SpreadsheetApp.openById(REQUESTS_SHEET_ID);
     var sh = ss.getSheetByName(EMAIL_USAGE_TAB);
@@ -354,6 +359,54 @@ function logEmailQuotaUsage_(emailType) {
     // Quota logging is best-effort so a Sheet issue cannot prevent sign-in emails.
     Logger.log('Email usage log failed: ' + e);
   }
+}
+
+/** Return the visible, non-sensitive quota summary for the login page. */
+function getEmailQuotaStatus() {
+  var cache = CacheService.getScriptCache();
+  var cached = cache.get(EMAIL_QUOTA_STATUS_CACHE_KEY_);
+  if (cached) {
+    try { return JSON.parse(cached); } catch (ignore) {}
+  }
+  var remaining = MailApp.getRemainingDailyQuota();
+  var props = PropertiesService.getScriptProperties();
+  var resetAt = Number(props.getProperty(EMAIL_QUOTA_RESET_KEY_) || 0);
+  if (!resetAt) {
+    try {
+      var usage = SpreadsheetApp.openById(REQUESTS_SHEET_ID).getSheetByName(EMAIL_USAGE_TAB);
+      if (usage && usage.getLastRow() > 1) {
+        var now = Date.now();
+        var values = usage.getRange(2, 1, usage.getLastRow() - 1, 1).getValues();
+        var firstRecentSend = 0;
+        values.forEach(function(row) {
+          var stamp = row[0] instanceof Date ? row[0].getTime() : 0;
+          if (stamp && stamp > now - 24 * 60 * 60 * 1000 && (!firstRecentSend || stamp < firstRecentSend)) firstRecentSend = stamp;
+        });
+        if (firstRecentSend) {
+          resetAt = firstRecentSend + 24 * 60 * 60 * 1000;
+          props.setProperty(EMAIL_QUOTA_RESET_KEY_, String(resetAt));
+        }
+      }
+    } catch (e) { /* status display remains available without the estimate */ }
+  }
+  var resetTime = resetAt > Date.now()
+    ? Utilities.formatDate(new Date(resetAt), 'Asia/Brunei', 'd MMM, h:mm a')
+    : 'estimating';
+  var status = { remaining: remaining, resetTime: resetTime };
+  cache.put(EMAIL_QUOTA_STATUS_CACHE_KEY_, JSON.stringify(status), 30);
+  return status;
+}
+
+/** Track an approximate 24-hour window from the first successful site email. */
+function trackEmailQuotaReset_() {
+  var props = PropertiesService.getScriptProperties();
+  var now = Date.now();
+  var resetAt = Number(props.getProperty(EMAIL_QUOTA_RESET_KEY_) || 0);
+  if (!resetAt || resetAt <= now) {
+    resetAt = now + 24 * 60 * 60 * 1000;
+    props.setProperty(EMAIL_QUOTA_RESET_KEY_, String(resetAt));
+  }
+  return resetAt;
 }
 
 /** Step 1: user submits email, we send the code */

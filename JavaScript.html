@@ -49,6 +49,18 @@
     if (otpStep === 'email') sendOtp(); else verifyOtp();
   }
 
+  function refreshLoginQuotaStatus_() {
+    if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+    google.script.run
+      .withSuccessHandler(function(status) {
+        var quotaEl = document.getElementById('login-quota-status');
+        if (!quotaEl || !status || typeof status.remaining !== 'number') return;
+        quotaEl.textContent = status.remaining + ' emails left · resets ' + (status.resetTime || 'estimating');
+      })
+      .withFailureHandler(function() {})
+      .getEmailQuotaStatus();
+  }
+
   const GAS_EXEC_URL_ = 'https://script.google.com/macros/s/AKfycbyLXbR2k6iCZzgqmMZZTwbShBL3CVJEGPZteNpk_6B_-K5knpfKtI5D43PR9BqQfc1VlA/exec';
 
   function callBackend_(fnName, args, onSuccess, onFailure) {
@@ -134,6 +146,7 @@
         btn.innerText = 'Verify & Sign In';
         startOtpResendCooldown_();
         setLoginMsg_(res.message, true);
+        refreshLoginQuotaStatus_();
       },
       function(err) {
         clearTimeout(otpWatchdog);
@@ -203,6 +216,7 @@
 
   // Pre-fill remembered email on page load
   document.addEventListener('DOMContentLoaded', function() {
+    refreshLoginQuotaStatus_();
     try {
       var saved = localStorage.getItem('ceu_email');
       if (saved) {

@@ -110,6 +110,7 @@ body {
   gap: 8px; color: rgba(255,255,255,0.55); font-size: 12.5px;
 }
 .login-footer-note svg { width: 15px; height: 15px; }
+.login-quota-status { position: relative; z-index: 2; margin-top: 5px; color: rgba(255,255,255,.42); font-size: 10px; letter-spacing: .15px; text-align: center; }
 .login-links { position: relative; z-index: 2; margin-top: 18px; display: flex; gap: 20px; justify-content: center; }
 .login-links a { color: rgba(255,255,255,0.85); font-size: 13.5px; text-decoration: none; cursor: pointer; }
 .login-links a:hover { text-decoration: underline; }
@@ -1348,6 +1349,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h.79a4.5 4.5 0 1 1 0 9Z"/></svg>
         Powered by Google Workspace
       </div>
+      <div id="login-quota-status" class="login-quota-status" aria-live="polite"></div>
     </div>
   </div>
 </div>
@@ -5244,6 +5246,14 @@ if (document.readyState === 'loading') {
     if (otpStep === 'email') sendOtp(); else verifyOtp();
   }
 
+  function refreshLoginQuotaStatus_() {
+    callBackend_('getEmailQuotaStatus', [], function(status) {
+      var quotaEl = document.getElementById('login-quota-status');
+      if (!quotaEl || !status || typeof status.remaining !== 'number') return;
+      quotaEl.textContent = status.remaining + ' emails left · resets ' + (status.resetTime || 'estimating');
+    }, function() {});
+  }
+
   const GAS_EXEC_URL_ = 'https://script.google.com/macros/s/AKfycbyLXbR2k6iCZzgqmMZZTwbShBL3CVJEGPZteNpk_6B_-K5knpfKtI5D43PR9BqQfc1VlA/exec';
 
   function callBackend_(fnName, args, onSuccess, onFailure) {
@@ -5329,6 +5339,7 @@ if (document.readyState === 'loading') {
         btn.innerText = 'Verify & Sign In';
         startOtpResendCooldown_();
         setLoginMsg_(res.message, true);
+        refreshLoginQuotaStatus_();
       },
       function(err) {
         clearTimeout(otpWatchdog);
@@ -5398,6 +5409,7 @@ if (document.readyState === 'loading') {
 
   // Pre-fill remembered email on page load
   document.addEventListener('DOMContentLoaded', function() {
+    refreshLoginQuotaStatus_();
     try {
       var saved = localStorage.getItem('ceu_email');
       if (saved) {
