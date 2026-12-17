@@ -1878,52 +1878,68 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
 <div id="page-inst-filter" class="page-content detail-layout-page">
   <button class="portal-back-btn" onclick="showPage('home')">← Back to Home Base</button>
   <div class="view-container-title">Qualification Eligibility Checker</div>
-  <p class="eligibility-intro">Enter O-Level or IGCSE subjects and grades, and include an A-Level or BTEC qualification where a programme accepts it.</p>
+  <p class="eligibility-intro">Choose a qualification type to check. A-Level routes are checked separately, with O-Level/IGCSE results optional unless a programme also requires them.</p>
 
   <div class="eligibility-layout">
     <section class="eligibility-panel" id="eligibility-form">
       <div class="eligibility-mode-switch" role="tablist" aria-label="Qualification type">
         <button class="eligibility-mode-btn active" type="button" id="eligibility-mode-olevel" role="tab" aria-selected="true" onclick="setEligibilityMode('olevel')">O-Level / IGCSE</button>
+        <button class="eligibility-mode-btn" type="button" id="eligibility-mode-alevel" role="tab" aria-selected="false" onclick="setEligibilityMode('alevel')">A-Level</button>
         <button class="eligibility-mode-btn" type="button" id="eligibility-mode-btec" role="tab" aria-selected="false" onclick="setEligibilityMode('btec')">BTEC</button>
         <button class="eligibility-mode-btn" type="button" id="eligibility-mode-ncc" role="tab" aria-selected="false" onclick="setEligibilityMode('ncc')">NCC / Other</button>
       </div>
-      <div id="eligibility-olevel-panel" role="tabpanel">
-      <label class="eligibility-field">School
-        <input id="eligibility-school" type="text" list="ceu-school-list" placeholder="Type or choose your school" autocomplete="off" oninput="updateSchoolMatch('eligibility-school','eligibility-school-match',false)" onblur="updateSchoolMatch('eligibility-school','eligibility-school-match',true)" required>
-      </label>
-      <div id="eligibility-school-match" class="eligibility-status" style="margin-top:-8px;"></div>
-      <h3>Subjects and grades</h3>
-      <div id="eligibility-subject-list" class="eligibility-subject-list"></div>
-      <div class="eligibility-form-actions">
-        <button class="eligibility-btn secondary" type="button" onclick="addEligibilitySubjectRow()">+ Add subject</button>
-        <button class="eligibility-btn" id="eligibility-submit" type="button" onclick="checkEligibility(event)" disabled>Check eligibility</button>
+      <div id="eligibility-school-fields">
+        <label class="eligibility-field">School
+          <input id="eligibility-school" type="text" list="ceu-school-list" placeholder="Type or choose your school" autocomplete="off" oninput="updateSchoolMatch('eligibility-school','eligibility-school-match',false)" onblur="updateSchoolMatch('eligibility-school','eligibility-school-match',true)" required>
+        </label>
+        <div id="eligibility-school-match" class="eligibility-status" style="margin-top:-8px;"></div>
       </div>
-      <label class="eligibility-alevel-option">
-        <input id="eligibility-include-alevel" type="checkbox" onchange="setAlevelInputs()">
-        <span>Add my A-Level results
-          <small>Some programmes also require specific O-Level/IGCSE credits or subjects.</small>
-        </span>
-      </label>
-      <div id="eligibility-alevel-entry" style="display:none;">
+      <div id="eligibility-olevel-panel" role="tabpanel">
+        <h3>O-Level / IGCSE subjects and grades</h3>
+        <div id="eligibility-subject-list" class="eligibility-subject-list"></div>
+        <div class="eligibility-form-actions">
+          <button class="eligibility-btn secondary" type="button" onclick="addEligibilitySubjectRow()">+ Add subject</button>
+          <button class="eligibility-btn" id="eligibility-submit" type="button" onclick="checkEligibility(event,'olevel')" disabled>Check O-Level eligibility</button>
+        </div>
+        <label class="eligibility-alevel-option">
+          <input id="eligibility-olevel-english-medium" type="checkbox">
+          <span>My O-Level/IGCSE subjects were taught in English
+            <small>Used only for entry routes that specify English-medium study.</small>
+          </span>
+        </label>
+      </div>
+      <div id="eligibility-alevel-panel" role="tabpanel" style="display:none;">
         <h3>A-Level subjects and grades</h3>
         <div id="eligibility-alevel-subject-list" class="eligibility-subject-list"></div>
         <div class="eligibility-form-actions">
           <button class="eligibility-btn secondary" type="button" onclick="addEligibilitySubjectRow('eligibility-alevel-subject-list','alevel')">+ Add A-Level subject</button>
+          <button class="eligibility-btn" type="button" onclick="checkEligibility(event,'alevel')">Check A-Level eligibility</button>
         </div>
         <label class="eligibility-alevel-option">
           <input id="eligibility-alevel-english-medium" type="checkbox">
-          <span>My A-Level subjects are English-medium academic subjects
-            <small>Required for the JCHS Nursing A-Level route.</small>
+          <span>My A-Level subjects were taught in English
+            <small>Used only for entry routes that specify English-medium study.</small>
           </span>
         </label>
+        <label class="eligibility-alevel-option">
+          <input id="eligibility-alevel-include-olevel" type="checkbox" onchange="setAlevelOlevelInputs()">
+          <span>Add O-Level/IGCSE results <small>Optional; add them if a programme also requires O-Level subjects or credits.</small></span>
+        </label>
+        <div id="eligibility-alevel-olevel-entry" style="display:none;">
+          <h3>O-Level / IGCSE subjects and grades</h3>
+          <div id="eligibility-alevel-olevel-subject-list" class="eligibility-subject-list"></div>
+          <div class="eligibility-form-actions">
+            <button class="eligibility-btn secondary" type="button" onclick="addEligibilitySubjectRow('eligibility-alevel-olevel-subject-list')">+ Add O-Level/IGCSE subject</button>
+          </div>
+          <label class="eligibility-alevel-option">
+            <input id="eligibility-alevel-olevel-english-medium" type="checkbox">
+            <span>My O-Level/IGCSE subjects were taught in English
+              <small>Used only for entry routes that specify English-medium study.</small>
+            </span>
+          </label>
+        </div>
       </div>
       <datalist id="eligibility-alevel-subject-options"></datalist>
-      <label class="eligibility-alevel-option">
-        <input id="eligibility-olevel-english-medium" type="checkbox">
-        <span>My O-Level/IGCSE academic subjects are English-medium
-          <small>Required for the JCHS Foundation in Science route.</small>
-        </span>
-      </label>
       <div id="eligibility-status" class="eligibility-status">Loading course requirements…</div>
       <div id="eligibility-error" class="eligibility-error" role="alert"></div>
       </div>
@@ -5716,28 +5732,27 @@ if (document.readyState === 'loading') {
       });
     }
     if (!document.querySelector('#eligibility-subject-list .eligibility-subject-row')) addEligibilitySubjectRow();
+    if (!document.querySelector('#eligibility-alevel-subject-list .eligibility-subject-row')) addEligibilitySubjectRow('eligibility-alevel-subject-list', 'alevel');
     document.getElementById('eligibility-submit').disabled = false;
   }
 
   function setEligibilityMode(mode) {
-    var isBtec = mode === 'btec';
-    var isNcc = mode === 'ncc';
-    document.getElementById('eligibility-olevel-panel').style.display = isBtec || isNcc ? 'none' : 'block';
-    document.getElementById('eligibility-btec-panel').style.display = isBtec ? 'block' : 'none';
-    document.getElementById('eligibility-ncc-panel').style.display = isNcc ? 'block' : 'none';
-    document.getElementById('eligibility-mode-olevel').classList.toggle('active', !isBtec && !isNcc);
-    document.getElementById('eligibility-mode-olevel').setAttribute('aria-selected', String(!isBtec && !isNcc));
-    document.getElementById('eligibility-mode-btec').classList.toggle('active', isBtec);
-    document.getElementById('eligibility-mode-btec').setAttribute('aria-selected', String(isBtec));
-    document.getElementById('eligibility-mode-ncc').classList.toggle('active', isNcc);
-    document.getElementById('eligibility-mode-ncc').setAttribute('aria-selected', String(isNcc));
+    var modes = ['olevel', 'alevel', 'btec', 'ncc'];
+    modes.forEach(function(name) {
+      var active = name === mode;
+      document.getElementById('eligibility-mode-' + name).classList.toggle('active', active);
+      document.getElementById('eligibility-mode-' + name).setAttribute('aria-selected', String(active));
+      var panel = document.getElementById('eligibility-' + name + '-panel');
+      if (panel) panel.style.display = active ? 'block' : 'none';
+    });
+    document.getElementById('eligibility-school-fields').style.display = mode === 'olevel' || mode === 'alevel' ? 'block' : 'none';
   }
 
-  function setAlevelInputs() {
-    var enabled = document.getElementById('eligibility-include-alevel').checked;
-    document.getElementById('eligibility-alevel-entry').style.display = enabled ? 'block' : 'none';
-    if (enabled && !document.querySelector('#eligibility-alevel-subject-list .eligibility-subject-row')) {
-      addEligibilitySubjectRow('eligibility-alevel-subject-list', 'alevel');
+  function setAlevelOlevelInputs() {
+    var enabled = document.getElementById('eligibility-alevel-include-olevel').checked;
+    document.getElementById('eligibility-alevel-olevel-entry').style.display = enabled ? 'block' : 'none';
+    if (enabled && !document.querySelector('#eligibility-alevel-olevel-subject-list .eligibility-subject-row')) {
+      addEligibilitySubjectRow('eligibility-alevel-olevel-subject-list');
     }
   }
 
@@ -6025,8 +6040,9 @@ if (document.readyState === 'loading') {
     return shortNames[group] || group;
   }
 
-  function checkEligibility(event) {
+  function checkEligibility(event, mode) {
     if (event) event.preventDefault();
+    var aLevelMode = mode === 'alevel' || document.getElementById('eligibility-mode-alevel').classList.contains('active');
     var error = document.getElementById('eligibility-error');
     error.style.display = 'none';
     error.textContent = '';
@@ -6034,20 +6050,21 @@ if (document.readyState === 'loading') {
     var school = updateSchoolMatch('eligibility-school', 'eligibility-school-match', true);
     if (!school) { error.textContent = 'Choose a school from the recognised list, or check the spelling and try again.'; error.style.display = 'block'; return; }
 
-    var rows = Array.prototype.slice.call(document.querySelectorAll('#eligibility-subject-list .eligibility-subject-row'));
-    if (!rows.length) { error.textContent = 'Please add at least one subject and grade.'; error.style.display = 'block'; return; }
+    var includeOlevel = !aLevelMode || document.getElementById('eligibility-alevel-include-olevel').checked;
+    var oLevelListId = aLevelMode ? 'eligibility-alevel-olevel-subject-list' : 'eligibility-subject-list';
+    var rows = includeOlevel ? Array.prototype.slice.call(document.querySelectorAll('#' + oLevelListId + ' .eligibility-subject-row')) : [];
+    if (!aLevelMode && !rows.length) { error.textContent = 'Add at least one O-Level/IGCSE subject and grade.'; error.style.display = 'block'; return; }
     var entries = rows.map(function(row) {
       return { subject: row.querySelector('.eligibility-subject').value, grade: row.querySelector('.eligibility-grade').value };
     });
-    if (entries.some(function(entry) { return !entry.subject || !entry.grade; })) { error.textContent = 'Choose a subject and grade for every row.'; error.style.display = 'block'; return; }
+    if (entries.some(function(entry) { return !entry.subject || !entry.grade; })) { error.textContent = 'Choose a subject and grade for every O-Level/IGCSE row.'; error.style.display = 'block'; return; }
     var names = entries.map(function(entry) { return cleanEligibilityText_(entry.subject); });
-    if (new Set(names).size !== names.length) { error.textContent = 'Choose each subject only once.'; error.style.display = 'block'; return; }
+    if (new Set(names).size !== names.length) { error.textContent = 'Choose each O-Level/IGCSE subject only once.'; error.style.display = 'block'; return; }
 
     var creditRank = eligibilityGradeRank_('C6');
     var credits = entries.filter(function(entry) { return eligibilityGradeRank_(entry.grade) >= creditRank; }).length;
-    var includeAlevel = document.getElementById('eligibility-include-alevel').checked;
     var aLevelEntries = [];
-    if (includeAlevel) {
+    if (aLevelMode) {
       var aLevelRows = Array.prototype.slice.call(document.querySelectorAll('#eligibility-alevel-subject-list .eligibility-subject-row'));
       if (!aLevelRows.length) { error.textContent = 'Add at least one A-Level subject and grade.'; error.style.display = 'block'; return; }
       aLevelEntries = aLevelRows.map(function(row) {
@@ -6058,7 +6075,7 @@ if (document.readyState === 'loading') {
       if (new Set(aLevelNames).size !== aLevelNames.length) { error.textContent = 'Choose each A-Level subject only once.'; error.style.display = 'block'; return; }
     }
     function meetsOLevelRoute(program) {
-      if (program.alternativeQualificationOnly || program.btecOnly) return false;
+      if (aLevelMode || program.alternativeQualificationOnly || program.btecOnly) return false;
       if (program.requiresEnglishMediumOLevel && !document.getElementById('eligibility-olevel-english-medium').checked) return false;
       if (Array.isArray(program.eligibilityAlternatives)) {
         return program.eligibilityAlternatives.some(function(alternative) {
@@ -6068,20 +6085,23 @@ if (document.readyState === 'loading') {
       return credits >= Number(program.minCredits || 0) && meetsEligibilityGroups_(program.requiredGroups, entries);
     }
     function matchedALevelRoute(program) {
-      if (!includeAlevel) return null;
+      if (!aLevelMode) return null;
       return (program.aLevelRoutes || []).find(function(route) {
         var gradeRank = eligibilityGradeRank_(route.minALevelGrade || 'E');
         var qualifiedAlevels = aLevelEntries.filter(function(entry) { return eligibilityGradeRank_(entry.grade) >= gradeRank; });
         if (qualifiedAlevels.length < Number(route.minALevels || 1)) return false;
         if (route.requiresEnglishMediumAlevels && !document.getElementById('eligibility-alevel-english-medium').checked) return false;
         if (route.requiredAlevelGroups && !meetsEligibilityGroups_(route.requiredAlevelGroups, aLevelEntries)) return false;
+        var needsOlevel = Number(route.minCredits || 0) > 0 || (route.requiredGroups || []).length > 0;
+        if (needsOlevel && !includeOlevel) return false;
+        if (needsOlevel && program.requiresEnglishMediumOLevel && !document.getElementById('eligibility-alevel-olevel-english-medium').checked) return false;
         return credits >= Number(route.minCredits || 0) && meetsEligibilityGroups_(route.requiredGroups, entries);
       }) || null;
     }
     var matches = eligibilityData.programs.filter(function(program) {
-      return meetsOLevelRoute(program) || !!matchedALevelRoute(program);
+      return aLevelMode ? !!matchedALevelRoute(program) : meetsOLevelRoute(program);
     });
-    window.eligibilityMatchMode = includeAlevel ? 'alevel' : 'olevel';
+    window.eligibilityMatchMode = aLevelMode ? 'alevel' : 'olevel';
     window.eligibilityMatches = matches.map(function(program) {
       var basis = [];
       if (meetsOLevelRoute(program)) basis.push('O-Level / IGCSE requirements');
@@ -6093,9 +6113,11 @@ if (document.readyState === 'loading') {
       });
     });
     document.getElementById('eligibility-total').textContent = matches.length + (matches.length === 1 ? ' programme matched' : ' programmes matched');
-    document.getElementById('eligibility-school-context').textContent = includeAlevel
-      ? 'School recognised: ' + school.name + ' · Cluster ' + school.cluster + '. A-Level results are checked with each programme’s required O-Level/IGCSE grades and subject conditions.'
-      : 'School recognised: ' + school.name + ' · Cluster ' + school.cluster + '. Programme matches are based on grades.';
+    document.getElementById('eligibility-school-context').textContent = aLevelMode
+      ? 'School recognised: ' + school.name + ' · Cluster ' + school.cluster + '. A-Level routes are checked separately; O-Level/IGCSE subjects are included only when you add them.'
+      : 'School recognised: ' + school.name + ' · Cluster ' + school.cluster + '. Programme matches are based on O-Level/IGCSE grades.';
+    document.getElementById('eligibility-institution-filter').value = 'all';
+    document.getElementById('eligibility-search').value = '';
     renderEligibilityResults();
   }
 
@@ -6126,6 +6148,8 @@ if (document.readyState === 'loading') {
         ? 'No matching route is listed for this qualification. Ask the institution whether it can be considered.'
         : window.eligibilityMatchMode === 'ncc'
         ? 'No programme in the reviewed course requirements lists this qualification as an entry route.'
+        : window.eligibilityMatchMode === 'alevel'
+        ? 'No programme matches these A-Level results and any O-Level/IGCSE requirements you added.'
         : 'No programmes match these grades and filters.') + '</div>';
       return;
     }
@@ -6138,6 +6162,7 @@ if (document.readyState === 'loading') {
           (program.btecMatchQualification ? '<small>Matched BTEC route: ' + escapeHtml_(program.btecMatchQualification) + '</small>' : '') +
           (program.btecAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.btecAdditionalRequirements) + '</small>' : '') +
           (program.qualificationMatch ? '<small>' + escapeHtml_(program.qualificationMatch) + '</small>' : '') +
+          (program.eligibilityBasis && window.eligibilityMatchMode === 'alevel' ? '<small>' + escapeHtml_(program.eligibilityBasis) + '</small>' : '') +
           (program.otherEntryNotes ? '<small>Other published routes: ' + escapeHtml_(program.otherEntryNotes) + '</small>' : '') +
           (program.faculty ? '<small>' + escapeHtml_(program.faculty) + '</small>' : '') + '</article>';
       }).join('');
