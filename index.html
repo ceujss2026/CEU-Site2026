@@ -1947,33 +1947,32 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
               <option value="l2-ext-it">Information Technology — BTEC Level 2 Extended Certificate</option>
             </optgroup>
             <optgroup label="Level 1 · Introductory Diploma">
-              <option value="l1-digital-media">Digital Media — Micronet progression route</option>
-              <option value="l1-it">Information Technology — Micronet and Kemuda routes</option>
+              <option value="l1-digital-media">Digital Media — BTEC Level 1 Introductory Diploma</option>
+              <option value="l1-it">Information Technology — BTEC Level 1 Introductory Diploma</option>
             </optgroup>
             <optgroup label="Level 2 · Diploma">
-              <option value="kemuda-l2-diploma-it">Information Technology — Kemuda</option>
-              <option value="btec-l2-diploma">Relevant field — IBTE / JCHS</option>
+              <option value="btec-l2-diploma-it">Information Technology — BTEC Level 2 Diploma</option>
+              <option value="btec-l2-diploma">Relevant field — BTEC Level 2 Diploma</option>
             </optgroup>
             <optgroup label="Level 3 · Diploma">
-              <option value="kemuda-l3-diploma-it">Information Technology — Kemuda</option>
-              <option value="lcb-l3-diploma-business">Business — LCB</option>
-              <option value="lcb-l3-diploma-hospitality">Hospitality — LCB</option>
-              <option value="lcb-l3-diploma-it">Information Technology — LCB</option>
-              <option value="lcb-l3-diploma-travel">Travel and Tourism — LCB</option>
-              <option value="btec-l3-generic">Pearson BTEC Level 3 qualification — KIGS</option>
+              <option value="btec-l3-business">Business — BTEC Level 3 Diploma</option>
+              <option value="btec-l3-hospitality">Hospitality — BTEC Level 3 Diploma</option>
+              <option value="btec-l3-it">Information Technology — BTEC Level 3 Diploma</option>
+              <option value="btec-l3-travel">Travel and Tourism — BTEC Level 3 Diploma</option>
+              <option value="btec-l3-generic">Pearson BTEC Level 3 qualification (any relevant subject)</option>
             </optgroup>
             <optgroup label="Level 3 · Certificate">
-              <option value="btec-l3-qcf-certificate">QCF Level 3 Certificate — HADtech</option>
+              <option value="btec-l3-qcf-certificate">QCF Level 3 Certificate</option>
             </optgroup>
             <optgroup label="Level 4 · HNC">
-              <option value="kemuda-l4-hnc-it">Computing and Systems Development — Kemuda</option>
+              <option value="btec-l4-hnc-it">Computing — BTEC Level 4 HNC</option>
             </optgroup>
           </select>
         </label>
         <div class="eligibility-form-actions">
           <button class="eligibility-btn" type="button" onclick="checkBtecEligibility()">Find matching programmes</button>
         </div>
-        <p class="eligibility-btec-note">For secondary school students, start with a Level 2 Certificate or Extended Certificate in one of these five subjects. Matches follow the institution’s published award and subject requirements; confirm any remaining admission conditions with the institution.</p>
+        <p class="eligibility-btec-note">Choose the BTEC level, award type and subject you completed. Results list institutions with a published route for that qualification. Check each result for any additional entry requirements.</p>
         <div id="eligibility-btec-error" class="eligibility-error" role="alert"></div>
       </div>
       <div id="eligibility-ncc-panel" role="tabpanel" style="display:none;">
@@ -5793,14 +5792,13 @@ if (document.readyState === 'loading') {
       'l2-ext-creative': { paths: ['Pearson BTEC International Level 2 Extended Certificate in Creative Media'], type: 'extended certificate', subject: 'Creative Media', label: 'BTEC Level 2 Extended Certificate in Creative Media' },
       'l2-ext-hospitality': { paths: ['BTEC Level 2 Extended Certificate in Hospitality', 'Pearson BTEC International Level 2 Extended Certificate in Hospitality'], type: 'extended certificate', subject: 'Hospitality', label: 'BTEC Level 2 Extended Certificate in Hospitality' },
       'l2-ext-it': { paths: ['BTEC Level 2 Extended Certificate in Information Technology', 'Pearson BTEC International Level 2 Extended Certificate in Information Technology'], type: 'extended certificate', subject: 'Information Technology', label: 'BTEC Level 2 Extended Certificate in Information Technology' },
-      'kemuda-l2-diploma-it': { paths: ['BTEC Level 2 Diploma in Information Technology'] },
-      'kemuda-l3-diploma-it': { paths: ['BTEC Level 3 Diploma in Information Technology'] },
-      'lcb-l3-diploma-business': { paths: ['BTEC International Level 3 Diploma in Business'] },
-      'lcb-l3-diploma-hospitality': { paths: ['BTEC International Level 3 Diploma in Hospitality'] },
-      'lcb-l3-diploma-it': { paths: ['BTEC International Level 3 Diploma in Information Technology'] },
-      'lcb-l3-diploma-travel': { paths: ['BTEC International Level 3 Diploma in Travel and Tourism'] },
+      'btec-l2-diploma-it': { paths: ['BTEC Level 2 Diploma in Information Technology'] },
+      'btec-l3-business': { paths: ['BTEC International Level 3 Diploma in Business'] },
+      'btec-l3-hospitality': { paths: ['BTEC International Level 3 Diploma in Hospitality'] },
+      'btec-l3-it': { paths: ['BTEC Level 3 Diploma in Information Technology', 'BTEC International Level 3 Diploma in Information Technology'] },
+      'btec-l3-travel': { paths: ['BTEC International Level 3 Diploma in Travel and Tourism'] },
       'btec-l3-generic': { paths: ['Pearson BTEC Level 3 qualification'] },
-      'kemuda-l4-hnc-it': { paths: ['BTEC Level 4 HNC in Computing and Systems Development'] },
+      'btec-l4-hnc-it': { paths: ['BTEC Level 4 HNC in Computing and Systems Development']},
       'btec-l3-qcf-certificate': { paths: ['BTEC Certificate QCF Level 3'] },
       'btec-l2-diploma': { type: 'diploma' }
     };
@@ -5823,7 +5821,8 @@ if (document.readyState === 'loading') {
         var rule = route || comparable;
         return rule ? Object.assign({}, program, {
           institutionGroup: eligibilityInstitutionGroup_(program.institution),
-          btecMatchQualification: route ? 'Accepted progression: ' + route : selection.label + ' · listed route: ' + comparable
+          btecMatchQualification: route ? 'Published BTEC route: ' + route : selection.label + ' · published route: ' + comparable,
+          btecAdditionalRequirements: program.btecAdditionalRequirements || (comparable && /relevant field/i.test(comparable) ? 'Your BTEC subject must be relevant to this programme.' : '')
         }) : null;
       }).filter(Boolean);
       var unique = {};
@@ -6136,7 +6135,8 @@ if (document.readyState === 'loading') {
       var courses = grouped[group].map(function(program) {
         return '<article class="eligibility-course"><strong>' + escapeHtml_(program.course) + '</strong>' +
           (program.eligibilityBasis ? '<small>Matched route: ' + escapeHtml_(program.eligibilityBasis) + '</small>' : '') +
-          (program.btecMatchQualification ? '<small>BTEC listed: ' + escapeHtml_(program.btecMatchQualification) + '</small>' : '') +
+          (program.btecMatchQualification ? '<small>Matched BTEC route: ' + escapeHtml_(program.btecMatchQualification) + '</small>' : '') +
+          (program.btecAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.btecAdditionalRequirements) + '</small>' : '') +
           (program.qualificationMatch ? '<small>' + escapeHtml_(program.qualificationMatch) + '</small>' : '') +
           (program.otherEntryNotes ? '<small>Other published routes: ' + escapeHtml_(program.otherEntryNotes) + '</small>' : '') +
           (program.faculty ? '<small>' + escapeHtml_(program.faculty) + '</small>' : '') + '</article>';
