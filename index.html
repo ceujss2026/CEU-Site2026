@@ -758,7 +758,8 @@ body {
     .eligibility-institution { overflow: hidden; border: 1px solid var(--ceu-mist); border-radius: 12px; background: #fff; }
     .eligibility-institution summary { display: flex; justify-content: space-between; gap: 10px; padding: 12px 14px; color: var(--ceu-ink); font-size: 12px; font-weight: 800; cursor: pointer; list-style: none; }
     .eligibility-institution summary::-webkit-details-marker { display: none; }
-    .eligibility-institution summary span:last-child { color: var(--ceu-accent-dark); }
+    .eligibility-institution summary::after { content: '⌄'; color: var(--ceu-accent-dark); font-size: 15px; line-height: 1; }
+    .eligibility-institution[open] summary::after { content: '⌃'; }
     .eligibility-course-list { display: grid; gap: 8px; padding: 0 10px 10px; }
     .eligibility-course { padding: 10px; border-radius: 9px; background: #f4fbfa; }
     .eligibility-course strong { display: block; color: var(--ceu-ink); font-size: 12px; line-height: 1.45; }
@@ -1886,7 +1887,6 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
       </div>
       <div id="eligibility-status" class="eligibility-status">Loading course requirements…</div>
       <div id="eligibility-error" class="eligibility-error" role="alert"></div>
-      <p class="eligibility-note">Choose your school from the list. Eligibility is checked from your grades; school and grades stay in this browser and are not saved or sent.</p>
     </form>
 
     <section class="eligibility-results-panel" aria-live="polite">
@@ -5576,7 +5576,7 @@ if (document.readyState === 'loading') {
       eligibilityStatus_('The eligibility data could not be read. Please refresh and try again.', true);
       return;
     }
-    eligibilityStatus_(eligibilityData.programs.length + ' programmes ready. Your entries stay in this browser.');
+    eligibilityStatus_('', false);
     populateEligibilityInstitutions_();
     if (!document.querySelector('#eligibility-subject-list .eligibility-subject-row')) addEligibilitySubjectRow();
     document.getElementById('eligibility-submit').disabled = false;
@@ -5586,6 +5586,7 @@ if (document.readyState === 'loading') {
     var status = document.getElementById('eligibility-status');
     if (!status) return;
     status.textContent = text;
+    status.style.display = text ? 'block' : 'none';
     status.style.color = isError ? '#a83b0a' : '';
   }
 
@@ -5706,6 +5707,16 @@ if (document.readyState === 'loading') {
     return name || 'Other institutions';
   }
 
+  function eligibilityInstitutionLabel_(group) {
+    var shortNames = {
+      'HADtech College': 'HADtech',
+      'Micronet International College': 'MIC',
+      'Laksamana College of Business': 'LCB',
+      'Kemuda Institute': 'Kemuda'
+    };
+    return shortNames[group] || group;
+  }
+
   function checkEligibility(event) {
     if (event) event.preventDefault();
     var error = document.getElementById('eligibility-error');
@@ -5770,7 +5781,7 @@ if (document.readyState === 'loading') {
         return '<article class="eligibility-course"><strong>' + escapeHtml_(program.course) + '</strong>' +
           (program.faculty ? '<small>' + escapeHtml_(program.faculty) + '</small>' : '') + '</article>';
       }).join('');
-      return '<details class="eligibility-institution" open><summary><span>' + escapeHtml_(group) + '</span><span>' + grouped[group].length + '</span></summary>' +
+      return '<details class="eligibility-institution"><summary><span>' + escapeHtml_(eligibilityInstitutionLabel_(group)) + '</span></summary>' +
         '<div class="eligibility-course-list">' + courses + '</div></details>';
     }).join('');
   }
