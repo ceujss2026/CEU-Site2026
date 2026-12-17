@@ -23,6 +23,7 @@ const LOGIN_LOCKOUT_SECONDS = 15 * 60;    // 15 minutes
 // Access requests (Register form on the login page)
 const REQUESTS_SHEET_ID = '1CfP1HskKd4i08LJettrB-4Ev01Acj7ySL4_Dox6bXJc';
 const REQUESTS_TAB = 'Requests';
+const EMAIL_USAGE_TAB = 'Email Usage';
 const REQUEST_INBOX = 'upk@ds.edu.moe.bn';
 
 // OTP settings
@@ -327,6 +328,32 @@ function sendOtpEmail_(to, name, code) {
     htmlBody: htmlBody,
     name: 'Career Education Unit Site'
   });
+  logEmailQuotaUsage_('Verification code');
+}
+
+/** Log remaining daily email quota after a successful send; never block the email flow. */
+function logEmailQuotaUsage_(emailType) {
+  try {
+    var remaining = MailApp.getRemainingDailyQuota();
+    var ss = SpreadsheetApp.openById(REQUESTS_SHEET_ID);
+    var sh = ss.getSheetByName(EMAIL_USAGE_TAB);
+    if (!sh) {
+      try {
+        sh = ss.insertSheet(EMAIL_USAGE_TAB);
+      } catch (createErr) {
+        // Another request may have created the tab at the same time.
+        sh = ss.getSheetByName(EMAIL_USAGE_TAB);
+        if (!sh) throw createErr;
+      }
+    }
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(['Timestamp', 'Email type', 'Remaining daily recipients']);
+    }
+    sh.appendRow([new Date(), emailType, remaining]);
+  } catch (e) {
+    // Quota logging is best-effort so a Sheet issue cannot prevent sign-in emails.
+    Logger.log('Email usage log failed: ' + e);
+  }
 }
 
 /** Step 1: user submits email, we send the code */
@@ -993,6 +1020,7 @@ function adminReviewRequest(token, row, action) {
         htmlBody: htmlBody,
         name: 'Career Education Unit Site'
       });
+      logEmailQuotaUsage_('Account approved');
 
     } catch (mailErr) {
       Logger.log('Approval email not sent: ' + mailErr);
@@ -1025,6 +1053,7 @@ function resetDashboardStats() {
  */
 function authorizeAll() {
   MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'CEU Site test', 'Mail permission works.');
+  logEmailQuotaUsage_('Authorization test');
   SpreadsheetApp.openById(REQUESTS_SHEET_ID).getSheets();
   DriveApp.getFileById(EMAIL_LOGO_FILE_ID).getName();
 }
@@ -1098,6 +1127,7 @@ function submitAccessRequest(data) {
     subject: '[CEU Site] ' + type + ' - ' + name,
     body: body
   });
+  logEmailQuotaUsage_('Access request notification');
 
   return true;
 }
