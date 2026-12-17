@@ -1952,6 +1952,10 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
             </optgroup>
             <optgroup label="Level 3 · Diploma">
               <option value="kemuda-l3-diploma-it">Information Technology — Kemuda</option>
+              <option value="lcb-l3-diploma-business">Business — LCB</option>
+              <option value="lcb-l3-diploma-hospitality">Hospitality — LCB</option>
+              <option value="lcb-l3-diploma-it">Information Technology — LCB</option>
+              <option value="lcb-l3-diploma-travel">Travel and Tourism — LCB</option>
             </optgroup>
             <optgroup label="Level 3 · Certificate">
               <option value="btec-l3-qcf-certificate">QCF Level 3 Certificate — HADtech</option>
@@ -1981,9 +1985,16 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
               <option value="NCC Education Level 3 International Foundation Diploma for Higher Education Studies (NCC L3IFDHES)">NCC Level 3 International Foundation Diploma for Higher Education Studies</option>
               <option value="NCC Education Level 3 Diploma in Information Technology or Business">NCC Level 3 Diploma in IT or Business</option>
             </optgroup>
-            <optgroup label="Other qualifications named by HADtech">
+            <optgroup label="Other qualification routes">
               <option value="Skills Certificate Level 3">Skills Certificate Level 3</option>
+              <option value="BDTVEC Skill Certificate Level 3">BDTVEC Skill Certificate Level 3</option>
               <option value="BDTVEC Pre-National Diploma (PND)">BDTVEC Pre-National Diploma (PND)</option>
+              <option value="BDTVEC National Diploma">BDTVEC National Diploma</option>
+              <option value="BDTVEC National Certificate">BDTVEC National Certificate</option>
+              <option value="BDTVEC Skill Certificate Level 2">BDTVEC Skill Certificate Level 2</option>
+              <option value="NTEC Diploma">NTEC Diploma</option>
+              <option value="HNTEC Certificate">HNTEC Certificate</option>
+              <option value="University Foundation Course">University Foundation Course</option>
               <option value="IBTE NTEC in Business and IT">IBTE NTEC in Business &amp; IT</option>
             </optgroup>
           </select>
@@ -1991,7 +2002,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
         <div class="eligibility-form-actions">
           <button class="eligibility-btn" type="button" onclick="checkNccEligibility()">Find matching programmes</button>
         </div>
-        <p class="eligibility-btec-note">These routes are taken from the HADtech NCC 2026 brochures. Other accepted qualifications may be assessed by HADtech.</p>
+        <p class="eligibility-btec-note">These are alternative qualification routes listed by the institutions. Confirm any remaining entry conditions with the institution.</p>
         <div id="eligibility-ncc-error" class="eligibility-error" role="alert"></div>
       </div>
     </section>
@@ -5749,6 +5760,10 @@ if (document.readyState === 'loading') {
       'kemuda-l2-extended-it': { paths: ['BTEC Level 2 Extended Certificate in Information Technology'] },
       'kemuda-l2-diploma-it': { paths: ['BTEC Level 2 Diploma in Information Technology'] },
       'kemuda-l3-diploma-it': { paths: ['BTEC Level 3 Diploma in Information Technology'] },
+      'lcb-l3-diploma-business': { paths: ['BTEC International Level 3 Diploma in Business'] },
+      'lcb-l3-diploma-hospitality': { paths: ['BTEC International Level 3 Diploma in Hospitality'] },
+      'lcb-l3-diploma-it': { paths: ['BTEC International Level 3 Diploma in Information Technology'] },
+      'lcb-l3-diploma-travel': { paths: ['BTEC International Level 3 Diploma in Travel and Tourism'] },
       'kemuda-l4-hnc-it': { paths: ['BTEC Level 4 HNC in Computing and Systems Development'] },
       'btec-l3-qcf-certificate': { paths: ['BTEC Certificate QCF Level 3'] },
       'btec-l2-certificate': { type: 'certificate' },
@@ -5831,7 +5846,7 @@ if (document.readyState === 'loading') {
     document.getElementById('eligibility-institution-filter').value = 'all';
     document.getElementById('eligibility-search').value = '';
     document.getElementById('eligibility-total').textContent = matches.length + (matches.length === 1 ? ' listed route' : ' listed routes');
-    document.getElementById('eligibility-school-context').textContent = 'Matches are based on the stated qualification routes in the HADtech NCC 2026 brochures. Confirm any remaining admission conditions with HADtech.';
+    document.getElementById('eligibility-school-context').textContent = 'Matches are based on published qualification routes. Confirm any remaining admission conditions with the institution.';
     renderEligibilityResults();
   }
 
@@ -6077,7 +6092,7 @@ if (document.readyState === 'loading') {
       box.innerHTML = '<div class="eligibility-empty">' + (window.eligibilityMatchMode === 'btec'
         ? 'No matching route is listed for this qualification. Ask the institution whether it can be considered.'
         : window.eligibilityMatchMode === 'ncc'
-        ? 'No programme in these HADtech brochures lists this qualification as an entry route.'
+        ? 'No programme in the reviewed course requirements lists this qualification as an entry route.'
         : 'No programmes match these grades and filters.') + '</div>';
       return;
     }
