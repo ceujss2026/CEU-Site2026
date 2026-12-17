@@ -16,7 +16,7 @@
  */
 
 /** ---------- CONFIG ---------- */
-const SESSION_DURATION_SECONDS = 60 * 60; // 1 hour
+const SESSION_DURATION_SECONDS = 2 * 60 * 60; // 2 hours
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOGIN_LOCKOUT_SECONDS = 15 * 60;    // 15 minutes
 
@@ -31,7 +31,7 @@ const REQUEST_INBOX = 'upk@ds.edu.moe.bn';
 // OTP settings
 const OTP_TTL_SECONDS = 10 * 60;
 const OTP_MAX_ATTEMPTS = 5;
-const OTP_RESEND_COOLDOWN = 60;
+const OTP_RESEND_COOLDOWN = 5 * 60;
 const EMAIL_DOMAIN_REGEX = /^[^@\s]+@(?:[a-z0-9\-]+\.)*(?:edu\.moe\.bn|moe\.gov\.bn|jpi\.edu\.bn)$/i;
 
 // Logo shown at the top of the OTP email (Google Drive file ID of the logo image)

@@ -7,7 +7,7 @@
   let sessionToken = null;
   let currentUserRole = null;
   let sessionTimeoutId = null; // Tracks the auto-logout timer
-  const SESSION_LENGTH_MS = 60 * 60 * 1000; // 1 hour, matches backend session length
+  const SESSION_LENGTH_MS = 2 * 60 * 60 * 1000; // 2 hours, matches backend session length
   let otpStep = 'email';
   let otpSending = false;
   let otpResendTimer = null;
@@ -22,7 +22,7 @@
 
   function startOtpResendCooldown_() {
     if (otpResendTimer) clearInterval(otpResendTimer);
-    otpResendLeft = 60;
+    otpResendLeft = 5 * 60;
     var el = document.getElementById('otp-resend');
     if (!el) return;
     var update = function() {
@@ -256,7 +256,7 @@
     // Auto-logout once the session expires, so users aren't left on a dead session
     if (sessionTimeoutId) clearTimeout(sessionTimeoutId);
     sessionTimeoutId = setTimeout(function() {
-      alert("Your session has expired after 1 hour. Please log in again.");
+      alert("Your session has expired after 2 hours. Please log in again.");
       handleLogout();
     }, SESSION_LENGTH_MS);
 
