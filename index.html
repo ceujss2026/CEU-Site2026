@@ -1899,24 +1899,27 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
       </div>
       <div id="eligibility-btec-panel" role="tabpanel" style="display:none;">
         <h3>BTEC qualification</h3>
-        <label class="eligibility-field">BTEC award
+        <label class="eligibility-field">Select your completed BTEC qualification
           <select id="eligibility-btec-award" required>
-            <option value="">Choose your BTEC award…</option>
-            <option value="l1-digital-media">Pearson BTEC Level 1 Introductory Diploma in Digital Media</option>
-            <option value="l1-it">Pearson BTEC Level 1 Introductory Diploma in Information Technology</option>
-            <option value="l2-cert-creative">Pearson BTEC International Level 2 Certificate in Creative Media</option>
-            <option value="l2-cert-it">Pearson BTEC International Level 2 Certificate in Information Technology</option>
-            <option value="l2-cert-business">Pearson BTEC International Level 2 Certificate in Business</option>
-            <option value="btec-l2-certificate">Other BTEC Level 2 Certificate (relevant field)</option>
-            <option value="btec-l2-extended">BTEC Level 2 Extended Certificate</option>
-            <option value="btec-l2-diploma">BTEC Level 2 Diploma</option>
-            <option value="other">Other BTEC qualification</option>
+            <option value="">Choose a qualification…</option>
+            <optgroup label="Micronet progression qualifications">
+              <option value="l1-digital-media">BTEC Level 1 Introductory Diploma — Digital Media</option>
+              <option value="l1-it">BTEC Level 1 Introductory Diploma — Information Technology</option>
+              <option value="l2-cert-creative">BTEC International Level 2 Certificate — Creative Media</option>
+              <option value="l2-cert-it">BTEC International Level 2 Certificate — Information Technology</option>
+              <option value="l2-cert-business">BTEC International Level 2 Certificate — Business</option>
+            </optgroup>
+            <optgroup label="IBTE comparable qualification types">
+              <option value="btec-l2-certificate">BTEC Level 2 Certificate — relevant field</option>
+              <option value="btec-l2-extended">BTEC Level 2 Extended Certificate — relevant field</option>
+              <option value="btec-l2-diploma">BTEC Level 2 Diploma — relevant field</option>
+            </optgroup>
           </select>
         </label>
         <div class="eligibility-form-actions">
           <button class="eligibility-btn" type="button" onclick="checkBtecEligibility()">Find matching programmes</button>
         </div>
-        <p class="eligibility-btec-note">Results include explicit Micronet progression routes and BTEC awards listed as comparable by IBTE. Confirm the subject area and other entry requirements with the institution.</p>
+        <p class="eligibility-btec-note">Micronet choices are specific qualifications from its brochures. IBTE choices are award types and require a relevant subject area. If your qualification is not listed, ask the institution whether it can be considered.</p>
         <div id="eligibility-btec-error" class="eligibility-error" role="alert"></div>
       </div>
     </section>
@@ -5684,10 +5687,8 @@ if (document.readyState === 'loading') {
     window.eligibilityMatchMode = 'btec';
     document.getElementById('eligibility-institution-filter').value = 'all';
     document.getElementById('eligibility-search').value = '';
-    document.getElementById('eligibility-total').textContent = award === 'other' && !matches.length ? 'No exact award listed' : matches.length + (matches.length === 1 ? ' prospectus pathway' : ' prospectus pathways');
-    document.getElementById('eligibility-school-context').textContent = award === 'other'
-      ? 'These brochures do not specify an exact route for this award. Other BTEC qualifications may still be reviewed individually by the institution.'
-      : 'Micronet results show explicit progression routes; IBTE results list comparable award types. Check the subject area and other requirements with the institution.';
+    document.getElementById('eligibility-total').textContent = matches.length + (matches.length === 1 ? ' prospectus pathway' : ' prospectus pathways');
+    document.getElementById('eligibility-school-context').textContent = 'Micronet results show explicit progression routes; IBTE results list comparable award types. Check the subject area and other requirements with the institution.';
     renderEligibilityResults();
   }
 
@@ -5882,7 +5883,7 @@ if (document.readyState === 'loading') {
     });
     if (!visible.length) {
       box.innerHTML = '<div class="eligibility-empty">' + (window.eligibilityMatchMode === 'btec'
-        ? 'No programmes list this exact BTEC award in the prospectus. Other qualifications may be assessed individually by IBTE.'
+        ? 'No matching route is listed for this qualification. Ask the institution whether it can be considered.'
         : 'No programmes match these grades and filters.') + '</div>';
       return;
     }
