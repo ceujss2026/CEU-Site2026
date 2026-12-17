@@ -747,6 +747,10 @@ body {
     .eligibility-mode-switch { display: flex; gap: 5px; margin: 0 0 20px; padding: 5px; border: 1px solid var(--ceu-mist); border-radius: 14px; background: #f4faf9; }
     .eligibility-mode-btn { flex: 1 1 0; min-width: 0; border: 0; border-radius: 10px; padding: 10px 7px; background: transparent; color: var(--ceu-slate); font: inherit; font-size: 12px; font-weight: 700; line-height: 1.25; cursor: pointer; transition: background .18s ease, color .18s ease, box-shadow .18s ease; }
     .eligibility-mode-btn.active { color: var(--ceu-accent-dark); background: #fff; box-shadow: 0 2px 8px rgba(13,58,55,.12); }
+    .eligibility-btec-switch { display: flex; gap: 6px; margin: 0 0 16px; padding: 4px; border-radius: 12px; background: #f4faf9; border: 1px solid var(--ceu-mist); }
+    .eligibility-btec-tab { flex: 1; border: 0; border-radius: 9px; padding: 9px 8px; background: transparent; color: var(--ceu-slate); font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .eligibility-btec-tab.active { color: var(--ceu-accent-dark); background: #fff; box-shadow: 0 2px 7px rgba(13,58,55,.1); }
+    .eligibility-btec-group { min-width: 0; }
     .eligibility-btec-note { margin: 10px 0 0; color: var(--ceu-slate); font-size: 11.5px; line-height: 1.5; }
     .eligibility-alevel-option { display: flex; align-items: flex-start; gap: 9px; margin: 16px 0 4px; padding: 12px; border: 1px solid var(--ceu-mist); border-radius: 12px; color: var(--ceu-ink); font-size: 12px; line-height: 1.45; }
     .eligibility-alevel-option input { flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--ceu-accent); }
@@ -1933,50 +1937,63 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
       <div id="eligibility-error" class="eligibility-error" role="alert"></div>
       <div id="eligibility-btec-panel" role="tabpanel" style="display:none;">
         <h3>BTEC qualification</h3>
-        <label class="eligibility-field">Select your completed BTEC qualification
-          <select id="eligibility-btec-award" required>
-            <option value="">Choose a qualification…</option>
-            <optgroup label="Level 2 · Certificate">
-              <option value="l2-cert-art-design">Art &amp; Design — BTEC Level 2 Certificate</option>
-              <option value="l2-cert-business">Business — BTEC Level 2 Certificate</option>
-              <option value="l2-cert-creative">Creative Media — BTEC Level 2 Certificate</option>
-              <option value="l2-cert-hospitality">Hospitality — BTEC Level 2 Certificate</option>
-              <option value="l2-cert-it">Information Technology — BTEC Level 2 Certificate</option>
-            </optgroup>
-            <optgroup label="Level 2 · Extended Certificate">
-              <option value="l2-ext-art-design">Art &amp; Design — BTEC Level 2 Extended Certificate</option>
-              <option value="l2-ext-business">Business — BTEC Level 2 Extended Certificate</option>
-              <option value="l2-ext-creative">Creative Media — BTEC Level 2 Extended Certificate</option>
-              <option value="l2-ext-hospitality">Hospitality — BTEC Level 2 Extended Certificate</option>
-              <option value="l2-ext-it">Information Technology — BTEC Level 2 Extended Certificate</option>
-            </optgroup>
-            <optgroup label="Level 1 · Introductory Diploma">
-              <option value="l1-digital-media">Digital Media — BTEC Level 1 Introductory Diploma</option>
-              <option value="l1-it">Information Technology — BTEC Level 1 Introductory Diploma</option>
-            </optgroup>
-            <optgroup label="Level 2 · Diploma">
-              <option value="btec-l2-diploma-it">Information Technology — BTEC Level 2 Diploma</option>
-              <option value="btec-l2-diploma">Relevant field — BTEC Level 2 Diploma</option>
-            </optgroup>
-            <optgroup label="Level 3 · Diploma">
-              <option value="btec-l3-business">Business — BTEC Level 3 Diploma</option>
-              <option value="btec-l3-hospitality">Hospitality — BTEC Level 3 Diploma</option>
-              <option value="btec-l3-it">Information Technology — BTEC Level 3 Diploma</option>
-              <option value="btec-l3-travel">Travel and Tourism — BTEC Level 3 Diploma</option>
-              <option value="btec-l3-generic">Pearson BTEC Level 3 qualification (any relevant subject)</option>
-            </optgroup>
-            <optgroup label="Level 3 · Certificate">
-              <option value="btec-l3-qcf-certificate">QCF Level 3 Certificate</option>
-            </optgroup>
-            <optgroup label="Level 4 · HNC">
-              <option value="btec-l4-hnc-it">Computing — BTEC Level 4 HNC</option>
-            </optgroup>
-          </select>
-        </label>
+        <div class="eligibility-btec-switch" role="tablist" aria-label="BTEC qualification group">
+          <button class="eligibility-btec-tab active" type="button" id="eligibility-btec-tab-secondary" role="tab" aria-selected="true" onclick="setBtecGroup('secondary')">Secondary School BTEC</button>
+          <button class="eligibility-btec-tab" type="button" id="eligibility-btec-tab-other" role="tab" aria-selected="false" onclick="setBtecGroup('other')">Other BTEC Qualifications</button>
+        </div>
+        <div id="eligibility-btec-secondary-panel" class="eligibility-btec-group" role="tabpanel">
+          <label class="eligibility-field">Select your BTEC qualification
+            <select id="eligibility-btec-award-secondary" required>
+              <option value="">Choose a qualification…</option>
+              <optgroup label="Level 2 · Certificate">
+                <option value="l2-cert-art-design">Art &amp; Design — BTEC Level 2 Certificate</option>
+                <option value="l2-cert-business">Business — BTEC Level 2 Certificate</option>
+                <option value="l2-cert-creative">Creative Media — BTEC Level 2 Certificate</option>
+                <option value="l2-cert-hospitality">Hospitality — BTEC Level 2 Certificate</option>
+                <option value="l2-cert-it">Information Technology — BTEC Level 2 Certificate</option>
+              </optgroup>
+              <optgroup label="Level 2 · Extended Certificate">
+                <option value="l2-ext-art-design">Art &amp; Design — BTEC Level 2 Extended Certificate</option>
+                <option value="l2-ext-business">Business — BTEC Level 2 Extended Certificate</option>
+                <option value="l2-ext-creative">Creative Media — BTEC Level 2 Extended Certificate</option>
+                <option value="l2-ext-hospitality">Hospitality — BTEC Level 2 Extended Certificate</option>
+                <option value="l2-ext-it">Information Technology — BTEC Level 2 Extended Certificate</option>
+              </optgroup>
+            </select>
+          </label>
+        </div>
+        <div id="eligibility-btec-other-panel" class="eligibility-btec-group" role="tabpanel" style="display:none;">
+          <label class="eligibility-field">Select your BTEC qualification
+            <select id="eligibility-btec-award-other" required>
+              <option value="">Choose a qualification…</option>
+              <optgroup label="Level 1 · Introductory Diploma">
+                <option value="l1-digital-media">Digital Media — BTEC Level 1 Introductory Diploma</option>
+                <option value="l1-it">Information Technology — BTEC Level 1 Introductory Diploma</option>
+              </optgroup>
+              <optgroup label="Level 2 · Diploma">
+                <option value="btec-l2-diploma-it">Information Technology — BTEC Level 2 Diploma</option>
+                <option value="btec-l2-diploma">Relevant field — BTEC Level 2 Diploma</option>
+              </optgroup>
+              <optgroup label="Level 3 · Diploma">
+                <option value="btec-l3-business">Business — BTEC Level 3 Diploma</option>
+                <option value="btec-l3-hospitality">Hospitality — BTEC Level 3 Diploma</option>
+                <option value="btec-l3-it">Information Technology — BTEC Level 3 Diploma</option>
+                <option value="btec-l3-travel">Travel and Tourism — BTEC Level 3 Diploma</option>
+                <option value="btec-l3-generic">Pearson BTEC Level 3 qualification (any relevant subject)</option>
+              </optgroup>
+              <optgroup label="Level 3 · Certificate">
+                <option value="btec-l3-qcf-certificate">QCF Level 3 Certificate</option>
+              </optgroup>
+              <optgroup label="Level 4 · HNC">
+                <option value="btec-l4-hnc-it">Computing — BTEC Level 4 HNC</option>
+              </optgroup>
+            </select>
+          </label>
+        </div>
         <div class="eligibility-form-actions">
           <button class="eligibility-btn" type="button" onclick="checkBtecEligibility()">Find matching programmes</button>
         </div>
-        <p class="eligibility-btec-note">Choose the BTEC level, award type and subject you completed. Results list institutions with a published route for that qualification. Check each result for any additional entry requirements.</p>
+        <p class="eligibility-btec-note">Choose the group that matches your qualification. Results show institutions with a published entry or progression route and note any additional requirements.</p>
         <div id="eligibility-btec-error" class="eligibility-error" role="alert"></div>
       </div>
       <div id="eligibility-ncc-panel" role="tabpanel" style="display:none;">
@@ -5736,6 +5753,23 @@ if (document.readyState === 'loading') {
     document.getElementById('eligibility-school-fields').style.display = mode === 'olevel' || mode === 'alevel' ? 'block' : 'none';
   }
 
+  function setBtecGroup(group) {
+    var secondary = group === 'secondary';
+    document.getElementById('eligibility-btec-tab-secondary').classList.toggle('active', secondary);
+    document.getElementById('eligibility-btec-tab-secondary').setAttribute('aria-selected', String(secondary));
+    document.getElementById('eligibility-btec-tab-other').classList.toggle('active', !secondary);
+    document.getElementById('eligibility-btec-tab-other').setAttribute('aria-selected', String(!secondary));
+    document.getElementById('eligibility-btec-secondary-panel').style.display = secondary ? 'block' : 'none';
+    document.getElementById('eligibility-btec-other-panel').style.display = secondary ? 'none' : 'block';
+    document.getElementById('eligibility-btec-error').style.display = 'none';
+    window.eligibilityMatches = [];
+    window.eligibilityMatchMode = 'btec';
+    document.getElementById('eligibility-total').textContent = 'Choose a qualification to begin';
+    document.getElementById('eligibility-search').value = '';
+    document.getElementById('eligibility-institution-filter').value = 'all';
+    document.getElementById('eligibility-results').innerHTML = '<div class="eligibility-empty">Choose a qualification in this section, then select Find matching programmes.</div>';
+  }
+
   function setAlevelOlevelInputs() {
     var enabled = document.getElementById('eligibility-alevel-include-olevel').checked;
     document.getElementById('eligibility-alevel-olevel-entry').style.display = enabled ? 'block' : 'none';
@@ -5776,7 +5810,8 @@ if (document.readyState === 'loading') {
       error.style.display = 'block';
       return;
     }
-    var award = document.getElementById('eligibility-btec-award').value;
+    var activeAward = document.getElementById(document.getElementById('eligibility-btec-other-panel').style.display === 'block' ? 'eligibility-btec-award-other' : 'eligibility-btec-award-secondary');
+    var award = activeAward.value;
     if (!award) {
       error.textContent = 'Choose your BTEC qualification first.';
       error.style.display = 'block';
