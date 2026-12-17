@@ -1913,6 +1913,9 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
       </div>
       <div id="eligibility-alevel-panel" role="tabpanel" style="display:none;">
         <h3>A-Level subjects and grades</h3>
+        <label class="eligibility-field">A-Level points total <small>Enter this only if your results show a points total; some UTB courses use one.</small>
+          <input id="eligibility-alevel-points" type="number" min="0" step="1" inputmode="numeric" placeholder="Points total (if applicable)">
+        </label>
         <div id="eligibility-alevel-subject-list" class="eligibility-subject-list"></div>
         <div class="eligibility-form-actions">
           <button class="eligibility-btn secondary" type="button" onclick="addEligibilitySubjectRow('eligibility-alevel-subject-list','alevel')">+ Add A-Level subject</button>
@@ -6112,6 +6115,7 @@ if (document.readyState === 'loading') {
         var gradeRank = eligibilityGradeRank_(route.minALevelGrade || 'E');
         var qualifiedAlevels = aLevelEntries.filter(function(entry) { return eligibilityGradeRank_(entry.grade) >= gradeRank; });
         if (qualifiedAlevels.length < Number(route.minALevels || 1)) return false;
+        if (Number(route.minALevelPoints || 0) > 0 && Number(document.getElementById('eligibility-alevel-points').value || 0) < Number(route.minALevelPoints)) return false;
         if (route.requiredAlevelGroups && !meetsEligibilityGroups_(route.requiredAlevelGroups, aLevelEntries)) return false;
         var needsOlevel = Number(route.minCredits || 0) > 0 || (route.requiredGroups || []).length > 0;
         if (needsOlevel && !includeOlevel) return false;
@@ -6132,7 +6136,8 @@ if (document.readyState === 'loading') {
         eligibilityBasis: basis.join(' · '),
         eligibilityAdditionalRequirements: [
           program.requiresEnglishMediumOLevel ? 'O-Level/IGCSE subjects must be English-medium.' : '',
-          aLevelRoute && aLevelRoute.requiresEnglishMediumAlevels ? 'A-Level subjects must be English-medium.' : ''
+          aLevelRoute && aLevelRoute.requiresEnglishMediumAlevels ? 'A-Level subjects must be English-medium.' : '',
+          aLevelRoute && aLevelRoute.additionalRequirements ? aLevelRoute.additionalRequirements : ''
         ].filter(Boolean).join(' ')
       });
     });
