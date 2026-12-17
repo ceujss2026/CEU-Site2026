@@ -1903,12 +1903,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
           <button class="eligibility-btn secondary" type="button" onclick="addEligibilitySubjectRow()">+ Add subject</button>
           <button class="eligibility-btn" id="eligibility-submit" type="button" onclick="checkEligibility(event,'olevel')" disabled>Check O-Level eligibility</button>
         </div>
-        <label class="eligibility-alevel-option">
-          <input id="eligibility-olevel-english-medium" type="checkbox">
-          <span>My O-Level/IGCSE subjects were taught in English
-            <small>Used only for entry routes that specify English-medium study.</small>
-          </span>
-        </label>
+
       </div>
       <div id="eligibility-alevel-panel" role="tabpanel" style="display:none;">
         <h3>A-Level subjects and grades</h3>
@@ -1917,12 +1912,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
           <button class="eligibility-btn secondary" type="button" onclick="addEligibilitySubjectRow('eligibility-alevel-subject-list','alevel')">+ Add A-Level subject</button>
           <button class="eligibility-btn" type="button" onclick="checkEligibility(event,'alevel')">Check A-Level eligibility</button>
         </div>
-        <label class="eligibility-alevel-option">
-          <input id="eligibility-alevel-english-medium" type="checkbox">
-          <span>My A-Level subjects were taught in English
-            <small>Used only for entry routes that specify English-medium study.</small>
-          </span>
-        </label>
+
         <label class="eligibility-alevel-option">
           <input id="eligibility-alevel-include-olevel" type="checkbox" onchange="setAlevelOlevelInputs()">
           <span>Add O-Level/IGCSE results <small>Optional; add them if a programme also requires O-Level subjects or credits.</small></span>
@@ -1933,12 +1923,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
           <div class="eligibility-form-actions">
             <button class="eligibility-btn secondary" type="button" onclick="addEligibilitySubjectRow('eligibility-alevel-olevel-subject-list')">+ Add O-Level/IGCSE subject</button>
           </div>
-          <label class="eligibility-alevel-option">
-            <input id="eligibility-alevel-olevel-english-medium" type="checkbox">
-            <span>My O-Level/IGCSE subjects were taught in English
-              <small>Used only for entry routes that specify English-medium study.</small>
-            </span>
-          </label>
+
         </div>
       </div>
       <datalist id="eligibility-alevel-subject-options"></datalist>
@@ -6078,7 +6063,6 @@ if (document.readyState === 'loading') {
     }
     function meetsOLevelRoute(program) {
       if (aLevelMode || program.alternativeQualificationOnly || program.btecOnly) return false;
-      if (program.requiresEnglishMediumOLevel && !document.getElementById('eligibility-olevel-english-medium').checked) return false;
       if (Array.isArray(program.eligibilityAlternatives)) {
         return program.eligibilityAlternatives.some(function(alternative) {
           return credits >= Number(alternative.minCredits || 0) && meetsEligibilityGroups_(alternative.requiredGroups, entries);
@@ -6092,11 +6076,9 @@ if (document.readyState === 'loading') {
         var gradeRank = eligibilityGradeRank_(route.minALevelGrade || 'E');
         var qualifiedAlevels = aLevelEntries.filter(function(entry) { return eligibilityGradeRank_(entry.grade) >= gradeRank; });
         if (qualifiedAlevels.length < Number(route.minALevels || 1)) return false;
-        if (route.requiresEnglishMediumAlevels && !document.getElementById('eligibility-alevel-english-medium').checked) return false;
         if (route.requiredAlevelGroups && !meetsEligibilityGroups_(route.requiredAlevelGroups, aLevelEntries)) return false;
         var needsOlevel = Number(route.minCredits || 0) > 0 || (route.requiredGroups || []).length > 0;
         if (needsOlevel && !includeOlevel) return false;
-        if (needsOlevel && program.requiresEnglishMediumOLevel && !document.getElementById('eligibility-alevel-olevel-english-medium').checked) return false;
         return credits >= Number(route.minCredits || 0) && meetsEligibilityGroups_(route.requiredGroups, entries);
       }) || null;
     }
@@ -6111,7 +6093,11 @@ if (document.readyState === 'loading') {
       if (aLevelRoute) basis.push('A-Level route: ' + aLevelRoute.label);
       return Object.assign({}, program, {
         institutionGroup: eligibilityInstitutionGroup_(program.institution),
-        eligibilityBasis: basis.join(' · ')
+        eligibilityBasis: basis.join(' · '),
+        eligibilityAdditionalRequirements: [
+          program.requiresEnglishMediumOLevel ? 'O-Level/IGCSE subjects must be English-medium.' : '',
+          aLevelRoute && aLevelRoute.requiresEnglishMediumAlevels ? 'A-Level subjects must be English-medium.' : ''
+        ].filter(Boolean).join(' ')
       });
     });
     document.getElementById('eligibility-total').textContent = matches.length + (matches.length === 1 ? ' programme matched' : ' programmes matched');
@@ -6165,6 +6151,7 @@ if (document.readyState === 'loading') {
           (program.btecAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.btecAdditionalRequirements) + '</small>' : '') +
           (program.qualificationMatch ? '<small>' + escapeHtml_(program.qualificationMatch) + '</small>' : '') +
           (program.eligibilityBasis && window.eligibilityMatchMode === 'alevel' ? '<small>' + escapeHtml_(program.eligibilityBasis) + '</small>' : '') +
+          (program.eligibilityAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.eligibilityAdditionalRequirements) + '</small>' : '') +
           (program.otherEntryNotes ? '<small>Other published routes: ' + escapeHtml_(program.otherEntryNotes) + '</small>' : '') +
           (program.faculty ? '<small>' + escapeHtml_(program.faculty) + '</small>' : '') + '</article>';
       }).join('');
