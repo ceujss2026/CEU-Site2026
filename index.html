@@ -6066,6 +6066,15 @@ if (document.readyState === 'loading') {
     return shortNames[group] || group;
   }
 
+  function eligibilityProgramLocation_(program) {
+    var label = String(program.faculty || '').trim();
+    if (eligibilityInstitutionGroup_(program.institution) === 'IBTE' && label.indexOf(' · ') !== -1) {
+      var campus = label.split(' · ').slice(1).join(' · ').match(/IBTE\s+[^·]+?Campus/i);
+      if (campus) return campus[0].replace(/^IBTE\s+/i, '');
+    }
+    return label;
+  }
+
   function checkEligibility(event, mode) {
     if (event) event.preventDefault();
     var aLevelMode = mode === 'alevel' || document.getElementById('eligibility-mode-alevel').classList.contains('active');
@@ -6128,9 +6137,9 @@ if (document.readyState === 'loading') {
     window.eligibilityMatchMode = aLevelMode ? 'alevel' : 'olevel';
     window.eligibilityMatches = matches.map(function(program) {
       var basis = [];
-      if (meetsOLevelRoute(program)) basis.push('O-Level / IGCSE requirements');
+      if (meetsOLevelRoute(program)) basis.push('Matches your O-Level / IGCSE results');
       var aLevelRoute = matchedALevelRoute(program);
-      if (aLevelRoute) basis.push('A-Level route: ' + aLevelRoute.label);
+      if (aLevelRoute) basis.push(aLevelRoute.label);
       return Object.assign({}, program, {
         institutionGroup: eligibilityInstitutionGroup_(program.institution),
         eligibilityBasis: basis.join(' · '),
@@ -6187,14 +6196,13 @@ if (document.readyState === 'loading') {
     box.innerHTML = Object.keys(grouped).sort().map(function(group) {
       var courses = grouped[group].map(function(program) {
         return '<article class="eligibility-course"><strong>' + escapeHtml_(program.course) + '</strong>' +
-          (program.eligibilityBasis ? '<small>Matched route: ' + escapeHtml_(program.eligibilityBasis) + '</small>' : '') +
+          (program.eligibilityBasis ? '<small>' + escapeHtml_(program.eligibilityBasis) + '</small>' : '') +
           (program.btecMatchQualification ? '<small>Matched BTEC route: ' + escapeHtml_(program.btecMatchQualification) + '</small>' : '') +
           (program.btecAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.btecAdditionalRequirements) + '</small>' : '') +
           (program.qualificationMatch ? '<small>' + escapeHtml_(program.qualificationMatch) + '</small>' : '') +
-          (program.eligibilityBasis && window.eligibilityMatchMode === 'alevel' ? '<small>' + escapeHtml_(program.eligibilityBasis) + '</small>' : '') +
           (program.eligibilityAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.eligibilityAdditionalRequirements) + '</small>' : '') +
           (program.otherEntryNotes ? '<small>Other published routes: ' + escapeHtml_(program.otherEntryNotes) + '</small>' : '') +
-          (program.faculty ? '<small>' + escapeHtml_(program.faculty) + '</small>' : '') + '</article>';
+          (eligibilityProgramLocation_(program) ? '<small>' + escapeHtml_(eligibilityProgramLocation_(program)) + '</small>' : '') + '</article>';
       }).join('');
       return '<details class="eligibility-institution"><summary><span>' + escapeHtml_(eligibilityInstitutionLabel_(group)) + '</span></summary>' +
         '<div class="eligibility-course-list">' + courses + '</div></details>';
