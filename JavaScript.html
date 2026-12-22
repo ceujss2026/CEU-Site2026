@@ -374,24 +374,26 @@
     }
   }
 
-  /**
-   * 4. AUTOMATED LIVE SYNC TIMESTAMP
-   */
+  /** Show the latest published site update from the public GitHub repository. */
   document.addEventListener("DOMContentLoaded", function() {
-    google.script.run
-      .withSuccessHandler(function(dateString) {
-        const updateText = document.getElementById("system-update-date");
-        if (updateText) {
-          updateText.innerText = "Last updated: " + dateString;
-        }
-      })
-      .withFailureHandler(function(err) {
-        const updateText = document.getElementById("system-update-date");
-        if (updateText) {
-          updateText.innerText = "Sync Error: " + err.message;
-        }
-      })
-      .getScriptEditTime();
+    const updateText = document.getElementById("system-update-date");
+    if (!updateText) return;
+    updateText.textContent = "Last updated: 22 December 2026";
+    fetch("https://api.github.com/repos/ceujss2026/CEU-Site2026/commits?per_page=1", {
+      headers: { Accept: "application/vnd.github+json" }
+    }).then(function(response) {
+      if (!response.ok) throw new Error("Unable to check latest update");
+      return response.json();
+    }).then(function(commits) {
+      const timestamp = commits && commits[0] && commits[0].commit && commits[0].commit.committer && commits[0].commit.committer.date;
+      if (!timestamp) return;
+      const formatted = new Intl.DateTimeFormat("en-GB", {
+        day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Brunei"
+      }).format(new Date(timestamp));
+      updateText.textContent = "Last updated: " + formatted;
+    }).catch(function() {
+      // Keep today's date visible if GitHub's public API is temporarily unavailable.
+    });
   });
 
   /**
