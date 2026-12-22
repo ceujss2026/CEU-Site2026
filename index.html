@@ -1214,6 +1214,10 @@ main.home-tight ~ .site-footer { margin-top: 0 !important; }
 .pdf-header h2 { font-size: 15px; font-weight: 800; letter-spacing: -.2px; margin: 0; color: var(--jss-navy); }
 .pdf-header .hint { font-size: 12px; color: var(--jss-muted); font-weight: 500; }
 .pdf-section .slides-wrapper { margin: 0 auto; border: 0; border-radius: 0; }
+.moh-media-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px 0; }
+.moh-media-tab { border: 1px solid var(--ceu-mist-strong); border-radius: 999px; padding: 9px 15px; background: #fff; color: var(--ceu-slate); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.moh-media-tab.active { border-color: var(--ceu-accent); background: var(--ceu-accent); color: #fff; }
+.moh-media-tab:focus-visible { outline: 3px solid rgba(0, 180, 173, .25); outline-offset: 2px; }
 
 @media (max-width: 720px) {
   .detail-layout-page .profile-mini-row { grid-template-columns: 1fr; }
@@ -4049,22 +4053,20 @@ allowfullscreen
       </div>
     </div>
 
-    <div class="slides-wrapper landscape-view">
-      <button type="button" class="slide-fullscreen-btn" onclick="requestSlideFullscreen(this)" title="View fullscreen" aria-label="View fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
-      <iframe data-src="https://drive.google.com/file/d/1SJ2CSDtbcyoqgN-cUIJk1EhBPq6rMpCO/preview?rm=minimal"
-              title="Ministry of Health Profile Presentation"
-              loading="lazy"
-              allowfullscreen
-              style="width: 100%; height: 100%; border: none;"></iframe>
-    </div>
-
-    <div class="slides-wrapper landscape-view" data-title="Healthcare Academic Requirements &amp; Career Pathways (2026)">
-      <button type="button" class="slide-fullscreen-btn" onclick="requestSlideFullscreen(this)" title="View fullscreen" aria-label="View fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
-      <iframe data-src="https://drive.google.com/file/d/1umaY6zmaW-I9EdIeQp5rX6SBNn4tTUBM/preview?rm=minimal"
-              title="Ministry of Health Academic Requirements and Healthcare Career Pathways, 2026"
-              loading="lazy"
-              allowfullscreen
-              style="width: 100%; height: 100%; border: none;"></iframe>
+    <div class="pdf-section moh-media-section">
+      <div class="pdf-header"><h2>Ministry of Health Media</h2><span class="hint">Choose a presentation</span></div>
+      <div class="moh-media-tabs" role="tablist" aria-label="Ministry of Health media">
+        <button type="button" class="moh-media-tab active" role="tab" aria-selected="true" aria-controls="moh-media-frame" onclick="setMohMedia('profile', this)">Profile presentation</button>
+        <button type="button" class="moh-media-tab" role="tab" aria-selected="false" aria-controls="moh-media-frame" onclick="setMohMedia('career-guide', this)">Healthcare careers (2026)</button>
+      </div>
+      <div class="slides-wrapper landscape-view" data-title="Ministry of Health Media">
+        <button type="button" class="slide-fullscreen-btn" onclick="requestSlideFullscreen(this)" title="View fullscreen" aria-label="View fullscreen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
+        <iframe id="moh-media-frame" data-src="https://drive.google.com/file/d/1SJ2CSDtbcyoqgN-cUIJk1EhBPq6rMpCO/preview?rm=minimal"
+                title="Ministry of Health Profile Presentation"
+                loading="lazy"
+                allowfullscreen
+                style="width: 100%; height: 100%; border: none;"></iframe>
+      </div>
     </div>
   </div>
 </div>
@@ -5662,6 +5664,30 @@ if (document.readyState === 'loading') {
     else if (wrapper.webkitRequestFullscreen) wrapper.webkitRequestFullscreen();
     else if (wrapper.mozRequestFullScreen) wrapper.mozRequestFullScreen();
     else if (wrapper.msRequestFullscreen) wrapper.msRequestFullscreen();
+  }
+
+  function setMohMedia(mediaKey, button) {
+    var files = {
+      profile: {
+        url: 'https://drive.google.com/file/d/1SJ2CSDtbcyoqgN-cUIJk1EhBPq6rMpCO/preview?rm=minimal',
+        title: 'Ministry of Health Profile Presentation'
+      },
+      'career-guide': {
+        url: 'https://drive.google.com/file/d/1umaY6zmaW-I9EdIeQp5rX6SBNn4tTUBM/preview?rm=minimal',
+        title: 'Ministry of Health Academic Requirements and Healthcare Career Pathways, 2026'
+      }
+    };
+    var item = files[mediaKey];
+    var frame = document.getElementById('moh-media-frame');
+    if (!item || !frame) return;
+    frame.setAttribute('data-src', item.url);
+    frame.title = item.title;
+    frame.src = item.url;
+    document.querySelectorAll('.moh-media-tab').forEach(function(tab) {
+      var active = tab === button;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
   }
 
   function showPage(pageId) {
