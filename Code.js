@@ -421,15 +421,25 @@ function requestLoginOtp(email) {
   var cache = CacheService.getScriptCache();
   var lockKey = "lock_" + input;
   var coolKey = "otpcool_" + input;
-  var flags = cache.getAll([lockKey, coolKey]);
 
-  if (flags[lockKey]) {
-    return { success: false, message: "Too many failed attempts. Try again in 15 minutes." };
+  // Reserve the cooldown atomically so two concurrent requests for the same
+  // address cannot both send a code and consume two recipients of daily quota.
+  var requestLock = LockService.getScriptLock();
+  if (!requestLock.tryLock(5000)) {
+    return { success: false, message: "A request is already processing. Please try again shortly." };
   }
-  if (flags[coolKey]) {
-    return { success: false, message: "Please wait a minute before requesting another code." };
+  try {
+    var flags = cache.getAll([lockKey, coolKey]);
+    if (flags[lockKey]) {
+      return { success: false, message: "Too many failed attempts. Try again in 15 minutes." };
+    }
+    if (flags[coolKey]) {
+      return { success: false, message: "Please wait five minutes before requesting another code." };
+    }
+    cache.put(coolKey, "1", OTP_RESEND_COOLDOWN);
+  } finally {
+    requestLock.releaseLock();
   }
-  cache.put(coolKey, "1", OTP_RESEND_COOLDOWN);
 
   try {
     var user = findUserByEmail_(input);
