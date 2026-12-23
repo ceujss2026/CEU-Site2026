@@ -26,6 +26,9 @@ const REQUESTS_TAB = 'Requests';
 const EMAIL_USAGE_TAB = 'Email Usage';
 const EMAIL_QUOTA_RESET_KEY_ = 'EMAIL_QUOTA_RESET_AT';
 const EMAIL_QUOTA_STATUS_CACHE_KEY_ = 'email_quota_status_v1';
+const ELIGIBILITY_SHEET_ID_ = '1ZBXPPMGCD6fW4PQF0D5BUplRWsn4sjEyhpt8wkFpgYQ';
+const ELIGIBILITY_CACHE_KEY_ = 'eligibility_sheet_data_v1';
+const ELIGIBILITY_CACHE_SECONDS_ = 300;
 const REQUEST_INBOX = 'upk@ds.edu.moe.bn';
 
 // OTP settings
@@ -81,6 +84,7 @@ function doPost(e) {
     var handlers = {
       requestLoginOtp: function() { return requestLoginOtp(args[0]); },
       verifyLoginOtp: function() { return verifyLoginOtp(args[0], args[1]); },
+      getEligibilityData: function() { return getEligibilityData(); },
       getEmailQuotaStatus: function() { return getEmailQuotaStatus(); },
       getScriptEditTime: function() { return getScriptEditTime(); },
       incrementSiteVisitCount: function() { return incrementSiteVisitCount(); },
@@ -107,6 +111,94 @@ function doPost(e) {
   return ContentService
     .createTextOutput(JSON.stringify(out))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Read eligibility rules from the private Google Sheet, with a short cache. */
+function getEligibilityData() {
+  var cache = CacheService.getScriptCache();
+  var count = Number(cache.get(ELIGIBILITY_CACHE_KEY_ + '_count') || 0);
+  if (count) {
+    var parts = [];
+    for (var part = 0; part < count; part++) {
+      var cachedPart = cache.get(ELIGIBILITY_CACHE_KEY_ + '_' + part);
+      if (cachedPart === null) { parts = []; break; }
+      parts.push(cachedPart);
+    }
+    if (parts.length === count) {
+      try { return JSON.parse(parts.join('')); } catch (ignore) {}
+    }
+  }
+
+  var ss = SpreadsheetApp.openById(ELIGIBILITY_SHEET_ID_);
+  var read = function(name) { return ss.getSheetByName(name).getDataRange().getValues(); };
+  var programRows = read('Programmes');
+  var programs = {};
+  programRows.slice(1).forEach(function(row) {
+    var id = Number(row[0]);
+    if (!id) return;
+    programs[id] = {
+      institution: row[1] || '', course: row[2] || '', faculty: row[3] || '',
+      minCredits: Number(row[4] || 0), requiredGroups: [],
+      otherEntryNotes: row[5] || '', requiresEnglishMediumOLevel: row[6] === true,
+      alternativeQualificationOnly: row[7] === true, btecQualifications: [], btecEntryPaths: [], otherEntryPaths: []
+    };
+  });
+  var pushGroup = function(groups, groupNo, subject, grade) {
+    var index = Number(groupNo) - 1;
+    if (index < 0) return;
+    while (groups.length <= index) groups.push({ subjects: [], grades: [] });
+    if (subject !== '' && subject !== null) {
+      groups[index].subjects.push(String(subject));
+      groups[index].grades.push(grade === '' || grade === null ? '' : String(grade));
+    }
+  };
+  read('O-Level Rules').slice(1).forEach(function(row) {
+    var p = programs[Number(row[0])];
+    if (p) pushGroup(p.requiredGroups, row[1], row[2], row[3]);
+  });
+  read('A-Level Routes').slice(1).forEach(function(row) {
+    var p = programs[Number(row[0])];
+    if (!p) return;
+    p.aLevelRoutes = p.aLevelRoutes || [];
+    var routeNo = Number(row[1]);
+    p.aLevelRoutes[routeNo - 1] = {
+      label: row[2] || '', minALevels: Number(row[3] || 0), minALevelGrade: row[4] || '',
+      minALevelPoints: Number(row[5] || 0), minCredits: Number(row[6] || 0),
+      requiresEnglishMediumAlevels: row[7] === true, additionalRequirements: row[8] || '',
+      requiredAlevelGroups: [], requiredGroups: []
+    };
+  });
+  read('Route Subject Rules').slice(1).forEach(function(row) {
+    var p = programs[Number(row[0])];
+    var route = p && p.aLevelRoutes && p.aLevelRoutes[Number(row[1]) - 1];
+    if (!route) return;
+    pushGroup(row[2] === 'A-Level' ? route.requiredAlevelGroups : route.requiredGroups, row[3], row[4], row[5]);
+  });
+  read('Other Qualifications').slice(1).forEach(function(row) {
+    var p = programs[Number(row[0])];
+    if (!p || !row[2]) return;
+    var key = row[1] === 'BTEC qualification' ? 'btecQualifications' : row[1] === 'BTEC entry path' ? 'btecEntryPaths' : 'otherEntryPaths';
+    p[key].push(String(row[2]));
+  });
+  read('Alternative Routes').slice(1).forEach(function(row) {
+    var p = programs[Number(row[0])];
+    if (!p) return;
+    p.eligibilityAlternatives = p.eligibilityAlternatives || [];
+    p.eligibilityAlternatives[Number(row[1]) - 1] = { minCredits: Number(row[2] || 0), requiredGroups: [] };
+  });
+  read('Alternative Rules').slice(1).forEach(function(row) {
+    var p = programs[Number(row[0])];
+    var alt = p && p.eligibilityAlternatives && p.eligibilityAlternatives[Number(row[1]) - 1];
+    if (alt) pushGroup(alt.requiredGroups, row[2], row[3], row[4]);
+  });
+  var subjects = read('Subjects').slice(1).map(function(row) { return String(row[0] || '').trim(); }).filter(Boolean);
+  var result = { subjects: subjects, programs: Object.keys(programs).sort(function(a, b) { return Number(a) - Number(b); }).map(function(id) { return programs[id]; }) };
+  var json = JSON.stringify(result);
+  var chunkSize = 30000;
+  var chunks = Math.ceil(json.length / chunkSize);
+  for (var i = 0; i < chunks; i++) cache.put(ELIGIBILITY_CACHE_KEY_ + '_' + i, json.slice(i * chunkSize, (i + 1) * chunkSize), ELIGIBILITY_CACHE_SECONDS_);
+  cache.put(ELIGIBILITY_CACHE_KEY_ + '_count', String(chunks), ELIGIBILITY_CACHE_SECONDS_);
+  return result;
 }
 
 /** Lets Index.html pull in split-out files: <?!= include('Styles'); ?> */

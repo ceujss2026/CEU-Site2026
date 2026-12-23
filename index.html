@@ -5268,6 +5268,17 @@ if (document.readyState === 'loading') {
   // HADtech NCC routes checked against the 2026 course brochures supplied by the user.
   // A-Level alternatives are limited to explicit Kemuda, IBTE, and JCHS published routes.
   let eligibilityData = window.CEU_ELIGIBILITY_DATA || null;
+  function syncEligibilityDataFromSheet_() {
+    callBackend_('getEligibilityData', [], function(data) {
+      if (data && Array.isArray(data.programs) && Array.isArray(data.subjects)) {
+        eligibilityData = data;
+        window.CEU_ELIGIBILITY_DATA = data;
+      }
+    }, function(err) {
+      console.warn('Could not load the latest eligibility sheet; using the bundled copy.', err);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', syncEligibilityDataFromSheet_);
   const CEU_SCHOOLS_ = [
     { name: 'Maktab Duli Pengiran Muda Al-Muhtadee Billah', cluster: 1, aliases: ['MDPMAMB'] },
     { name: 'Sekolah Menengah Sultan Hassan, Temburong', cluster: 1 },
