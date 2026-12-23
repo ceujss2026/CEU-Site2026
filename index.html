@@ -6254,13 +6254,26 @@ if (document.readyState === 'loading') {
     return Math.abs(hash) % 6;
   }
 
-  function eligibilityProgramLocation_(program) {
+  function eligibilityIBTECampuses_(program) {
     var label = String(program.faculty || '').trim();
-    if (eligibilityInstitutionGroup_(program.institution) === 'IBTE' && label.indexOf(' · ') !== -1) {
-      var campus = label.split(' · ').slice(1).join(' · ').match(/IBTE\s+[^·]+?Campus/i);
-      if (campus) return campus[0].replace(/^IBTE\s+/i, '');
-    }
-    return label;
+    if (eligibilityInstitutionGroup_(program.institution) !== 'IBTE' || label.indexOf(' · ') === -1) return [];
+    var campusText = label.split(' · ').slice(1).join(' · ');
+    return campusText.split(/\s+(?=IBTE\s+)/i).map(function(campus) {
+      campus = campus.replace(/^IBTE\s+/i, '').trim();
+      return /campus$/i.test(campus) ? campus : campus + ' Campus';
+    });
+  }
+
+  function eligibilityProgramLocation_(program, facultyPrograms) {
+    var campuses = eligibilityIBTECampuses_(program);
+    if (!campuses.length) return '';
+    var allCampuses = [];
+    (facultyPrograms || [program]).forEach(function(item) {
+      eligibilityIBTECampuses_(item).forEach(function(campus) {
+        if (allCampuses.indexOf(campus) === -1) allCampuses.push(campus);
+      });
+    });
+    return allCampuses.length > 1 ? campuses.join(', ') : '';
   }
 
   function checkEligibility(event, mode) {
@@ -6406,7 +6419,7 @@ if (document.readyState === 'loading') {
               (program.qualificationMatch ? '<small>' + escapeHtml_(program.qualificationMatch) + '</small>' : '') +
               (program.eligibilityAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.eligibilityAdditionalRequirements) + '</small>' : '') +
               (program.otherEntryNotes ? '<small>Other published routes: ' + escapeHtml_(program.otherEntryNotes) + '</small>' : '') +
-              (eligibilityProgramLocation_(program) ? '<small>' + escapeHtml_(eligibilityProgramLocation_(program)) + '</small>' : '') + '</article>';
+              (eligibilityProgramLocation_(program, faculties[faculty]) ? '<small>' + escapeHtml_(eligibilityProgramLocation_(program, faculties[faculty])) + '</small>' : '') + '</article>';
           }).join('');
           return '<details class="eligibility-faculty"><summary class="eligibility-faculty-title eligibility-faculty-tone-' + eligibilityFacultyTone_(faculty) + '"><span>' + escapeHtml_(faculty) + '</span><span class="eligibility-faculty-count">' + faculties[faculty].length + '</span></summary><div class="eligibility-course-list">' + facultyCourses + '</div></details>';
         }).join('');
