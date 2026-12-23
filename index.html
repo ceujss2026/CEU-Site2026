@@ -783,7 +783,11 @@ body {
     .eligibility-course-badge { flex: 0 0 auto; padding: 4px 8px; border-radius: 6px; background: var(--ceu-accent); color: #fff; font-size: 9px; font-weight: 850; line-height: 1.2; text-transform: uppercase; }
     .eligibility-course small { display: block; margin-top: 4px; color: var(--ceu-slate); font-size: 10.5px; }
     .eligibility-faculty { overflow: hidden; margin: 10px 0 2px; border: 1px solid #e3ecec; border-radius: 10px; }
-    .eligibility-faculty-title { margin: 0; padding: 8px 10px; color: #fff; font-size: 10px; font-weight: 850; letter-spacing: .025em; line-height: 1.35; text-transform: uppercase; }
+    .eligibility-faculty-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 8px 10px; color: #fff; font-size: 10px; font-weight: 850; letter-spacing: .025em; line-height: 1.35; text-transform: uppercase; cursor: pointer; list-style: none; }
+    .eligibility-faculty-title::-webkit-details-marker { display: none; }
+    .eligibility-faculty-title::after { content: '+'; flex: 0 0 auto; font-size: 15px; line-height: 1; }
+    .eligibility-faculty[open] > .eligibility-faculty-title::after { content: '−'; }
+    .eligibility-faculty-count { flex: 0 0 auto; padding: 3px 7px; border-radius: 999px; background: rgba(255,255,255,.2); color: #fff; font-size: 9px; letter-spacing: 0; }
     .eligibility-faculty-tone-0 { background: #0b788e; }
     .eligibility-faculty-tone-1 { background: #0e9b58; }
     .eligibility-faculty-tone-2 { background: #5d6f88; }
@@ -6404,7 +6408,7 @@ if (document.readyState === 'loading') {
               (program.otherEntryNotes ? '<small>Other published routes: ' + escapeHtml_(program.otherEntryNotes) + '</small>' : '') +
               (eligibilityProgramLocation_(program) ? '<small>' + escapeHtml_(eligibilityProgramLocation_(program)) + '</small>' : '') + '</article>';
           }).join('');
-          return '<section class="eligibility-faculty"><h5 class="eligibility-faculty-title eligibility-faculty-tone-' + eligibilityFacultyTone_(faculty) + '">' + escapeHtml_(faculty) + '</h5>' + facultyCourses + '</section>';
+          return '<details class="eligibility-faculty"><summary class="eligibility-faculty-title eligibility-faculty-tone-' + eligibilityFacultyTone_(faculty) + '"><span>' + escapeHtml_(faculty) + '</span><span class="eligibility-faculty-count">' + faculties[faculty].length + '</span></summary><div class="eligibility-course-list">' + facultyCourses + '</div></details>';
         }).join('');
         return '<details class="eligibility-institution"><summary><span>' + escapeHtml_(eligibilityInstitutionLabel_(group)) + '</span><span class="eligibility-institution-count">' + grouped[group].length + '</span></summary>' +
           '<div class="eligibility-course-list">' + courses + '</div></details>';
