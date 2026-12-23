@@ -761,24 +761,31 @@ body {
     .eligibility-btn:disabled { opacity: .6; cursor: wait; }
     .eligibility-note, .eligibility-status, .eligibility-error { margin: 12px 0 0; color: var(--ceu-slate); font-size: 11.5px; line-height: 1.5; }
     .eligibility-error { display: none; color: #a83b0a; font-weight: 700; }
-    .eligibility-results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .eligibility-results-head h3 { margin: 0; }
-    .eligibility-total { color: var(--ceu-accent-dark); font-size: 13px; font-weight: 800; }
+    .eligibility-results-head { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .eligibility-results-head h3 { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .eligibility-total { display: inline-flex; align-items: center; justify-content: center; min-width: 260px; padding: 10px 20px; border: 1px solid var(--ceu-mist-strong); border-radius: 999px; background: #eafaf8; color: var(--ceu-accent-dark); font-size: 13px; font-weight: 800; text-align: center; }
     .eligibility-result-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 230px); gap: 10px; margin-bottom: 14px; }
     .eligibility-search, .eligibility-institution-filter { margin: 0; border-radius: 999px; padding: 10px 14px; }
-    .eligibility-institutions { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-    .eligibility-institution { overflow: hidden; border: 1px solid var(--ceu-mist); border-radius: 12px; background: #fff; }
-    .eligibility-institution summary { display: flex; justify-content: space-between; gap: 10px; padding: 12px 14px; color: var(--ceu-ink); font-size: 12px; font-weight: 800; cursor: pointer; list-style: none; }
+    .eligibility-sector { margin-top: 18px; }
+    .eligibility-sector-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 0 0 8px; border-bottom: 1px solid var(--ceu-mist-strong); color: var(--ceu-accent-dark); font-size: 12px; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; }
+    .eligibility-institutions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .eligibility-institution { min-width: 0; overflow: hidden; border: 1px solid var(--ceu-mist); border-radius: 16px; background: #fff; box-shadow: 0 5px 16px rgba(13,58,55,.06); }
+    .eligibility-institution summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 14px; background: #eef8f7; color: var(--ceu-ink); font-size: 12px; font-weight: 800; cursor: pointer; list-style: none; }
+    .eligibility-institution-count { flex: 0 0 auto; min-width: 28px; padding: 4px 8px; border: 1px solid var(--ceu-mist-strong); border-radius: 999px; background: #fff; color: var(--ceu-accent-dark); text-align: center; font-size: 11px; }
     .eligibility-institution summary::-webkit-details-marker { display: none; }
     .eligibility-institution summary::after { content: '⌄'; color: var(--ceu-accent-dark); font-size: 15px; line-height: 1; }
     .eligibility-institution[open] summary::after { content: '⌃'; }
-    .eligibility-course-list { display: grid; gap: 8px; padding: 0 10px 10px; }
-    .eligibility-course { padding: 10px; border-radius: 9px; background: #f4fbfa; }
+    .eligibility-course-list { display: grid; gap: 0; padding: 0 10px 8px; }
+    .eligibility-course { padding: 11px 8px; border-bottom: 1px solid #e5f0ef; background: #fff; }
+    .eligibility-course:last-child { border-bottom: 0; }
+    .eligibility-course-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; }
     .eligibility-course strong { display: block; color: var(--ceu-ink); font-size: 12px; line-height: 1.45; }
+    .eligibility-course-badge { flex: 0 0 auto; padding: 4px 8px; border-radius: 6px; background: var(--ceu-accent); color: #fff; font-size: 9px; font-weight: 850; line-height: 1.2; text-transform: uppercase; }
     .eligibility-course small { display: block; margin-top: 4px; color: var(--ceu-slate); font-size: 10.5px; }
     .eligibility-empty { grid-column: 1 / -1; padding: 26px 14px; border: 1px dashed var(--ceu-mist-strong); border-radius: 12px; color: var(--ceu-slate); text-align: center; font-size: 13px; }
     @media (max-width: 900px) { .eligibility-layout { grid-template-columns: 1fr; } }
-    @media (max-width: 520px) { .eligibility-panel, .eligibility-results-panel { padding: 16px; } .eligibility-mode-switch { gap: 3px; padding: 4px; } .eligibility-mode-btn { padding: 9px 4px; font-size: 11px; } .eligibility-result-filters { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .eligibility-institutions { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .eligibility-panel, .eligibility-results-panel { padding: 16px; } .eligibility-mode-switch { gap: 3px; padding: 4px; } .eligibility-mode-btn { padding: 9px 4px; font-size: 11px; } .eligibility-result-filters { grid-template-columns: 1fr; } .eligibility-total { min-width: 0; width: 100%; } }
     @media (max-width: 560px) { .eligibility-panel, .eligibility-results-panel { padding: 16px; } .eligibility-result-filters { grid-template-columns: 1fr; } }
 
     .req-section-title {
@@ -6140,6 +6147,11 @@ if (document.readyState === 'loading') {
     return shortNames[group] || group;
   }
 
+  function eligibilityInstitutionSector_(group) {
+    return ['Politeknik Brunei', 'IBTE', 'KUPU SB', 'UBD', 'UTB'].indexOf(group) !== -1
+      ? 'Government institutions' : 'Private institutions';
+  }
+
   function eligibilityProgramLocation_(program) {
     var label = String(program.faculty || '').trim();
     if (eligibilityInstitutionGroup_(program.institution) === 'IBTE' && label.indexOf(' · ') !== -1) {
@@ -6225,7 +6237,7 @@ if (document.readyState === 'loading') {
         ].filter(Boolean).join(' ')
       });
     });
-    document.getElementById('eligibility-total').textContent = matches.length + (matches.length === 1 ? ' programme matched' : ' programmes matched');
+    document.getElementById('eligibility-total').textContent = matches.length + ' total eligible ' + (matches.length === 1 ? 'programme' : 'programmes') + ' found';
     document.getElementById('eligibility-school-context').textContent = aLevelMode
       ? 'School recognised: ' + school.name + ' · Cluster ' + school.cluster + '. A-Level routes are checked separately; O-Level/IGCSE subjects are included only when you add them.'
       : 'School recognised: ' + school.name + ' · Cluster ' + school.cluster + '. Programme matches are based on O-Level/IGCSE grades.';
@@ -6266,11 +6278,18 @@ if (document.readyState === 'loading') {
         : 'No programmes match these grades and filters.') + '</div>';
       return;
     }
-    var grouped = {};
-    visible.forEach(function(program) { (grouped[program.institutionGroup] = grouped[program.institutionGroup] || []).push(program); });
-    box.innerHTML = Object.keys(grouped).sort().map(function(group) {
-      var courses = grouped[group].map(function(program) {
-        return '<article class="eligibility-course"><strong>' + escapeHtml_(program.course) + '</strong>' +
+    var sectors = { 'Government institutions': {}, 'Private institutions': {} };
+    visible.forEach(function(program) {
+      var sector = eligibilityInstitutionSector_(program.institutionGroup);
+      (sectors[sector][program.institutionGroup] = sectors[sector][program.institutionGroup] || []).push(program);
+    });
+    box.innerHTML = Object.keys(sectors).map(function(sector) {
+      var grouped = sectors[sector];
+      var groups = Object.keys(grouped).sort();
+      if (!groups.length) return '';
+      var institutions = groups.map(function(group) {
+        var courses = grouped[group].map(function(program) {
+        return '<article class="eligibility-course"><div class="eligibility-course-head"><strong>' + escapeHtml_(program.course) + '</strong><span class="eligibility-course-badge">Eligible</span></div>' +
           (program.eligibilityBasis ? '<small>' + escapeHtml_(program.eligibilityBasis) + '</small>' : '') +
           (program.btecMatchQualification ? '<small>Matched BTEC route: ' + escapeHtml_(program.btecMatchQualification) + '</small>' : '') +
           (program.btecAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.btecAdditionalRequirements) + '</small>' : '') +
@@ -6279,8 +6298,10 @@ if (document.readyState === 'loading') {
           (program.otherEntryNotes ? '<small>Other published routes: ' + escapeHtml_(program.otherEntryNotes) + '</small>' : '') +
           (eligibilityProgramLocation_(program) ? '<small>' + escapeHtml_(eligibilityProgramLocation_(program)) + '</small>' : '') + '</article>';
       }).join('');
-      return '<details class="eligibility-institution"><summary><span>' + escapeHtml_(eligibilityInstitutionLabel_(group)) + '</span></summary>' +
-        '<div class="eligibility-course-list">' + courses + '</div></details>';
+        return '<details class="eligibility-institution"><summary><span>' + escapeHtml_(eligibilityInstitutionLabel_(group)) + '</span><span class="eligibility-institution-count">' + grouped[group].length + '</span></summary>' +
+          '<div class="eligibility-course-list">' + courses + '</div></details>';
+      }).join('');
+      return '<section class="eligibility-sector"><h4 class="eligibility-sector-title">' + escapeHtml_(sector) + '</h4><div class="eligibility-institutions">' + institutions + '</div></section>';
     }).join('');
   }
 
