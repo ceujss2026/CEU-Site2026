@@ -6048,6 +6048,31 @@ if (document.readyState === 'loading') {
     return Object.prototype.hasOwnProperty.call(ranks, grade) ? ranks[grade] : -1;
   }
 
+  function eligibilityPbPoint_(value) {
+    var grade = String(value || '').toUpperCase().replace(/\s+/g, '');
+    var points = { 'A*':1, A1:1, A:2, A2:2, B3:3, B:3, B4:4, C5:5, C:5, C6:6 };
+    return Object.prototype.hasOwnProperty.call(points, grade) ? points[grade] : null;
+  }
+
+  // Keep this aligned with the original ScriptApp Code.gs classification used for PB.
+  function eligibilityIsEnglishMediumSubject_(subject) {
+    var normalized = cleanEligibilityText_(subject);
+    var nonEnglishMedium = [
+      'bahasa melayu', 'pengetahuan agama islam', 'irk', 'kesusasteraan melayu',
+      'malay literature', 'ugama', 'islamic religious knowledge', 'sastera', 'melayu'
+    ];
+    return !nonEnglishMedium.some(function(term) { return normalized.indexOf(cleanEligibilityText_(term)) !== -1; });
+  }
+
+  function meetsPoliteknikBruneiOverall_(entries) {
+    var points = entries.map(function(entry) {
+      if (!eligibilityIsEnglishMediumSubject_(entry.subject)) return null;
+      return eligibilityPbPoint_(entry.grade);
+    }).filter(function(point) { return point !== null; }).sort(function(a, b) { return a - b; });
+    if (points.length < 5) return false;
+    return points.slice(0, 5).reduce(function(total, point) { return total + point; }, 0) <= 30;
+  }
+
   function eligibilityGroupCandidates_(group, entries) {
     var alternatives = (group.subjects || []).map(cleanEligibilityText_);
     var minGrades = group.grades || [];
@@ -6057,8 +6082,10 @@ if (document.readyState === 'loading') {
       var rank = eligibilityGradeRank_(entry.grade);
       if (rank < 0) return;
       var matches = alternatives.some(function(alternative, i) {
+        var isAdditionalEnglish = alternative === 'additional english medium';
         var isAny = alternative === 'any' || alternative === 'any subject' ||
-          alternative === 'additional english medium' || alternative === 'additional malay medium';
+          isAdditionalEnglish || alternative === 'additional malay medium';
+        if (isAdditionalEnglish && !eligibilityIsEnglishMediumSubject_(entry.subject)) return false;
         if (!isAny && alternative !== subject) return false;
         var minimum = minGrades.length ? minGrades[Math.min(i, minGrades.length - 1)] : 'C6';
         var minRank = eligibilityGradeRank_(minimum);
@@ -6158,6 +6185,7 @@ if (document.readyState === 'loading') {
     }
     function meetsOLevelRoute(program) {
       if (aLevelMode || program.alternativeQualificationOnly || program.btecOnly) return false;
+      if (eligibilityInstitutionGroup_(program.institution) === 'Politeknik Brunei' && !meetsPoliteknikBruneiOverall_(entries)) return false;
       if (Array.isArray(program.eligibilityAlternatives)) {
         return program.eligibilityAlternatives.some(function(alternative) {
           return credits >= Number(alternative.minCredits || 0) && meetsEligibilityGroups_(alternative.requiredGroups, entries);
