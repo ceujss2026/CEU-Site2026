@@ -5947,17 +5947,11 @@ if (document.readyState === 'loading') {
             'isq in marking and fitting', 'isq in rigging', 'isq in scaffolding'
           ];
           // The 2025 IBTE pathway deck lists 12 common Year 11 routes (8 course titles plus 4 ISQs).
+          // Subject-specific routes are taken only from each programme's current eProspectus qualification wording below.
           var commonRoute = commonYear11Routes.some(function(title) {
             return title.indexOf('ntec in ') === 0 ? ibteCourseText.indexOf(title) === 0 : ibteCourseText.indexOf(title) !== -1;
           });
-          var specificRoutes = {
-            'l2-ext-it': ['ntec in information technology', 'ntec in business management', 'hntec in information and library studies', 'hntec in electronics and media technology'],
-            'l2-ext-business': ['ntec in business management', 'hntec in business business management', 'hntec in business office administration', 'hntec in digital marketing'],
-            'l2-ext-hospitality': ['ntec apprenticeship in professional cookery and services', 'hntec in hospitality operations', 'hntec in tourism operations'],
-            'l2-ext-art-design': ['hntec in construction and draughting']
-          };
-          var subjectRoute = (specificRoutes[award] || []).some(function(title) { return ibteCourseText.indexOf(title) === 0; });
-          if (commonRoute || subjectRoute) {
+          if (commonRoute) {
             var commonRequirement = commonRoute
               ? /deck ratings|engine ratings/.test(ibteCourseText)
                 ? 'Complete Year 11; minimum age 18.'
@@ -5967,7 +5961,7 @@ if (document.readyState === 'loading') {
               : '';
             ibteSecondaryRoute = {
               label: selection.label + ' · IBTE 2025 secondary-school pathway',
-              additional: commonRequirement || 'Listed as a subject-specific route in the IBTE 2025 secondary-school pathway.'
+              additional: commonRequirement
             };
           }
         }
