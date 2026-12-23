@@ -782,6 +782,14 @@ body {
     .eligibility-course strong { display: block; color: var(--ceu-ink); font-size: 12px; line-height: 1.45; }
     .eligibility-course-badge { flex: 0 0 auto; padding: 4px 8px; border-radius: 6px; background: var(--ceu-accent); color: #fff; font-size: 9px; font-weight: 850; line-height: 1.2; text-transform: uppercase; }
     .eligibility-course small { display: block; margin-top: 4px; color: var(--ceu-slate); font-size: 10.5px; }
+    .eligibility-faculty { overflow: hidden; margin: 10px 0 2px; border: 1px solid #e3ecec; border-radius: 10px; }
+    .eligibility-faculty-title { margin: 0; padding: 8px 10px; color: #fff; font-size: 10px; font-weight: 850; letter-spacing: .025em; line-height: 1.35; text-transform: uppercase; }
+    .eligibility-faculty-tone-0 { background: #0b788e; }
+    .eligibility-faculty-tone-1 { background: #0e9b58; }
+    .eligibility-faculty-tone-2 { background: #5d6f88; }
+    .eligibility-faculty-tone-3 { background: #d81b70; }
+    .eligibility-faculty-tone-4 { background: #7054b8; }
+    .eligibility-faculty-tone-5 { background: #bd7414; }
     .eligibility-empty { grid-column: 1 / -1; padding: 26px 14px; border: 1px dashed var(--ceu-mist-strong); border-radius: 12px; color: var(--ceu-slate); text-align: center; font-size: 13px; }
     @media (max-width: 900px) { .eligibility-layout { grid-template-columns: 1fr; } }
     @media (max-width: 700px) { .eligibility-institutions { grid-template-columns: 1fr; } }
@@ -6152,6 +6160,21 @@ if (document.readyState === 'loading') {
       ? 'Government institutions' : 'Private institutions';
   }
 
+  function eligibilityProgramFacultyLabel_(program) {
+    var label = String(program.faculty || '').trim();
+    if (eligibilityInstitutionGroup_(program.institution) === 'IBTE' && label.indexOf(' · ') !== -1) {
+      label = label.split(' · ')[0].trim();
+    }
+    return label || 'Programmes';
+  }
+
+  function eligibilityFacultyTone_(value) {
+    var text = cleanEligibilityText_(value);
+    var hash = 0;
+    for (var i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) | 0;
+    return Math.abs(hash) % 6;
+  }
+
   function eligibilityProgramLocation_(program) {
     var label = String(program.faculty || '').trim();
     if (eligibilityInstitutionGroup_(program.institution) === 'IBTE' && label.indexOf(' · ') !== -1) {
@@ -6288,16 +6311,23 @@ if (document.readyState === 'loading') {
       var groups = Object.keys(grouped).sort();
       if (!groups.length) return '';
       var institutions = groups.map(function(group) {
-        var courses = grouped[group].map(function(program) {
-        return '<article class="eligibility-course"><div class="eligibility-course-head"><strong>' + escapeHtml_(program.course) + '</strong><span class="eligibility-course-badge">Eligible</span></div>' +
-          (program.eligibilityBasis ? '<small>' + escapeHtml_(program.eligibilityBasis) + '</small>' : '') +
-          (program.btecMatchQualification ? '<small>Matched BTEC route: ' + escapeHtml_(program.btecMatchQualification) + '</small>' : '') +
-          (program.btecAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.btecAdditionalRequirements) + '</small>' : '') +
-          (program.qualificationMatch ? '<small>' + escapeHtml_(program.qualificationMatch) + '</small>' : '') +
-          (program.eligibilityAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.eligibilityAdditionalRequirements) + '</small>' : '') +
-          (program.otherEntryNotes ? '<small>Other published routes: ' + escapeHtml_(program.otherEntryNotes) + '</small>' : '') +
-          (eligibilityProgramLocation_(program) ? '<small>' + escapeHtml_(eligibilityProgramLocation_(program)) + '</small>' : '') + '</article>';
-      }).join('');
+        var faculties = {};
+        grouped[group].forEach(function(program) {
+          var label = eligibilityProgramFacultyLabel_(program);
+          (faculties[label] = faculties[label] || []).push(program);
+        });
+        var courses = Object.keys(faculties).sort(function(a, b) { return a.localeCompare(b); }).map(function(faculty) {
+          var facultyCourses = faculties[faculty].slice().sort(function(a, b) { return a.course.localeCompare(b.course); }).map(function(program) {
+            return '<article class="eligibility-course"><div class="eligibility-course-head"><strong>' + escapeHtml_(program.course) + '</strong><span class="eligibility-course-badge">Eligible</span></div>' +
+              (program.btecMatchQualification ? '<small>Matched BTEC route: ' + escapeHtml_(program.btecMatchQualification) + '</small>' : '') +
+              (program.btecAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.btecAdditionalRequirements) + '</small>' : '') +
+              (program.qualificationMatch ? '<small>' + escapeHtml_(program.qualificationMatch) + '</small>' : '') +
+              (program.eligibilityAdditionalRequirements ? '<small>Additional requirement: ' + escapeHtml_(program.eligibilityAdditionalRequirements) + '</small>' : '') +
+              (program.otherEntryNotes ? '<small>Other published routes: ' + escapeHtml_(program.otherEntryNotes) + '</small>' : '') +
+              (eligibilityProgramLocation_(program) ? '<small>' + escapeHtml_(eligibilityProgramLocation_(program)) + '</small>' : '') + '</article>';
+          }).join('');
+          return '<section class="eligibility-faculty"><h5 class="eligibility-faculty-title eligibility-faculty-tone-' + eligibilityFacultyTone_(faculty) + '">' + escapeHtml_(faculty) + '</h5>' + facultyCourses + '</section>';
+        }).join('');
         return '<details class="eligibility-institution"><summary><span>' + escapeHtml_(eligibilityInstitutionLabel_(group)) + '</span><span class="eligibility-institution-count">' + grouped[group].length + '</span></summary>' +
           '<div class="eligibility-course-list">' + courses + '</div></details>';
       }).join('');
