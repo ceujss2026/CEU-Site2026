@@ -1932,8 +1932,8 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
       </div>
       <div id="eligibility-alevel-panel" role="tabpanel" style="display:none;">
         <h3>A-Level subjects and grades</h3>
-        <label class="eligibility-field">A-Level points total <small>Enter this only if your results show a points total; some UTB courses use one.</small>
-          <input id="eligibility-alevel-points" type="number" min="0" step="1" inputmode="numeric" placeholder="Points total (if applicable)">
+        <label class="eligibility-field">HECAS tariff points <small>Calculated automatically from your A-Level grades: A* 140, A 120, B 100, C 80, D 60, E 40.</small>
+          <input id="eligibility-alevel-points" type="number" min="0" step="1" inputmode="numeric" placeholder="Add grades to calculate points" readonly aria-readonly="true">
         </label>
         <div id="eligibility-alevel-subject-list" class="eligibility-subject-list"></div>
         <div class="eligibility-form-actions">
@@ -6045,11 +6045,26 @@ if (document.readyState === 'loading') {
     remove.className = 'eligibility-remove-row';
     remove.setAttribute('aria-label', 'Remove subject');
     remove.textContent = '×';
-    remove.onclick = function() { row.remove(); };
+    remove.onclick = function() { row.remove(); if (isAlevel) updateEligibilityAlevelPoints_(); };
+    if (isAlevel) grade.addEventListener('change', updateEligibilityAlevelPoints_);
     row.appendChild(subject);
     row.appendChild(grade);
     row.appendChild(remove);
     list.appendChild(row);
+    if (isAlevel) updateEligibilityAlevelPoints_();
+  }
+
+  function updateEligibilityAlevelPoints_() {
+    var field = document.getElementById('eligibility-alevel-points');
+    var list = document.getElementById('eligibility-alevel-subject-list');
+    if (!field || !list) return;
+    var pointValues = { 'A*':140, A:120, B:100, C:80, D:60, E:40 };
+    var total = 0;
+    Array.prototype.forEach.call(list.querySelectorAll('.eligibility-grade'), function(select) {
+      var grade = String(select.value || '').toUpperCase();
+      if (Object.prototype.hasOwnProperty.call(pointValues, grade)) total += pointValues[grade];
+    });
+    field.value = total ? String(total) : '';
   }
 
   function cleanEligibilityText_(value) {
@@ -6230,6 +6245,8 @@ if (document.readyState === 'loading') {
     }
     function matchedALevelRoute(program) {
       if (!aLevelMode) return null;
+      var workNotes = cleanEligibilityText_(program.otherEntryNotes || '');
+      if (workNotes.indexOf('working professional') !== -1 && /at least (?:five|5)(?: 5)? years/.test(workNotes)) return null;
       return (program.aLevelRoutes || []).find(function(route) {
         var gradeRank = eligibilityGradeRank_(route.minALevelGrade || 'E');
         var qualifiedAlevels = aLevelEntries.filter(function(entry) { return eligibilityGradeRank_(entry.grade) >= gradeRank; });
