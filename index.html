@@ -1917,7 +1917,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
       </div>
       <div id="eligibility-school-fields">
         <label class="eligibility-field">School
-          <input id="eligibility-school" type="text" list="ceu-school-list" placeholder="Type or choose your school" autocomplete="off" oninput="updateSchoolMatch('eligibility-school','eligibility-school-match',false)" onblur="updateSchoolMatch('eligibility-school','eligibility-school-match',true)" required>
+          <input id="eligibility-school" type="text" list="eligibility-school-list" placeholder="Type or choose your school" autocomplete="off" oninput="updateSchoolMatch('eligibility-school','eligibility-school-match',false)" onblur="updateSchoolMatch('eligibility-school','eligibility-school-match',true)" required>
         </label>
         <div id="eligibility-school-match" class="eligibility-status" style="margin-top:-8px;"></div>
       </div>
@@ -1955,6 +1955,7 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
         </div>
       </div>
       <datalist id="eligibility-alevel-subject-options"></datalist>
+      <datalist id="eligibility-school-list"></datalist>
       <div id="eligibility-status" class="eligibility-status">Loading course requirements…</div>
       <div id="eligibility-error" class="eligibility-error" role="alert"></div>
       <div id="eligibility-btec-panel" role="tabpanel" style="display:none;">
@@ -5295,11 +5296,11 @@ if (document.readyState === 'loading') {
   }
   document.addEventListener('DOMContentLoaded', syncEligibilityDataFromSheet_);
   const CEU_SCHOOLS_ = [
-    { name: 'Maktab Duli Pengiran Muda Al-Muhtadee Billah', cluster: 1, aliases: ['MDPMAMB'] },
+    { name: 'Maktab Duli Pengiran Muda Al-Muhtadee Billah', cluster: 1, aliases: ['MDPMAMB'], aLevelOnly: true },
     { name: 'Sekolah Menengah Sultan Hassan, Temburong', cluster: 1 },
     { name: 'Sekolah Menengah Sayyidina Umar Al-Khattab', cluster: 1 },
     { name: 'Sekolah Menengah Awang Semaun', cluster: 1 },
-    { name: 'Pusat Tingkatan Enam Meragang', cluster: 2 },
+    { name: 'Pusat Tingkatan Enam Meragang', cluster: 2, aLevelOnly: true },
     { name: 'Maktab Sultan Omar Ali Saifuddien', cluster: 2, aliases: ['MSOAS'] },
     { name: 'Sekolah Tinggi Perempuan Raja Isteri', cluster: 2, aliases: ['STPRI'] },
     { name: 'Sekolah Menengah Sultan Muhammad Jamalul Alam', cluster: 2 },
@@ -5307,7 +5308,7 @@ if (document.readyState === 'loading') {
     { name: 'Sekolah Menengah Sultan Sharif Ali, Salambigar', cluster: 2 },
     { name: 'Sekolah Menengah Pengiran Isteri Hajjah Mariam, Serasa', cluster: 2 },
     { name: 'Sekolah Menengah Pehin Dato Seri Maharaja, Mentiri', cluster: 2 },
-    { name: 'Maktab Sains Paduka Seri Begawan Sultan', cluster: 3, aliases: ['MSPSBS'] },
+    { name: 'Maktab Sains Paduka Seri Begawan Sultan', cluster: 3, aliases: ['MSPSBS'], aLevelOnly: true },
     { name: 'Sekolah Menengah Sayyidina Abu Bakar', cluster: 3 },
     { name: 'Sekolah Menengah Lambak Kiri', cluster: 3 },
     { name: 'Sekolah Menengah Rimba', cluster: 3 },
@@ -5315,18 +5316,18 @@ if (document.readyState === 'loading') {
     { name: 'Sekolah Menengah Menglait', cluster: 3 },
     { name: 'Sekolah Menengah Berakas', cluster: 3 },
     { name: 'Sekolah Sukan', cluster: 3 },
-    { name: 'Pusat Tingkatan Enam Sengkurong', cluster: 4 },
+    { name: 'Pusat Tingkatan Enam Sengkurong', cluster: 4, aLevelOnly: true },
     { name: 'Sekolah Menengah Sayyidina Hasan', cluster: 4 },
     { name: 'Sekolah Menengah Sayyidina Husain, Jerudong', cluster: 4 },
     { name: 'Sekolah Menengah Katok', cluster: 4 },
     { name: 'Sekolah Menengah Masin', cluster: 4 },
-    { name: 'Pusat Tingkatan Enam Tutong', cluster: 5 },
+    { name: 'Pusat Tingkatan Enam Tutong', cluster: 5, aLevelOnly: true },
     { name: 'Sekolah Menengah Muda Hashim', cluster: 5 },
     { name: 'Sekolah Menengah Sufri Bolkiah', cluster: 5 },
     { name: 'Sekolah Menengah Tanjong Maya', cluster: 5 },
     { name: 'Sekolah Menengah Sayyidina ’Othman', cluster: 5 },
     { name: 'Sekolah Menengah Raja Isteri Pengiran Anak Saleha', cluster: 5 },
-    { name: 'Pusat Tingkatan Enam Belait', cluster: 6 },
+    { name: 'Pusat Tingkatan Enam Belait', cluster: 6, aLevelOnly: true },
     { name: 'Sekolah Menengah Sayyidina Ali', cluster: 6 },
     { name: 'Sekolah Menengah Pengiran Jaya Negara Pengiran Haji Abu Bakar', cluster: 6 },
     { name: 'Sekolah Menengah Perdana Wazir', cluster: 6 },
@@ -5346,10 +5347,16 @@ if (document.readyState === 'loading') {
     return aliases.map(normalizeSchool_).filter(Boolean);
   }
 
-  function findSchoolMatch_(value) {
+  function schoolsForEligibilityMode_() {
+    var aLevelMode = document.getElementById('eligibility-mode-alevel') && document.getElementById('eligibility-mode-alevel').classList.contains('active');
+    return CEU_SCHOOLS_.filter(function(school) { return aLevelMode ? !!school.aLevelOnly : !school.aLevelOnly; });
+  }
+
+  function findSchoolMatch_(value, inputId) {
     var query = normalizeSchool_(value);
     if (!query) return { school: null, matches: [] };
-    var schools = CEU_SCHOOLS_.map(function(school) { return { school: school, aliases: schoolAliases_(school) }; });
+    var sourceSchools = inputId === 'eligibility-school' ? schoolsForEligibilityMode_() : CEU_SCHOOLS_;
+    var schools = sourceSchools.map(function(school) { return { school: school, aliases: schoolAliases_(school) }; });
     var exact = schools.filter(function(item) { return item.aliases.indexOf(query) !== -1; });
     if (exact.length === 1) return { school: exact[0].school, matches: [exact[0].school] };
     var partial = schools.filter(function(item) {
@@ -5367,6 +5374,26 @@ if (document.readyState === 'loading') {
       option.label = 'Cluster ' + school.cluster;
       list.appendChild(option);
     });
+    refreshEligibilitySchoolList_();
+  }
+
+  function refreshEligibilitySchoolList_() {
+    var list = document.getElementById('eligibility-school-list');
+    if (!list) return;
+    list.innerHTML = '';
+    schoolsForEligibilityMode_().forEach(function(school) {
+      var option = document.createElement('option');
+      option.value = school.name;
+      option.label = 'Cluster ' + school.cluster;
+      list.appendChild(option);
+    });
+    var input = document.getElementById('eligibility-school');
+    var status = document.getElementById('eligibility-school-match');
+    if (input && input.value) {
+      var current = findSchoolMatch_(input.value, 'eligibility-school');
+      if (!current.school) { input.value = ''; if (status) status.textContent = ''; }
+      else updateSchoolMatch('eligibility-school', 'eligibility-school-match', true);
+    }
   }
 
   function updateSchoolMatch(inputId, statusId, canonicalize) {
@@ -5374,7 +5401,7 @@ if (document.readyState === 'loading') {
     var input = document.getElementById(inputId);
     var status = document.getElementById(statusId);
     if (!input || !status) return null;
-    var result = findSchoolMatch_(input.value);
+    var result = findSchoolMatch_(input.value, inputId);
     if (result.school) {
       if (canonicalize) input.value = result.school.name;
       status.textContent = result.school.name + ' · Cluster ' + result.school.cluster;
@@ -5816,6 +5843,7 @@ if (document.readyState === 'loading') {
       if (panel) panel.style.display = active ? 'block' : 'none';
     });
     document.getElementById('eligibility-school-fields').style.display = mode === 'olevel' || mode === 'alevel' ? 'block' : 'none';
+    if (mode === 'olevel' || mode === 'alevel') refreshEligibilitySchoolList_();
   }
 
   function setBtecGroup(group) {
