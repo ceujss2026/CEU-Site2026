@@ -158,7 +158,8 @@ function getEligibilityData() {
   });
   read('A-Level Routes').slice(1).forEach(function(row) {
     var p = programs[Number(row[0])];
-    if (!p) return;
+    // IBTE programme routes are checked in the O-Level pathway, not the A-Level pathway.
+    if (!p || String(p.institution).toLowerCase().indexOf('ibte') !== -1) return;
     p.aLevelRoutes = p.aLevelRoutes || [];
     var routeNo = Number(row[1]);
     p.aLevelRoutes[routeNo - 1] = {

@@ -5282,7 +5282,7 @@ if (document.readyState === 'loading') {
   // Kemuda BTEC progression paths checked against https://www.kemudainstitute.com/index.php/homepage/courses/btec/.
   // JCHS routes checked against https://jchs.edu.bn/entry-requirements/.
   // HADtech NCC routes checked against the 2026 course brochures supplied by the user.
-  // A-Level alternatives are limited to explicit Kemuda, IBTE, and JCHS published routes.
+  // A-Level routes are limited to explicitly published non-IBTE routes; IBTE uses the O-Level pathway.
   let eligibilityData = window.CEU_ELIGIBILITY_DATA || null;
   function syncEligibilityDataFromSheet_() {
     callBackend_('getEligibilityData', [], function(data) {
@@ -6273,6 +6273,7 @@ if (document.readyState === 'loading') {
     }
     function matchedALevelRoute(program) {
       if (!aLevelMode) return null;
+      if (eligibilityInstitutionGroup_(program.institution) === 'IBTE') return null;
       var workNotes = cleanEligibilityText_(program.otherEntryNotes || '');
       if (workNotes.indexOf('working professional') !== -1 && /at least (?:five|5)(?: 5)? years/.test(workNotes)) return null;
       return (program.aLevelRoutes || []).find(function(route) {
