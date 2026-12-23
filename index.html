@@ -5939,7 +5939,7 @@ if (document.readyState === 'loading') {
       matches = eligibilityData.programs.map(function(program) {
         var ibteCourseText = cleanEligibilityText_(program.course || '');
         var ibteSecondaryRoute = null;
-        if (eligibilityInstitutionGroup_(program.institution) === 'IBTE' && /^l2-ext-/.test(award)) {
+        if (eligibilityInstitutionGroup_(program.institution) === 'IBTE' && /^l2-(?:cert|ext)-/.test(award)) {
           var commonYear11Routes = [
             'ntec in aquaculture', 'ntec in agri industry', 'ntec in food processing',
             'ntec in building craft', 'ntec in culinary operations', 'ntec in hotel and business tourism',
