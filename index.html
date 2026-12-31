@@ -7247,6 +7247,65 @@ if (document.readyState === 'loading') {
    */
   var siteSearchIndex = null;
 
+  // Alternative names and abbreviations used in the directory.
+  var SITE_SEARCH_ALIASES = {
+    'ubd-detail': ['UBD', 'Universiti Brunei Darussalam'],
+    'utb-detail': ['UTB', 'Universiti Teknologi Brunei'],
+    'unissa-detail': ['UNISSA', 'Universiti Islam Sultan Sharif Ali'],
+    'kupusb-detail': ['KUPU SB', 'KUPUSB'],
+    'ibte-detail': ['IBTE', 'Institute of Brunei Technical Education'],
+    'pb-detail': ['PB', 'Politeknik Brunei'],
+    'ppb-detail': ['PPB', 'Pusat Pembangunan Belia'],
+    'l3c-detail': ['L3C'],
+    'lcb-detail': ['LCB'],
+    'kigs-detail': ['KIGS'],
+    'ccct-detail': ['CCCT', 'Cosmopolitan College'],
+    'jpmc-detail': ['JCHS', 'JPMC', 'JPMC College of Health Sciences'],
+    'micronet-detail': ['MIC', 'Micronet'],
+    'kemuda-detail': ['Kemuda'],
+    'hadtech-detail': ['HADtech'],
+    'bicpa-detail': ['BICPA', 'Brunei Institute of Certified Accountants'],
+    'uniklearn-detail': ['An-Nur Harapan', 'Uniklearn'],
+    'findlay-detail': ['Findlay'],
+    'hrds-detail': ['HRDS', 'HRD Services'],
+    'page-rbaf': ['RBAF', 'ABDB', 'Angkatan Bersenjata Diraja Brunei'],
+    'page-rbpf': ['RBPF', 'PDB', 'Pasukan Polis Diraja Brunei'],
+    'page-bomba': ['JBP', 'Jabatan Bomba dan Penyelamat'],
+    'page-penjara': ['Jabatan Penjara'],
+    'page-gov-pkbn': ['PKBN', 'Program Khidmat Bakti Negara'],
+    'page-gov-agriculture': ['JPA', 'Jabatan Pertanian dan Agrimakanan', 'Agriculture and Agrifood Department'],
+    'page-gov-immigration': ['JIPK', 'INRD', 'Jabatan Imigresen dan Pendaftaran Kebangsaan'],
+    'page-gov-agc': ['AGC', 'Attorney General Chambers', 'Pejabat Peguam Negara'],
+    'page-moh': ['MOH', 'Kementerian Kesihatan'],
+    'page-met': ['BDMD', 'Jabatan Kajicuaca Brunei'],
+    'page-rtb': ['RTB', 'Radio Televisyen Brunei'],
+    'page-tourism': ['Jabatan Kemajuan Pelancongan'],
+    'page-rba': ['RBA', 'Royal Brunei Airlines'],
+    'page-bdnac': ['BDNAC', 'Majlis Kebangsaan Pengiktirafan Kelulusan'],
+    'page-hed': ['JPT', 'Jabatan Pengajian Tinggi', 'MOE'],
+    'page-jpp': ['JPP', 'Jabatan Pengurusan Pendidik', 'MOE'],
+    'page-corp-muara-port': ['MPC', 'Muara Port Company'],
+    'page-corp-bfi': ['BFI', 'Brunei Fertilizer Industries'],
+    'page-corp-imagine': ['Imagine'],
+    'page-corp-baiduri': ['Baiduri'],
+    'page-corp-serikandi': ['Serikandi'],
+    'page-corp-sphi': ['SPHI'],
+    'page-corp-hengyi': ['Hengyi'],
+    'page-corp-dst': ['DST', 'Datastream Digital'],
+    'page-corp-hibiscus': ['HEB', 'Hibiscus EP'],
+    'page-corp-aegis': ['AEGIS'],
+    'page-corp-novo': ['NOVO'],
+    'page-corp-atdc': ['ATDC'],
+    'mindef-gov-detail': ['MINDEF'],
+    'bdgs-gov-detail': ['BDGS'],
+    'usa-foreign-detail': ['USA', 'US', 'United States']
+  };
+
+  function normalizeSiteSearch_(value) {
+    return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+
   function buildSiteSearchIndex() {
     var items = [];
     document.querySelectorAll('.page-content .profile-matrix-item, .page-content .admission-card').forEach(function(card) {
@@ -7267,8 +7326,11 @@ if (document.readyState === 'loading') {
       var logoEl = card.querySelector('.matrix-item-logo, .logo-box img');
       var logoSrc = logoEl ? logoEl.src : null;
 
+      var searchNames = [title, PAGE_LABELS[directTarget] || '']
+        .concat(SITE_SEARCH_ALIASES[directTarget] || []);
       items.push({
         title: title,
+        searchNames: searchNames.map(normalizeSiteSearch_),
         listingPageId: listingPageId,
         directTarget: directTarget,
         logo: logoSrc,
@@ -7314,9 +7376,19 @@ if (document.readyState === 'loading') {
       return;
     }
 
-    var matches = siteSearchIndex.filter(function(item) {
-      return item.title.toLowerCase().indexOf(query.toLowerCase()) !== -1;
-    }).slice(0, 30);
+    var normalizedQuery = normalizeSiteSearch_(query);
+    var matches = normalizedQuery ? siteSearchIndex.filter(function(item) {
+      return item.searchNames.some(function(name) {
+        return name.indexOf(normalizedQuery) !== -1;
+      });
+    }).sort(function(a, b) {
+      function rank(item) {
+        if (item.searchNames.indexOf(normalizedQuery) !== -1) return 0;
+        if (item.searchNames.some(function(name) { return name.indexOf(normalizedQuery) === 0; })) return 1;
+        return 2;
+      }
+      return rank(a) - rank(b);
+    }).slice(0, 30) : [];
 
     if (!matches.length) {
       resultsEl.innerHTML = '<div class="site-search-empty">No matches for "' + escapeHtml_(query) + '".</div>';
