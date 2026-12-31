@@ -742,10 +742,6 @@ body {
     .eligibility-subject-list { display: grid; gap: 8px; margin: 10px 0 12px; }
     .eligibility-subject-row { display: grid; grid-template-columns: minmax(0, 1fr) 82px 34px; gap: 7px; align-items: center; }
     .eligibility-subject-row select { margin: 0; padding: 9px 8px; }
-    .eligibility-subject-control { min-width: 0; }
-    .eligibility-subject-control input { box-sizing: border-box; width: 100%; min-width: 0; padding: 9px 8px; border: 1px solid var(--ceu-mist-strong); border-radius: 10px; background: #fff; color: var(--ceu-ink); font: inherit; font-size: 13px; }
-    .eligibility-subject-code { display: block; margin: 3px 0 0 2px; color: var(--ceu-slate); font-size: 10px; }
-    .eligibility-subject-code:empty { display: none; }
     .eligibility-remove-row { width: 34px; height: 36px; border: 1px solid var(--ceu-mist); border-radius: 9px; background: #fff; color: var(--ceu-danger); cursor: pointer; font-size: 17px; }
     .eligibility-form-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
     .eligibility-mode-switch { display: flex; gap: 5px; margin: 0 0 20px; padding: 5px; border: 1px solid var(--ceu-mist); border-radius: 14px; background: #f4faf9; }
@@ -1962,7 +1958,6 @@ body .dynamic-hero-banner .hero-inner-content { position: relative; z-index: 1; 
 
         </div>
       </div>
-      <datalist id="eligibility-alevel-subject-options"></datalist>
       <datalist id="eligibility-school-list"></datalist>
       <div id="eligibility-status" class="eligibility-status">Loading course requirements…</div>
       <div id="eligibility-error" class="eligibility-error" role="alert"></div>
@@ -5829,15 +5824,6 @@ if (document.readyState === 'loading') {
     }
     eligibilityStatus_('', false);
     populateEligibilityInstitutions_();
-    var aLevelOptions = document.getElementById('eligibility-alevel-subject-options');
-    if (aLevelOptions && !aLevelOptions.children.length) {
-      (window.CEU_SUBJECT_CATALOG || []).filter(function(item) { return item.level === 'A-Level'; }).forEach(function(item) {
-        var option = document.createElement('option');
-        option.value = item.name;
-        option.label = item.code + ' · A-Level';
-        aLevelOptions.appendChild(option);
-      });
-    }
     if (!document.querySelector('#eligibility-subject-list .eligibility-subject-row')) addEligibilitySubjectRow();
     if (!document.querySelector('#eligibility-alevel-subject-list .eligibility-subject-row')) addEligibilitySubjectRow('eligibility-alevel-subject-list', 'alevel');
     document.getElementById('eligibility-submit').disabled = false;
@@ -6070,43 +6056,19 @@ if (document.readyState === 'loading') {
     var list = document.getElementById(listId || 'eligibility-subject-list');
     var row = document.createElement('div');
     row.className = 'eligibility-subject-row';
-    var subject = document.createElement(isAlevel ? 'input' : 'select');
+    var subject = document.createElement('select');
     subject.className = 'eligibility-subject';
     subject.setAttribute('aria-label', 'Subject');
     subject.required = true;
-    var subjectControl = subject;
-    if (isAlevel) {
-      subject.type = 'text';
-      subject.setAttribute('list', 'eligibility-alevel-subject-options');
-      subject.placeholder = 'Type subject or code';
-      subjectControl = document.createElement('div');
-      subjectControl.className = 'eligibility-subject-control';
-      var codeHint = document.createElement('small');
-      codeHint.className = 'eligibility-subject-code';
-      subjectControl.appendChild(subject);
-      subjectControl.appendChild(codeHint);
-      function updateCodeHint() {
-        var value = cleanEligibilityText_(subject.value);
-        var item = (window.CEU_SUBJECT_CATALOG || []).find(function(entry) {
-          return entry.level === 'A-Level' && (cleanEligibilityText_(entry.name) === value || entry.code === subject.value.trim());
-        });
-        codeHint.textContent = item ? 'Code ' + item.code : '';
-      }
-      subject.addEventListener('input', updateCodeHint);
-      subject.addEventListener('blur', function() {
-        var item = (window.CEU_SUBJECT_CATALOG || []).find(function(entry) { return entry.level === 'A-Level' && entry.code === subject.value.trim(); });
-        if (item) subject.value = item.name;
-        updateCodeHint();
-      });
-    } else {
+    {
       var choose = document.createElement('option');
       choose.value = '';
       choose.textContent = 'Choose subject…';
       choose.disabled = true;
       choose.selected = true;
       subject.appendChild(choose);
-      var catalog = (window.CEU_SUBJECT_CATALOG || []).filter(function(item) { return item.level !== 'A-Level'; });
-      ['O-Level', 'IGCSE'].forEach(function(level) {
+      var catalog = window.CEU_SUBJECT_CATALOG || [];
+      (isAlevel ? ['A-Level'] : ['O-Level', 'IGCSE']).forEach(function(level) {
         var group = document.createElement('optgroup');
         group.label = level;
         catalog.filter(function(item) { return item.level === level; }).forEach(function(item) {
@@ -6117,16 +6079,6 @@ if (document.readyState === 'loading') {
         });
         subject.appendChild(group);
       });
-      var listed = new Set(catalog.map(function(item) { return cleanEligibilityText_(item.subject); }));
-      var otherGroup = document.createElement('optgroup');
-      otherGroup.label = 'Other subjects';
-      (eligibilityData.subjects || []).filter(function(name) { return !listed.has(cleanEligibilityText_(name)); }).forEach(function(name) {
-        var option = document.createElement('option');
-        option.value = name;
-        option.textContent = name;
-        otherGroup.appendChild(option);
-      });
-      if (otherGroup.children.length) subject.appendChild(otherGroup);
     }
 
     var grade = document.createElement('select');
@@ -6153,7 +6105,7 @@ if (document.readyState === 'loading') {
     remove.textContent = '×';
     remove.onclick = function() { row.remove(); if (isAlevel) updateEligibilityAlevelPoints_(); };
     if (isAlevel) grade.addEventListener('change', updateEligibilityAlevelPoints_);
-    row.appendChild(subjectControl);
+    row.appendChild(subject);
     row.appendChild(grade);
     row.appendChild(remove);
     list.appendChild(row);
