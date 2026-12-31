@@ -966,7 +966,8 @@ main [style*="border:1px solid #E4E2DD"] { border-color: var(--ceu-mist) !import
   .footer-contact-col { order: 3; }
 }
 
-  </style>
+
+</style>
 
   <!-- JSS-style look (overrides Styles) -->
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -3875,6 +3876,35 @@ allowfullscreen
   <p style="color: #5f6368; margin-bottom: 25px;">Explore and access structural profiles, contact details, and institutional pathways across key government agencies and departments:</p>
 
   <div class="institution-card-matrix">
+    <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-gov-pkbn')">
+      <img class="matrix-item-logo" src="assets/logos/agency-pkbn.png" alt="">
+      <div class="matrix-item-bold-title">Program Khidmat Bakti Negara (PKBN)</div>
+      <div class="matrix-item-meta-text">Youth development programme under the Ministry of Culture, Youth and Sports.</div>
+      <div class="contact-pill-row"><a onclick="event.stopPropagation()" class="contact-pill pill-website" href="https://www.kkbs.gov.bn/bahagian-program-khidmat-bakti-negara/?lang=ms" target="_blank" rel="noopener noreferrer">Website</a></div>
+      <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('page-gov-pkbn')">View</button>
+    </div>
+    <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-gov-agriculture')">
+      <img class="matrix-item-logo" src="assets/logos/agency-agriculture.png" alt="">
+      <div class="matrix-item-bold-title">Jabatan Pertanian dan Agrimakanan</div>
+      <div class="matrix-item-meta-text">Agriculture and Agrifood Department, Brunei Darussalam.</div>
+      <div class="contact-pill-row"><a onclick="event.stopPropagation()" class="contact-pill pill-email" href="mailto:upa.jpt@agriculture.gov.bn">Email</a><a onclick="event.stopPropagation()" class="contact-pill pill-website" href="https://www.agriculture.gov.bn/" target="_blank" rel="noopener noreferrer">Website</a></div>
+      <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('page-gov-agriculture')">View</button>
+    </div>
+    <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-gov-immigration')">
+      <img class="matrix-item-logo" src="assets/logos/agency-immigration.png" alt="">
+      <div class="matrix-item-bold-title">Department of Immigration &amp; National Registration</div>
+      <div class="matrix-item-meta-text">Immigration and national registration services in Brunei Darussalam.</div>
+      <div class="contact-pill-row"><a onclick="event.stopPropagation()" class="contact-pill pill-email" href="mailto:info@immigration.gov.bn">Email</a><a onclick="event.stopPropagation()" class="contact-pill pill-website" href="https://www.immigration.gov.bn/" target="_blank" rel="noopener noreferrer">Website</a></div>
+      <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('page-gov-immigration')">View</button>
+    </div>
+    <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-gov-agc')">
+      <img class="matrix-item-logo" src="assets/logos/agency-agc.png" alt="">
+      <div class="matrix-item-bold-title">Pejabat Peguam Negara</div>
+      <div class="matrix-item-meta-text">Attorney General&#x27;s Chambers, Brunei Darussalam.</div>
+      <div class="contact-pill-row"><a onclick="event.stopPropagation()" class="contact-pill pill-website" href="https://www.agc.gov.bn/" target="_blank" rel="noopener noreferrer">Website</a></div>
+      <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('page-gov-agc')">View</button>
+    </div>
+
 
     <!-- MINISTRY OF HEALTH -->
     <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-moh')">
@@ -4360,6 +4390,56 @@ allowfullscreen
   <p style="color: #5f6368; margin-bottom: 25px;">Explore key commercial organizations, corporate services, and private sector contacts in Brunei Darussalam:</p>
 
 <div class="institution-card-matrix">
+    <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-muara-port')">
+      <img class="matrix-item-logo" src="assets/logos/agency-muara-port.png" alt="">
+      <div class="matrix-item-bold-title">Muara Port Company Sdn Bhd</div>
+      <div class="matrix-item-meta-text">Port and terminal operations in Muara, Brunei Darussalam.</div>
+      <div class="contact-pill-row"><a onclick="event.stopPropagation()" class="contact-pill pill-website" href="https://www.muaraportcompany.com.bn/" target="_blank" rel="noopener noreferrer">Website</a></div>
+      <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('page-corp-muara-port')">View</button>
+    </div>
+    <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-bfi')">
+      <img class="matrix-item-logo" src="assets/logos/agency-bfi.png" alt="">
+      <div class="matrix-item-bold-title">BFI Sdn Bhd</div>
+      <div class="matrix-item-meta-text">Brunei Fertilizer Industries Sdn Bhd.</div>
+      <div class="contact-pill-row"><a onclick="event.stopPropagation()" class="contact-pill pill-website" href="https://bfi.com.bn/" target="_blank" rel="noopener noreferrer">Website</a></div>
+      <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('page-corp-bfi')">View</button>
+    </div>
+    <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-imagine')">
+      <img class="matrix-item-logo" src="assets/logos/agency-imagine.png" alt="">
+      <div class="matrix-item-bold-title">Imagine Sdn Bhd</div>
+      <div class="matrix-item-meta-text">Telecommunications services in Brunei Darussalam.</div>
+      <div class="contact-pill-row"><a onclick="event.stopPropagation()" class="contact-pill pill-website" href="https://imagine.com.bn/" target="_blank" rel="noopener noreferrer">Website</a></div>
+      <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('page-corp-imagine')">View</button>
+    </div>
+    <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-baiduri')">
+      <img class="matrix-item-logo" src="assets/logos/agency-baiduri.png" alt="">
+      <div class="matrix-item-bold-title">Baiduri Bank</div>
+      <div class="matrix-item-meta-text">Banking and financial services in Brunei Darussalam.</div>
+      <div class="contact-pill-row"><a onclick="event.stopPropagation()" class="contact-pill pill-website" href="https://www.baiduri.com.bn/" target="_blank" rel="noopener noreferrer">Website</a></div>
+      <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('page-corp-baiduri')">View</button>
+    </div>
+    <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-serikandi')">
+      <img class="matrix-item-logo" src="assets/logos/agency-serikandi.png" alt="">
+      <div class="matrix-item-bold-title">Serikandi Group of Companies</div>
+      <div class="matrix-item-meta-text">Brunei group of companies.</div>
+      <div class="contact-pill-row"><a onclick="event.stopPropagation()" class="contact-pill pill-website" href="https://serikandi.com/" target="_blank" rel="noopener noreferrer">Website</a></div>
+      <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('page-corp-serikandi')">View</button>
+    </div>
+    <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-sphi')">
+      <img class="matrix-item-logo" src="assets/logos/agency-sphi.png" alt="">
+      <div class="matrix-item-bold-title">SPHI Marine</div>
+      <div class="matrix-item-meta-text">Marine and subsea services company in Brunei Darussalam.</div>
+      <div class="contact-pill-row"><a onclick="event.stopPropagation()" class="contact-pill pill-website" href="https://www.sphimarine.com/" target="_blank" rel="noopener noreferrer">Website</a></div>
+      <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('page-corp-sphi')">View</button>
+    </div>
+    <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-hengyi')">
+      <img class="matrix-item-logo" src="assets/logos/agency-hengyi.png" alt="">
+      <div class="matrix-item-bold-title">Hengyi Industries</div>
+      <div class="matrix-item-meta-text">Hengyi Industries Sdn Bhd, Brunei Darussalam.</div>
+      <div class="contact-pill-row"><a onclick="event.stopPropagation()" class="contact-pill pill-website" href="https://www.hengyi-industries.com/" target="_blank" rel="noopener noreferrer">Website</a></div>
+      <button class="matrix-rect-action-btn" onclick="event.stopPropagation(); showPage('page-corp-hengyi')">View</button>
+    </div>
+
 
   <!-- DATASTREAM DIGITAL (DST) -->
   <div class="profile-matrix-item" style="cursor:pointer;" onclick="showPage('page-corp-dst')">
@@ -4677,6 +4757,184 @@ allowfullscreen
               loading="lazy"
               allowfullscreen
               style="width: 100%; height: 100%; border: none;"></iframe>
+    </div>
+  </div>
+</div>
+
+<div id="page-page-gov-pkbn" class="page-content detail-layout-page">
+  <button class="portal-back-btn" onclick="showPage('hub-gov')">&#8592; Back to Government Sector</button>
+  <div class="portal-container">
+    <div class="profile-hero-banner">
+      <img class="profile-hero-logo" src="assets/logos/agency-pkbn.png" alt="">
+      <div class="profile-hero-title">Program Khidmat Bakti Negara (PKBN)</div>
+      <a class="profile-hero-btn" href="https://www.kkbs.gov.bn/bahagian-program-khidmat-bakti-negara/?lang=ms" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    </div>
+    <div class="profile-panel profile-contact-panel">
+      <h3>Organisation</h3>
+      <p>Youth development programme under the Ministry of Culture, Youth and Sports.</p>
+      <div class="info-meta-item"><strong>Website:</strong> <a class="info-link" href="https://www.kkbs.gov.bn/bahagian-program-khidmat-bakti-negara/?lang=ms" target="_blank" rel="noopener noreferrer">https://www.kkbs.gov.bn/bahagian-program-khidmat-bakti-negara/?lang=ms</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-page-gov-agriculture" class="page-content detail-layout-page">
+  <button class="portal-back-btn" onclick="showPage('hub-gov')">&#8592; Back to Government Sector</button>
+  <div class="portal-container">
+    <div class="profile-hero-banner">
+      <img class="profile-hero-logo" src="assets/logos/agency-agriculture.png" alt="">
+      <div class="profile-hero-title">Jabatan Pertanian dan Agrimakanan</div>
+      <a class="profile-hero-btn" href="https://www.agriculture.gov.bn/" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    </div>
+    <div class="profile-panel profile-contact-panel">
+      <h3>Organisation</h3>
+      <p>Agriculture and Agrifood Department, Brunei Darussalam.</p>
+      <div class="info-meta-item"><strong>Email:</strong> <a class="info-link" href="mailto:upa.jpt@agriculture.gov.bn">upa.jpt@agriculture.gov.bn</a></div>
+      <div class="info-meta-item"><strong>Website:</strong> <a class="info-link" href="https://www.agriculture.gov.bn/" target="_blank" rel="noopener noreferrer">https://www.agriculture.gov.bn/</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-page-gov-immigration" class="page-content detail-layout-page">
+  <button class="portal-back-btn" onclick="showPage('hub-gov')">&#8592; Back to Government Sector</button>
+  <div class="portal-container">
+    <div class="profile-hero-banner">
+      <img class="profile-hero-logo" src="assets/logos/agency-immigration.png" alt="">
+      <div class="profile-hero-title">Department of Immigration &amp; National Registration</div>
+      <a class="profile-hero-btn" href="https://www.immigration.gov.bn/" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    </div>
+    <div class="profile-panel profile-contact-panel">
+      <h3>Organisation</h3>
+      <p>Immigration and national registration services in Brunei Darussalam.</p>
+      <div class="info-meta-item"><strong>Email:</strong> <a class="info-link" href="mailto:info@immigration.gov.bn">info@immigration.gov.bn</a></div>
+      <div class="info-meta-item"><strong>Website:</strong> <a class="info-link" href="https://www.immigration.gov.bn/" target="_blank" rel="noopener noreferrer">https://www.immigration.gov.bn/</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-page-gov-agc" class="page-content detail-layout-page">
+  <button class="portal-back-btn" onclick="showPage('hub-gov')">&#8592; Back to Government Sector</button>
+  <div class="portal-container">
+    <div class="profile-hero-banner">
+      <img class="profile-hero-logo" src="assets/logos/agency-agc.png" alt="">
+      <div class="profile-hero-title">Pejabat Peguam Negara</div>
+      <a class="profile-hero-btn" href="https://www.agc.gov.bn/" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    </div>
+    <div class="profile-panel profile-contact-panel">
+      <h3>Organisation</h3>
+      <p>Attorney General&#x27;s Chambers, Brunei Darussalam.</p>
+      <div class="info-meta-item"><strong>Website:</strong> <a class="info-link" href="https://www.agc.gov.bn/" target="_blank" rel="noopener noreferrer">https://www.agc.gov.bn/</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-page-corp-muara-port" class="page-content detail-layout-page">
+  <button class="portal-back-btn" onclick="showPage('hub-corporate')">&#8592; Back to Private Sectors</button>
+  <div class="portal-container">
+    <div class="profile-hero-banner">
+      <img class="profile-hero-logo" src="assets/logos/agency-muara-port.png" alt="">
+      <div class="profile-hero-title">Muara Port Company Sdn Bhd</div>
+      <a class="profile-hero-btn" href="https://www.muaraportcompany.com.bn/" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    </div>
+    <div class="profile-panel profile-contact-panel">
+      <h3>Organisation</h3>
+      <p>Port and terminal operations in Muara, Brunei Darussalam.</p>
+      <div class="info-meta-item"><strong>Website:</strong> <a class="info-link" href="https://www.muaraportcompany.com.bn/" target="_blank" rel="noopener noreferrer">https://www.muaraportcompany.com.bn/</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-page-corp-bfi" class="page-content detail-layout-page">
+  <button class="portal-back-btn" onclick="showPage('hub-corporate')">&#8592; Back to Private Sectors</button>
+  <div class="portal-container">
+    <div class="profile-hero-banner">
+      <img class="profile-hero-logo" src="assets/logos/agency-bfi.png" alt="">
+      <div class="profile-hero-title">BFI Sdn Bhd</div>
+      <a class="profile-hero-btn" href="https://bfi.com.bn/" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    </div>
+    <div class="profile-panel profile-contact-panel">
+      <h3>Organisation</h3>
+      <p>Brunei Fertilizer Industries Sdn Bhd.</p>
+      <div class="info-meta-item"><strong>Website:</strong> <a class="info-link" href="https://bfi.com.bn/" target="_blank" rel="noopener noreferrer">https://bfi.com.bn/</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-page-corp-imagine" class="page-content detail-layout-page">
+  <button class="portal-back-btn" onclick="showPage('hub-corporate')">&#8592; Back to Private Sectors</button>
+  <div class="portal-container">
+    <div class="profile-hero-banner">
+      <img class="profile-hero-logo" src="assets/logos/agency-imagine.png" alt="">
+      <div class="profile-hero-title">Imagine Sdn Bhd</div>
+      <a class="profile-hero-btn" href="https://imagine.com.bn/" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    </div>
+    <div class="profile-panel profile-contact-panel">
+      <h3>Organisation</h3>
+      <p>Telecommunications services in Brunei Darussalam.</p>
+      <div class="info-meta-item"><strong>Website:</strong> <a class="info-link" href="https://imagine.com.bn/" target="_blank" rel="noopener noreferrer">https://imagine.com.bn/</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-page-corp-baiduri" class="page-content detail-layout-page">
+  <button class="portal-back-btn" onclick="showPage('hub-corporate')">&#8592; Back to Private Sectors</button>
+  <div class="portal-container">
+    <div class="profile-hero-banner">
+      <img class="profile-hero-logo" src="assets/logos/agency-baiduri.png" alt="">
+      <div class="profile-hero-title">Baiduri Bank</div>
+      <a class="profile-hero-btn" href="https://www.baiduri.com.bn/" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    </div>
+    <div class="profile-panel profile-contact-panel">
+      <h3>Organisation</h3>
+      <p>Banking and financial services in Brunei Darussalam.</p>
+      <div class="info-meta-item"><strong>Website:</strong> <a class="info-link" href="https://www.baiduri.com.bn/" target="_blank" rel="noopener noreferrer">https://www.baiduri.com.bn/</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-page-corp-serikandi" class="page-content detail-layout-page">
+  <button class="portal-back-btn" onclick="showPage('hub-corporate')">&#8592; Back to Private Sectors</button>
+  <div class="portal-container">
+    <div class="profile-hero-banner">
+      <img class="profile-hero-logo" src="assets/logos/agency-serikandi.png" alt="">
+      <div class="profile-hero-title">Serikandi Group of Companies</div>
+      <a class="profile-hero-btn" href="https://serikandi.com/" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    </div>
+    <div class="profile-panel profile-contact-panel">
+      <h3>Organisation</h3>
+      <p>Brunei group of companies.</p>
+      <div class="info-meta-item"><strong>Website:</strong> <a class="info-link" href="https://serikandi.com/" target="_blank" rel="noopener noreferrer">https://serikandi.com/</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-page-corp-sphi" class="page-content detail-layout-page">
+  <button class="portal-back-btn" onclick="showPage('hub-corporate')">&#8592; Back to Private Sectors</button>
+  <div class="portal-container">
+    <div class="profile-hero-banner">
+      <img class="profile-hero-logo" src="assets/logos/agency-sphi.png" alt="">
+      <div class="profile-hero-title">SPHI Marine</div>
+      <a class="profile-hero-btn" href="https://www.sphimarine.com/" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    </div>
+    <div class="profile-panel profile-contact-panel">
+      <h3>Organisation</h3>
+      <p>Marine and subsea services company in Brunei Darussalam.</p>
+      <div class="info-meta-item"><strong>Website:</strong> <a class="info-link" href="https://www.sphimarine.com/" target="_blank" rel="noopener noreferrer">https://www.sphimarine.com/</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-page-corp-hengyi" class="page-content detail-layout-page">
+  <button class="portal-back-btn" onclick="showPage('hub-corporate')">&#8592; Back to Private Sectors</button>
+  <div class="portal-container">
+    <div class="profile-hero-banner">
+      <img class="profile-hero-logo" src="assets/logos/agency-hengyi.png" alt="">
+      <div class="profile-hero-title">Hengyi Industries</div>
+      <a class="profile-hero-btn" href="https://www.hengyi-industries.com/" target="_blank" rel="noopener noreferrer">Visit Website</a>
+    </div>
+    <div class="profile-panel profile-contact-panel">
+      <h3>Organisation</h3>
+      <p>Hengyi Industries Sdn Bhd, Brunei Darussalam.</p>
+      <div class="info-meta-item"><strong>Website:</strong> <a class="info-link" href="https://www.hengyi-industries.com/" target="_blank" rel="noopener noreferrer">https://www.hengyi-industries.com/</a></div>
     </div>
   </div>
 </div>
@@ -6522,6 +6780,17 @@ if (document.readyState === 'loading') {
   }
 
   var PAGE_LABELS = {
+    "page-gov-pkbn": "Program Khidmat Bakti Negara (PKBN)",
+    "page-gov-agriculture": "Jabatan Pertanian dan Agrimakanan",
+    "page-gov-immigration": "Department of Immigration & National Registration",
+    "page-gov-agc": "Pejabat Peguam Negara",
+    "page-corp-muara-port": "Muara Port Company Sdn Bhd",
+    "page-corp-bfi": "BFI Sdn Bhd",
+    "page-corp-imagine": "Imagine Sdn Bhd",
+    "page-corp-baiduri": "Baiduri Bank",
+    "page-corp-serikandi": "Serikandi Group of Companies",
+    "page-corp-sphi": "SPHI Marine",
+    "page-corp-hengyi": "Hengyi Industries",
     'home': 'Home Page',
     'admission': 'Application Portals & Aptitude Tests',
     'resources': 'Career Resources',
