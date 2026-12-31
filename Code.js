@@ -414,36 +414,6 @@ function sendOtpEmail_(to, name, code) {
   tpl.expiryText = expiryText;
   var htmlBody = tpl.evaluate().getContent();
 
-  var scriptProps = PropertiesService.getScriptProperties();
-  var brevoApiKey = String(scriptProps.getProperty('BREVO_API_KEY') || '').trim();
-  var brevoSenderEmail = String(scriptProps.getProperty('BREVO_SENDER_EMAIL') || '').trim();
-  if (brevoApiKey && brevoSenderEmail) {
-    var brevoPayload = {
-      sender: { email: brevoSenderEmail, name: 'Career Education Unit Site' },
-      to: [{ email: to, name: name || undefined }],
-      subject: 'Your CEU Site verification code',
-      htmlContent: htmlBody,
-      textContent: 'Your CEU Site verification code is: ' + code +
-        '\n\nIt expires in 10 minutes (' + expiryText + '). Do not share it with anyone.' +
-        '\nIf you did not request this, ignore this email.' +
-        '\n\nCareer Education Unit · Department of Schools'
-    };
-    var brevoResponse = UrlFetchApp.fetch('https://api.brevo.com/v3/smtp/email', {
-      method: 'post',
-      contentType: 'application/json',
-      headers: { 'api-key': brevoApiKey, accept: 'application/json' },
-      payload: JSON.stringify(brevoPayload),
-      muteHttpExceptions: true
-    });
-    var brevoStatus = brevoResponse.getResponseCode();
-    if (brevoStatus < 200 || brevoStatus >= 300) {
-      throw new Error('Brevo rejected the verification email (HTTP ' + brevoStatus + '): ' +
-        brevoResponse.getContentText().slice(0, 400));
-    }
-    Logger.log('Verification code accepted by Brevo.');
-    return;
-  }
-
   var quotaBefore = readEmailQuota_();
   MailApp.sendEmail({
     to: to,
@@ -512,18 +482,8 @@ function logEmailQuotaUsage_(emailType, quotaBefore) {
   }
 }
 
-/** Brevo credentials stay in Apps Script Script Properties, never in the page. */
-function isBrevoEmailConfigured_() {
-  var props = PropertiesService.getScriptProperties();
-  return !!(String(props.getProperty('BREVO_API_KEY') || '').trim() &&
-    String(props.getProperty('BREVO_SENDER_EMAIL') || '').trim());
-}
-
 /** Return the visible, non-sensitive quota summary for the login page. */
 function getEmailQuotaStatus() {
-  if (isBrevoEmailConfigured_()) {
-    return { provider: 'Brevo', enabled: false };
-  }
   var cache = CacheService.getScriptCache();
   var cached = cache.get(EMAIL_QUOTA_STATUS_CACHE_KEY_);
   if (cached) {
@@ -553,7 +513,7 @@ function getEmailQuotaStatus() {
   var resetTime = resetAt > Date.now()
     ? Utilities.formatDate(new Date(resetAt), 'Asia/Brunei', 'd MMM, h:mm a')
     : 'estimating';
-  var status = { provider: 'Google Apps Script', enabled: true, remaining: remaining, resetTime: resetTime };
+  var status = { remaining: remaining, resetTime: resetTime };
   cache.put(EMAIL_QUOTA_STATUS_CACHE_KEY_, JSON.stringify(status), 30);
   return status;
 }

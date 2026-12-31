@@ -5744,14 +5744,7 @@ if (document.readyState === 'loading') {
   function refreshLoginQuotaStatus_() {
     callBackend_('getEmailQuotaStatus', [], function(status) {
       var quotaEl = document.getElementById('login-quota-status');
-      if (!quotaEl || !status) return;
-      if (status.provider === 'Brevo' || status.enabled === false) {
-        quotaEl.textContent = '';
-        quotaEl.style.display = 'none';
-        return;
-      }
-      if (typeof status.remaining !== 'number') return;
-      quotaEl.style.display = '';
+      if (!quotaEl || !status || typeof status.remaining !== 'number') return;
       quotaEl.textContent = status.remaining + ' emails left · est. reset ' + (status.resetTime || 'estimating');
     }, function() {});
   }
