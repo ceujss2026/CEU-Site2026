@@ -414,6 +414,7 @@ function sendOtpEmail_(to, name, code) {
   tpl.expiryText = expiryText;
   var htmlBody = tpl.evaluate().getContent();
 
+  var quotaBefore = readEmailQuota_();
   MailApp.sendEmail({
     to: to,
     subject: 'Your CEU Site verification code',
@@ -424,22 +425,35 @@ function sendOtpEmail_(to, name, code) {
     htmlBody: htmlBody,
     name: 'Career Education Unit Site'
   });
-  logEmailQuotaUsage_('Verification code');
+  logEmailQuotaUsage_('Verification code', quotaBefore);
 }
 
-/** Log remaining daily email quota after a successful send; never block the email flow. */
-function logEmailQuotaUsage_(emailType) {
+/** Read Google's quota without interrupting sign-in if the check fails. */
+function readEmailQuota_() {
+  try {
+    return MailApp.getRemainingDailyQuota();
+  } catch (e) {
+    Logger.log('Email quota check failed: ' + e);
+    return null;
+  }
+}
+
+/** Log the observed quota around a successful send. This never sends email. */
+function logEmailQuotaUsage_(emailType, quotaBefore) {
+  var remaining = readEmailQuota_();
+  if (typeof quotaBefore === 'number' && typeof remaining === 'number') {
+    Logger.log('Email quota observation: before=' + quotaBefore +
+      ', after=' + remaining + ', change=' + (quotaBefore - remaining));
+  }
   try {
     CacheService.getScriptCache().remove(EMAIL_QUOTA_STATUS_CACHE_KEY_);
-    var resetAt = trackEmailQuotaReset_();
-    var remaining = MailApp.getRemainingDailyQuota();
+    trackEmailQuotaReset_();
     var ss = SpreadsheetApp.openById(REQUESTS_SHEET_ID);
     var sh = ss.getSheetByName(EMAIL_USAGE_TAB);
     if (!sh) {
       try {
         sh = ss.insertSheet(EMAIL_USAGE_TAB);
       } catch (createErr) {
-        // Another request may have created the tab at the same time.
         sh = ss.getSheetByName(EMAIL_USAGE_TAB);
         if (!sh) throw createErr;
       }
@@ -447,9 +461,23 @@ function logEmailQuotaUsage_(emailType) {
     if (sh.getLastRow() === 0) {
       sh.appendRow(['Timestamp', 'Email type', 'Remaining daily recipients']);
     }
-    sh.appendRow([new Date(), emailType, remaining]);
+    var row = [new Date(), emailType, remaining === null ? '' : remaining];
+    if (typeof quotaBefore === 'number') {
+      var headers = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+      ['Remaining before send', 'Observed quota decrease'].forEach(function(label) {
+        var index = headers.indexOf(label);
+        if (index < 0) {
+          index = headers.length;
+          sh.getRange(1, index + 1).setValue(label);
+          headers.push(label);
+        }
+        while (row.length <= index) row.push('');
+        row[index] = label === 'Remaining before send' ? quotaBefore :
+          (typeof remaining === 'number' ? quotaBefore - remaining : '');
+      });
+    }
+    sh.appendRow(row);
   } catch (e) {
-    // Quota logging is best-effort so a Sheet issue cannot prevent sign-in emails.
     Logger.log('Email usage log failed: ' + e);
   }
 }

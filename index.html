@@ -5730,7 +5730,7 @@ if (document.readyState === 'loading') {
     callBackend_('getEmailQuotaStatus', [], function(status) {
       var quotaEl = document.getElementById('login-quota-status');
       if (!quotaEl || !status || typeof status.remaining !== 'number') return;
-      quotaEl.textContent = status.remaining + ' emails left · resets ' + (status.resetTime || 'estimating');
+      quotaEl.textContent = status.remaining + ' emails left · est. reset ' + (status.resetTime || 'estimating');
     }, function() {});
   }
 
