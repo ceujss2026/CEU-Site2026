@@ -555,9 +555,14 @@ function requestLoginOtp(email) {
       return { success: false, message: "Too many failed attempts. Try again in 15 minutes." };
     }
     if (flags[coolKey]) {
-      return { success: false, message: "Please wait five minutes before requesting another code." };
+      var coolUntil = Number(flags[coolKey]) || (Date.now() + OTP_RESEND_COOLDOWN * 1000);
+      return {
+        success: false,
+        message: "Please wait before requesting another code.",
+        retryAfterSeconds: Math.max(1, Math.ceil((coolUntil - Date.now()) / 1000))
+      };
     }
-    cache.put(coolKey, "1", OTP_RESEND_COOLDOWN);
+    cache.put(coolKey, String(Date.now() + OTP_RESEND_COOLDOWN * 1000), OTP_RESEND_COOLDOWN);
   } finally {
     requestLock.releaseLock();
   }

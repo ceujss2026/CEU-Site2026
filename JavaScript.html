@@ -13,6 +13,12 @@
   let otpResendTimer = null;
   let otpResendLeft = 0;
 
+  window.addEventListener('beforeunload', function(event) {
+    if (!sessionToken && otpStep !== 'code') return;
+    event.preventDefault();
+    event.returnValue = '';
+  });
+
   function setLoginMsg_(text, ok) {
     var el = document.getElementById('login-error');
     if (!el) return;
@@ -20,14 +26,20 @@
     el.style.color = ok ? '#ffffff' : '#ffd9c4';
   }
 
-  function startOtpResendCooldown_() {
+  function startOtpResendCooldown_(seconds) {
     if (otpResendTimer) clearInterval(otpResendTimer);
-    otpResendLeft = 5 * 60;
+    otpResendLeft = Math.max(0, Number(seconds) || 5 * 60);
     var el = document.getElementById('otp-resend');
+    var loginBtn = document.getElementById('login-btn');
     if (!el) return;
+    el.style.display = 'inline';
+    if (otpStep === 'email' && loginBtn) loginBtn.disabled = true;
     var update = function() {
       if (otpResendLeft > 0) {
-        el.innerText = 'Resend code (' + otpResendLeft + 's)';
+        var minutes = Math.floor(otpResendLeft / 60);
+        var secondsLeft = otpResendLeft % 60;
+        var countdown = String(minutes).padStart(2, '0') + ':' + String(secondsLeft).padStart(2, '0');
+        el.innerText = 'Resend in ' + countdown;
         el.style.pointerEvents = 'none';
         el.style.opacity = '0.6';
       } else {
@@ -36,13 +48,16 @@
         el.innerText = 'Resend code';
         el.style.pointerEvents = '';
         el.style.opacity = '';
+        if (otpStep === 'email' && loginBtn) loginBtn.disabled = false;
       }
     };
     update();
-    otpResendTimer = setInterval(function() {
-      otpResendLeft--;
-      update();
-    }, 1000);
+    if (otpResendLeft > 0) {
+      otpResendTimer = setInterval(function() {
+        otpResendLeft--;
+        update();
+      }, 1000);
+    }
   }
 
   function handleLoginSubmit() {
@@ -125,6 +140,7 @@
         if (!res || !res.success) {
           btn.innerText = otpStep === 'code' ? 'Verify & Sign In' : 'Send Verification Code';
           if (resendEl && otpResendLeft <= 0) { resendEl.style.pointerEvents = ''; resendEl.style.opacity = ''; }
+          if (res && res.retryAfterSeconds) startOtpResendCooldown_(res.retryAfterSeconds);
           setLoginMsg_((res && res.message) || 'Could not send the code. Please try again.', false);
           return;
         }
